@@ -1,3 +1,5 @@
+adding a point somewhere in a LINESTRING
+
 * Display the result
 ```sql
 SELECT name,SanitizeGeometry
