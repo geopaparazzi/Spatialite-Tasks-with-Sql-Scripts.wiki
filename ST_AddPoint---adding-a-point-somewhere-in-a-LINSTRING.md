@@ -1,5 +1,4 @@
 * Display the result
-
 ```c
 SELECT name,SanitizeGeometry
 (
@@ -19,7 +18,7 @@ FROM berlin_ortsteil_segments WHERE id_segment = 406;
 ```
 
 * Update the Record
-   * <pre>
+   ```sql
 UPDATE berlin_ortsteil_segments
 SET
  soldner_segment = SanitizeGeometry
@@ -37,4 +36,4 @@ SET
   )
  )
 WHERE id_segment = 406;
-     </pre>
+```
