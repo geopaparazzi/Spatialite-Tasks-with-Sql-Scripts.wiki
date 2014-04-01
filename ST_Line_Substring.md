@@ -118,6 +118,11 @@ UPDATE berlin_ortsteil_segments SET soldner_segment =
 WHERE id_segment = 64;
 ```
 
+The original LINESTRING **64** had ***102*** POINT,
+* the new 2 LINESTRING's (**64** and **693**) together have **103** POINTs
+   * which is correct since they share a common Start/EndPoint
+      * `22448.74576858792 25701.44142146081` 
+
 ```
 SRID=3068;LINESTRING(19883.3007941815 25932.71571400824,
 20054.23402127774 26075.08469200435,
@@ -139,3 +144,8 @@ SRID=3068;LINESTRING(22448.74576858792 25701.44142146081,
 ...
 24508.89654540874 25670.38653705389)
 ```
+
+---
+2014-04-01: Mark Johnson, Berlin Germany
+
+---
