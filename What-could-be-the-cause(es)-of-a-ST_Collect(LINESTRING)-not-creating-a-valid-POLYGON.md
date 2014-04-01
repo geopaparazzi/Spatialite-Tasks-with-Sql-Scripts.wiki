@@ -42,7 +42,6 @@ Geometry type: MULTILINESTRING
   1) 55 vertices
   2) 55 vertices
   3) 193 vertices
-
 ```
 
 Here the result is:
@@ -53,6 +52,35 @@ Here the result is:
          * this returns each POINT in **one** line (as apposed to the `copy` button which returns one line only)
       * there I confirmed, that for whatever reason, the same LINESTRING was being read in twice
          * 2 x **55** POINTS
+
+So the problem is to resolve the cause of the duplicate LINESTRING.
+
+---
+So with this (for this Database specific) Query, I looked at the collected linestring_segments:
+* `3000-01-01` : unknown future Date (present day borders)
+
+```sql
+SELECT *
+FROM berlin_ortsteil_segments AS segments INNER JOIN 
+berlin_geometries AS geometries 
+WHERE  
+(
+ ('213'=geometries.id_geometry) AND 
+ (
+  ('1920-10-01' BETWEEN segments.valid_since AND segments.valid_until) AND
+  (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
+ )
+);
+```
+I quickly saw that I have forgotten to remove a LINESTRING, that had been spitted into smaller portions.
+* I invalidated the record, before deciding to delete it
+
+```sql
+UPDATE berlin_ortsteil_segments SET comment=valid_since||'-'||valid_until,valid_since='3000-01-01',valid_until='3000-01-01' WHERE id_segment = 67;
+```
+and rebuild the final table (where all possible combinations are build)
+- date-range of `3000-01-01` **not** being one of them
+
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
