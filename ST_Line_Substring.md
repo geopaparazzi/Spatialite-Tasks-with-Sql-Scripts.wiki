@@ -151,9 +151,9 @@ SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments W
 ```
 * does the Geometry look correct?
 * did the function return LINESTRING ?
-   * returning a MULTILINESTRING is an error
-      * `cause`: the LINESTRINGS had **no** common **Start/EndPoint**
-* did it return the correct amount of POINTS as the original (**102**)
+   * returning a MULTILINESTRING is an **error**
+      * `cause`: the LINESTRINGs had **no** common **Start/EndPoint**
+* did it return the correct amount of POINTs as the original (**102**)
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
