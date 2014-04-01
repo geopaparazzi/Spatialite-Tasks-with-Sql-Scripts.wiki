@@ -9,7 +9,8 @@ Notes:
       * ...
       * **-1** : Add a POINT at the `end` of the LINESTRING (after the `last` POINT)
 
-* Display the result before an Update is done!
+* Display the result [adding the POINT 43 of LINSTRING *441* to the `start` of LINESTRING *406*]
+   * always a good idea to view the result before an Update is done!
 ```sql
 SELECT name,SanitizeGeometry
 (
@@ -28,7 +29,7 @@ SELECT name,SanitizeGeometry
 FROM berlin_ortsteil_segments WHERE id_segment = 406;
 ```
 
-* Update the Record
+* Update the Record [adding the `first` POINT of LINSTRING *441* to the `end` of LINESTRING *406*]
 ```sql
 UPDATE berlin_ortsteil_segments
 SET
@@ -40,7 +41,7 @@ SET
    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 406),
    -- Parm 2: the line to take the point from
    --- ST_PointN(base 1) - for the first POINT use '1'
-   (SELECT ST_PointN(soldner_segment,2) FROM berlin_ortsteil_segments WHERE id_segment = 441),
+   (SELECT ST_PointN(soldner_segment,1) FROM berlin_ortsteil_segments WHERE id_segment = 441),
    -- Parm 3: Position to set the Point (0 based)
    -- 0= add as first point ; -1 add as last point, otherwise a 0 based Position
    -1
