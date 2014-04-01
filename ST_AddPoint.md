@@ -19,13 +19,13 @@ SELECT name,SanitizeGeometry
 (
  ST_AddPoint
  (
-  -- Parm 1: the line to set
+  -- Parm 1: the LINESTRING to use
   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 406),
-  -- Parm 2: the line to take the point from
+  -- Parm 2: the LINESTRING to take the POINT from
   --- ST_PointN(base 1) - for the first POINT use '1'
   (SELECT ST_PointN(soldner_segment,43) FROM berlin_ortsteil_segments WHERE id_segment = 441),
   -- Parm 3: Position to set the Point (0 based)
-  -- 0= add as first point ; -1 add as last point, otherwise a 0 based Position
+  -- 0= add as first POINT ; -1 add after the last POINT, otherwise a 0 based Position
   0
  )
 )
@@ -41,13 +41,13 @@ SET
  (
   ST_AddPoint
   (
-    -- Parm 1: the line to set
+    -- Parm 1: the LINESTRING to use
    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 406),
-   -- Parm 2: the line to take the point from
+   -- Parm 2: the LINESTRING to take the POINT from
    --- ST_PointN(base 1) - for the first POINT use '1'
    (SELECT ST_PointN(soldner_segment,1) FROM berlin_ortsteil_segments WHERE id_segment = 441),
-   -- Parm 3: Position to set the Point (0 based)
-   -- 0= add as first point ; -1 add as last point, otherwise a 0 based Position
+   -- Parm 3: Position to set the POINT (0 based)
+   -- 0= add as first POINT ; -1 add after the last POINT, otherwise a 0 based Position
    -1
   )
  )
