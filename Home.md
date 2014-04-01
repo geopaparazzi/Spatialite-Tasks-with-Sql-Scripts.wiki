@@ -1,0 +1,1 @@
+Welcome to the Spatialite-Tasks-with-Sql-Scripts wiki!
