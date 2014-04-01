@@ -79,7 +79,13 @@ I quickly saw that I have forgotten to remove a LINESTRING, that had been spitte
 * I invalidated the record, before deciding to delete it
 
 ```sql
-UPDATE berlin_ortsteil_segments SET comment=valid_since||'-'||valid_until,valid_since='3000-01-01',valid_until='3000-01-01' WHERE id_segment = 67;
+UPDATE berlin_ortsteil_segments 
+SET 
+ -- save the previous value, in case needed later
+ comment=valid_since||'-'||valid_until,
+ -- set impossible value to valid_since and valid_until
+ valid_since='3000-01-01',valid_until='3000-01-01' 
+WHERE id_segment = 67;
 ```
 and rebuild the final table (where all possible combinations are build)
 - date-range of `3000-01-01` **not** being one of them
