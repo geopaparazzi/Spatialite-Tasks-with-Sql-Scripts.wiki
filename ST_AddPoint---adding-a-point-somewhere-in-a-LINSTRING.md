@@ -1,5 +1,5 @@
 * Display the result
-```c
+```sql
 SELECT name,SanitizeGeometry
 (
  ST_AddPoint
@@ -18,7 +18,7 @@ FROM berlin_ortsteil_segments WHERE id_segment = 406;
 ```
 
 * Update the Record
-   ```sql
+```sql
 UPDATE berlin_ortsteil_segments
 SET
  soldner_segment = SanitizeGeometry
