@@ -11,8 +11,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
          * after 1920-10-01 this was split into 2 sub-districts
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
-         * it is always a good idea to view the result before an Update is done!
-            * if something is incorrect, the UPDATED Geometry could be **destroyed** !
+Since it is always a good idea to view the result before an Update is done!
+* if something is incorrect, the UPDATED Geometry could be **destroyed** !
 
 ```sql
 SELECT name,SanitizeGeometry
