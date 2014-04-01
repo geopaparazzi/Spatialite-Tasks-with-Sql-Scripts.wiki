@@ -91,7 +91,14 @@ and rebuild the final table (where all possible combinations are build)
 - date-range of `3000-01-01` **not** being one of them
 
 There I determined that this POLYGON (of 194) was build correctly
-* only 51 to go ...
+* only *51* more to go ...
+
+---
+Problem 02:
+* this is the situation I was expecting when starting this page
+   * the `Problem 01` turned up instead, so I did that first
+   * this is the more common situation, with the most often used resolution
+
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
