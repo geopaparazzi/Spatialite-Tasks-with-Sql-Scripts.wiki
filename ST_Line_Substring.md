@@ -84,7 +84,7 @@ VALUES
 
 After checking that the result is correct 
  * (I often copy the database to a directory called `save`, just in case ...)
- * we will now **replace** the original LINESTRING **64** with the western portion of the original LINESTRING
+ * we will now **replace** the original LINESTRING **64** with the western portion (Wedding) of the original LINESTRING
     * updating the database entries
 
 ```sql
@@ -118,7 +118,7 @@ UPDATE berlin_ortsteil_segments SET soldner_segment =
 WHERE id_segment = 64;
 ```
 
-The original LINESTRING **64** had ***102*** POINT,
+The original LINESTRING **64** had ***102*** POINTs,
 * the new 2 LINESTRING's (**64** and **693**) together have **103** POINTs
    * which is correct since they share a common **Start/EndPoint**
       * `22448.74576858792 25701.44142146081` 
