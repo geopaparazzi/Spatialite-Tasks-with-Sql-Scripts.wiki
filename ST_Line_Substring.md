@@ -120,7 +120,7 @@ WHERE id_segment = 64;
 
 The original LINESTRING **64** had ***102*** POINT,
 * the new 2 LINESTRING's (**64** and **693**) together have **103** POINTs
-   * which is correct since they share a common Start/EndPoint
+   * which is correct since they share a common **Start/EndPoint**
       * `22448.74576858792 25701.44142146081` 
 
 ```
@@ -144,6 +144,16 @@ SRID=3068;LINESTRING(22448.74576858792 25701.44142146081,
 ...
 24508.89654540874 25670.38653705389)
 ```
+
+With 'ST_LineMerge' we can check if everything is correct:
+```sql
+SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments WHERE id_segment IN (64,693);
+```
+* does the Geometry look correct?
+* did the function return LINESTRING ?
+   * returning a MULTILINESTRING is an error
+      * `cause`: the LINESTRINGS had **no** common **Start/EndPoint**
+* did it return the correct amount of POINTS as the original (**102**)
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
