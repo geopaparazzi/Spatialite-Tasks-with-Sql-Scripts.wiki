@@ -150,10 +150,12 @@ With 'ST_LineMerge' we can check if everything is correct:
 SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments WHERE id_segment IN (64,693);
 ```
 * does the Geometry look correct?
-* did the function return LINESTRING ?
+* did the function return a LINESTRING ?
    * returning a MULTILINESTRING is an **error**
       * `cause`: the LINESTRINGs had **no** common **Start/EndPoint**
-* did it return the correct amount of POINTs as the original (**102**)
+* did it return the correct amount of POINTs as the original (**102**)?
+
+In this case it did, so we are happy.
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
