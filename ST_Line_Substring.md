@@ -13,7 +13,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
          * we what to use these LINESTRING for both periods
             * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
             * the red lines are the 1938 borders 
-               * among them a copy of the new 1920 border that we will set further south later
+               * among them a copy of the new 1920 border (the vertical red line)
+                  * that we will set further south later
                   * this is explained in [['ST_SetPoint'|ST_SetPoint]], if that is what you are looking for
       * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
