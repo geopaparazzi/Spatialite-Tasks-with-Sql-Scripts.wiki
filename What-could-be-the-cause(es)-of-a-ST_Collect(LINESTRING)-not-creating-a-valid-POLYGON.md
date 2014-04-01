@@ -27,14 +27,15 @@ With these facts in mind, we will attempt to resolve this with existing commands
 
 In this case the Geometry looks correct, no missing links to be seen
 * the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGS
+
 ```sql
 SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring FROM berlin_geometries WHERE id_geometry IN (213);
-
 ```
 
 Here the result is:
 * `MULTILINESTRING`
    * with 3 LINESTRINGS
+
 ```
 SRID: 3068
 Geometry type: MULTILINESTRING
@@ -48,6 +49,7 @@ Geometry type: MULTILINESTRING
          * this returns each POINT in **one** line (as apposed to the `copy` button which returns one line only)
       * there I confirmed, that for whatever reason, the same LINESTRING was being read in twice
          * 2 x **55** POINTS
+
 ---
 2014-04-01: Mark Johnson, Berlin Germany
 
