@@ -26,15 +26,16 @@ With these facts in mind, we will attempt to resolve this with existing commands
      * is here your friend
 
 In this case the Geometry looks correct, no missing links to be seen
-* the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGS
+* the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGs
 
 ```sql
-SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring FROM berlin_geometries WHERE id_geometry IN (213);
+SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring 
+FROM berlin_geometries WHERE id_geometry IN (213);
 ```
 
 Here the result is:
 * `MULTILINESTRING`
-   * with 3 LINESTRINGS
+   * with 3 LINESTRINGs
 
 ```
 SRID: 3068
@@ -43,6 +44,7 @@ Geometry type: MULTILINESTRING
   1) 55 vertices
   2) 55 vertices
   3) 193 vertices
+
 ```
 
       * I used `copy and paste` (**NOT** the `copy` button) to copy the `EWKT` text into an editor
