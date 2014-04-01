@@ -37,15 +37,7 @@ Here the result is:
 * `MULTILINESTRING`
    * with 3 LINESTRINGs
 
-```
-SRID: 3068
-Geometry type: MULTILINESTRING
-#3 LINESTRINGs:
-  1) 55 vertices
-  2) 55 vertices
-  3) 193 vertices
 
-```
 
       * I used `copy and paste` (**NOT** the `copy` button) to copy the `EWKT` text into an editor
          * this returns each POINT in **one** line (as apposed to the `copy` button which returns one line only)
