@@ -55,20 +55,23 @@ VALUES
 (
  SanitizeGeometry
  (
-  -- Parm 1: the LINESTRING to use
-  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
-  -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- starting at position of POINT **14** of LINESTRING **64*
-  ST_Line_Locate_Point
+  ST_Line_Substring
   (
-   -- Parm 1: the line to use
+   -- Parm 1: the LINESTRING to use
    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
-   -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
-   (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
-  ),
-  -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- end at position of the last POINT of LINESTRING **64*
-  1.0
+   -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+   --- starting at position of POINT **14** of LINESTRING **64*
+   ST_Line_Locate_Point
+   (
+    -- Parm 1: the line to use
+    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
+    -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
+    (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
+   ),
+   -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+   --- end at position of the last POINT of LINESTRING **64*
+   1.0
+  )
  ),
  'Wedding-Gesundbrunnen (Gesundbrunnen),Reinickendorf 1920',
  'until 1920-09-30 common border, split 1920-10-01 (eastern portion)',
