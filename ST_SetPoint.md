@@ -79,8 +79,8 @@ ST_SetPoint
 )
 WHERE id_segment = 429;
 ```
-In `QGIS`:  we see:
-      * ![ST_SetPoint after change](images/20140401.ST_SetPoint.02.png)
+*In `QGIS`:  we see:
+    * ![ST_SetPoint after change](images/20140401.ST_SetPoint.02.png)
 
 After rebuilding the POLYGONS
 * the POLYGON is now correct, so we are happy.
