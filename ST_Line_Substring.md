@@ -11,6 +11,12 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
          * after 1920-10-01 this was split into 2 sub-districts
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
+            * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
+            * the red lines are the 1938 borders 
+               * among them a copy of the new 1920 border (the vertical red line, crossing the yellow line)
+                  * that we will set further south later
+                  * this is explained in [['ST_SetPoint'|ST_SetPoint]], if that is what you are looking for
+      * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
 Since it is always a good idea to view the result before an Update is done!
 * if something is incorrect, the UPDATED Geometry could be **destroyed** !
@@ -23,7 +29,7 @@ SELECT name,SanitizeGeometry
   -- Parm 1: the LINESTRING to use
   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
   -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- starting at position of POINT **14** of LINESTRING **64*
+  --- starting at position of POINT 14 of LINESTRING 64
   ST_Line_Locate_Point
   (
    -- Parm 1: the line to use
@@ -32,7 +38,7 @@ SELECT name,SanitizeGeometry
    (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
   ),
   -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- end at position of the last POINT of LINESTRING **64*
+  --- end at position of the last POINT of LINESTRING 64
   1.0
  )
 )
@@ -61,7 +67,7 @@ VALUES
    -- Parm 1: the LINESTRING to use
    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
    -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-   --- starting at position of POINT **14** of LINESTRING **64*
+   --- starting at position of POINT 14 of LINESTRING 64
    ST_Line_Locate_Point
    (
     -- Parm 1: the line to use
@@ -70,7 +76,7 @@ VALUES
     (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
    ),
    -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-   --- end at position of the last POINT of LINESTRING **64*
+   --- end at position of the last POINT of LINESTRING 64
    1.0
   )
  ),
@@ -157,6 +163,9 @@ SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments W
 * did it return the correct amount of POINTs as the original (**102**)?
 
 In this case it did, so we are happy.
+
+* now is the time to set the new 1920 border further south to meet, the just completed, LINESTRINGs
+   * this is explained in [['ST_SetPoint'|ST_SetPoint]]
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
