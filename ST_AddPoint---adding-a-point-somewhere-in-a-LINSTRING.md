@@ -1,5 +1,5 @@
 * Display the result
-   * <code>
+   * ```sql
 SELECT name,SanitizeGeometry
 (
  ST_AddPoint
@@ -15,7 +15,7 @@ SELECT name,SanitizeGeometry
  )
 )
 FROM berlin_ortsteil_segments WHERE id_segment = 406;
-     </code>
+     ```
 
 * Update the Record
    * <pre>
