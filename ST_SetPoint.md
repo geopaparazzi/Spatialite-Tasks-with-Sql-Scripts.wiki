@@ -37,7 +37,15 @@ SELECT * FROM berlin_ortsteil_segments WHERE id_segment IN (64,65);
 * `id_segment = 64` has the desired POINT as the `EndPoint` 
 * `id_segment = 65` has the desired POINT as the `StartPoint`
 
-* id_segment = 149
+* since both POINTs are the same, it doesn't which we use
+   * we could use 
+      * `id_segment = 64` and `EndPoint`
+      * `id_segment = 65` and `StartPoint`
+   * we **cannot** use
+      * `id_segment = 64` and `StartPoint`
+      * `id_segment = 65` and `EndPoint`
+         * we could of course 
+            * but it is **not** what we want
 
 ```sql
 SELECT name,ST_SetPoint
@@ -71,8 +79,12 @@ ST_SetPoint
 )
 WHERE id_segment = 429;
 ```
-IN `QGIS`   we see:
+In `QGIS`:  we see:
       * ![ST_SetPoint after change](images/20140401.ST_SetPoint.02.png)
+
+After rebuilding the POLYGONS
+* the POLYGON is now correct, so we are happy.
+   * still 51 more to go, since this effected a neighbouring Geometry ...
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
