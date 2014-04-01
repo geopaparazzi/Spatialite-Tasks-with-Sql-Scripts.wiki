@@ -1,6 +1,5 @@
-
 * Display the result
-   * <pre>
+   * <code>
 SELECT name,SanitizeGeometry
 (
  ST_AddPoint
@@ -16,7 +15,7 @@ SELECT name,SanitizeGeometry
  )
 )
 FROM berlin_ortsteil_segments WHERE id_segment = 406;
-     </pre>
+     </code>
 
 * Update the Record
    * <pre>
