@@ -25,6 +25,9 @@ With these facts in mind, we will attempt to resolve this with existing commands
    * `ST_LineMerge(ST_Collect(soldner_segment))`
      * is here your friend
 
+--- 
+Problem 01:
+
 In this case the Geometry looks correct, no missing links to be seen
 * the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGs
 
@@ -81,6 +84,8 @@ UPDATE berlin_ortsteil_segments SET comment=valid_since||'-'||valid_until,valid_
 and rebuild the final table (where all possible combinations are build)
 - date-range of `3000-01-01` **not** being one of them
 
+There I determined that this POLYGON (of 194) was build correctly
+* only 51 to go ...
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
