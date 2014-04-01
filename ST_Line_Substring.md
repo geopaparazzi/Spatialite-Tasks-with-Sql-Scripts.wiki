@@ -7,7 +7,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
    * Create a new LINESTRING from a portion of another LINESTRING **64**
    * Replace the original LINESTRING **64** with what is left of the LINESTRING
       * Scenario: 
-         * we have a LINESTRING that was a valid border until 1920-09-31
+         * we have a LINESTRING that was a valid border until 1920-09-30
          * after 1920-10-01 this was split into 2 sub-districts
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
