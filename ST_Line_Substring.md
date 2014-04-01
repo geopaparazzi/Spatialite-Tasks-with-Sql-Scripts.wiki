@@ -81,3 +81,61 @@ VALUES
  '1938-03-31'
 );
 ```
+
+After checking that the result is correct 
+ * (I often copy the database to a directory called `save`, just in case ...)
+ * we will now **replace** the original LINESTRING **64** with the western portion of the original LINESTRING
+    * updating the database entries
+
+```sql
+UPDATE berlin_ortsteil_segments SET soldner_segment = 
+ SanitizeGeometry
+ (
+  ST_Line_Substring
+  (
+   -- Parm 1: the LINESTRING to use
+   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
+   -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+   --- starting at the first POINT of the LINESTRING **64*
+   0.0,
+   -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+   --- ending at position of POINT **14** of LINESTRING **64*
+   ST_Line_Locate_Point
+   (
+    -- Parm 1: the line to use
+    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
+    -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
+    (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
+   )
+  )
+ ),
+ name='Wedding-Gesundbrunnen (Wedding),Reinickendorf 1920',
+ comment='until 1920-09-30 common border, split 1920-10-01 (western portion)',
+ belongs_to_01='1902010118,1911000105',
+ belongs_to_02='1902042001,1911001201',
+ valid_since='1861-01-01',
+ valid_until='1938-03-31'
+WHERE id_segment = 64;
+```
+
+```
+SRID=3068;LINESTRING(19883.3007941815 25932.71571400824,
+20054.23402127774 26075.08469200435,
+20215.16779877482 26219.0248223752,
+20439.76713327972 26413.71395870687,
+20911.22035471018 26257.96626046815,
+21265.8539049339 26133.51689337113,
+21358.03517816995 25813.17662387725,
+21895.18162188618 25971.119835466,
+21989.91106391937 25952.29379803792,
+22087.93890940786 25924.87871024689,
+22204.08498124415 25906.73296891506,
+22314.80986291374 25928.13582746716,
+22344.99052167815 25667.15500592143,
+22448.74576858792 25701.44142146081)
+SRID=3068;LINESTRING(22448.74576858792 25701.44142146081,
+22477.68758177238 25711.00535537528,
+22927.48134835188 25690.77376961597,
+...
+24508.89654540874 25670.38653705389)
+```
