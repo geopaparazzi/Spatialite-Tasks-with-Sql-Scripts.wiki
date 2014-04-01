@@ -14,7 +14,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
             * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
             * the red lines are the 1938 borders 
                * among them a copy of the new 1920 border that we will set further south later
-                  * this is explained in [['ST_SetPoint'[|ST_SetPoint]], if that is what you are looking for
+                  * this is explained in [['ST_SetPoint'|ST_SetPoint]], if that is what you are looking for
       * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
 Since it is always a good idea to view the result before an Update is done!
@@ -164,7 +164,7 @@ SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments W
 In this case it did, so we are happy.
 
 * now is the time to set the new 1920 border further south to meet, the just completed, LINESTRINGs
-   * this is explained in [['ST_SetPoint'[|ST_SetPoint]]
+   * this is explained in [['ST_SetPoint'|ST_SetPoint]]
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
