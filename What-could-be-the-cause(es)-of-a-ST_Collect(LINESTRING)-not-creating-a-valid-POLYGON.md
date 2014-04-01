@@ -8,10 +8,41 @@ Some of these conditions are:
       * the `Start/EndPoint` **MUST** be the same
    * the LINESTRING of the `ExternalRing`
       * must **NOT** overlap itself
+         * if double LINESTRINGs exist
+            * they overlap themselves
 * for possible `InternalRing`s of a POLYGON
    * the same rules apply
       * not only with themselves, but also with the `ExternalRing`
 
+---
+
+With these facts in mind, we will attempt to resolve this with existing commands
+* `overlapping`
+   * not the faintest idea how to do this
+      * a quick and simple answer
+      * if anybody has a solution, I will gladly add it
+* `not closed`
+   * `ST_LineMerge(ST_Collect(soldner_segment))`
+     * is here your friend
+
+In this case the Geometry looks correct, no missing links to be seen
+* the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGS
+```sql
+SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring FROM berlin_geometries WHERE id_geometry IN (213);
+```
+
+Here the result is:
+* `MULTILINESTRING`
+   * with 3 LINESTRINGS
+```
+SRID: 3068
+Geometry type: MULTILINESTRING
+#3 LINESTRINGs:
+  1) 55 vertices
+  2) 55 vertices
+  3) 193 vertices
+```
+      * I used `copy and paste` (**NOT** the `copy` button)
 ---
 2014-04-01: Mark Johnson, Berlin Germany
 
