@@ -33,10 +33,8 @@ SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring
 FROM berlin_geometries WHERE id_geometry IN (213);
 ```
 
+`spatialite_gui` shows
 
-Here the result is:
-* `MULTILINESTRING`
-   * with 3 LINESTRINGs
 ```
 SRID: 3068
 Geometry type: MULTILINESTRING
@@ -46,6 +44,10 @@ Geometry type: MULTILINESTRING
   3) 193 vertices
 
 ```
+
+Here the result is:
+* `MULTILINESTRING`
+   * with 3 LINESTRINGs
 
       * I used `copy and paste` (**NOT** the `copy` button) to copy the `EWKT` text into an editor
          * this returns each POINT in **one** line (as apposed to the `copy` button which returns one line only)
