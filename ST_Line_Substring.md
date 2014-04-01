@@ -71,7 +71,7 @@ VALUES
   1.0
  ),
  'Wedding-Gesundbrunnen (Gesundbrunnen),Reinickendorf 1920',
- '',
+ 'until 1920-09-30 common border, split 1920-10-01 (eastern portion)',
  '1902010118,1911000106',
  '1902042001,1911001201',
  '1861-01-01',
