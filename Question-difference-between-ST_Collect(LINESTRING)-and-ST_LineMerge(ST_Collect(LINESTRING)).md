@@ -17,7 +17,10 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 
 
 ```sql
-SELECT ST_Collect(soldner_segment) AS collect_linestrings,ST_LineMerge(ST_Collect(soldner_segment)) AS merge_linestrings  FROM berlin_ortsteil_segments WHERE id_segment IN (66,692);
+SELECT ST_Collect(soldner_segment) AS collect_linestrings,
+ST_LineMerge(ST_Collect(soldner_segment)) AS merge_linestrings  
+FROM berlin_ortsteil_segments 
+WHERE id_segment IN (66,692);
 ```
 
 **collect_linestrings**
