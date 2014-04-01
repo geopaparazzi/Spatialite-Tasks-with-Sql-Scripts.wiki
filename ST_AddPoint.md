@@ -6,7 +6,7 @@ Notes:
    * `position Integer` 
       * **0** : Add a POINT at the `beginning` of the LINESTRING (before the `first` POINT)
       * **1** : Add a POINT `between` the first and second POINT of the LINESTRING
-...
+      * ...
       * **-1** : Add a POINT at the `end` of the LINESTRING (after the `last` POINT)
 
 * Display the result before an Update is done!
