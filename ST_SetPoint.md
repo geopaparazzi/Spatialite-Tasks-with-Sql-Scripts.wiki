@@ -11,6 +11,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type LineString]`|ht
             * the border itself did NOT change
          * now must insure that the new border LINESTRING meets these two POINTS
 
+      * ![ST_SetPoint after ST_Line_Substring](images/20140401.ST_SetPoint.01.png)
+
 ```sql
 SELECT name,ST_SetPoint
 (
