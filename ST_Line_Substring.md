@@ -12,7 +12,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
          * it is always a good idea to view the result before an Update is done!
-          * if something is incorrect, the UPDATED Geometry could be **destroyed** !
+            * if something is incorrect, the UPDATED Geometry could be **destroyed** !
 
 ```sql
 SELECT name,SanitizeGeometry
