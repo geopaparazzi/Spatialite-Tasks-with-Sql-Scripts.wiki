@@ -27,7 +27,7 @@ First: we must gather Information about the LINESTRING we want to change
         * ` 25714.74492334538` is greater that `23389.9521816564`
            * so it is POINT `0` that we want
         * otherwise we would have used:
-           * `37` (0 based) would have been used, since the LINESTRING has 38 POINTS
+           * `37` (0 based) would have been used, since the LINESTRING has 38 POINTs
 
 Second: we must gather Information about the LINESTRING we want to use 
 
