@@ -1,5 +1,5 @@
 * Display the result
-   * ```sql
+   * ```c
 SELECT name,SanitizeGeometry
 (
  ST_AddPoint
