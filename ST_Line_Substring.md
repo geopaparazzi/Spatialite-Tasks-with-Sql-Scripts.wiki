@@ -145,14 +145,14 @@ SRID=3068;LINESTRING(22448.74576858792 25701.44142146081,
 24508.89654540874 25670.38653705389)
 ```
 
-With 'ST_LineMerge' we can check if everything is correct:
+With `ST_LineMerge` we can check if everything is correct:
 ```sql
 SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments WHERE id_segment IN (64,693);
 ```
 * does the Geometry look correct?
-* did the function return a LINESTRING ?
+* did the function return a LINESTRING?
    * returning a MULTILINESTRING is an **error**
-      * `cause`: the LINESTRINGs had **no** common **Start/EndPoint**
+      * `cause`: the LINESTRINGs have **no** common **Start/EndPoint**
 * did it return the correct amount of POINTs as the original (**102**)?
 
 In this case it did, so we are happy.
