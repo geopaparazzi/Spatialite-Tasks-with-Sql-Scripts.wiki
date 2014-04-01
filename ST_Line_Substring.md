@@ -3,15 +3,16 @@ create a LINESTRING from a portion of another LINESTRING
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
    * ST_Line_Substring( line Curve , start_fraction Double precision , end_fraction Double precision ) : Curve
 
-* Create a new LINESTRING from a portion of another LINESTRING **64**
-* Replace the original LINESTRING **64** with what is left of the LINESTRING
-   * Scenario: 
-      * we have a LINESTRING that was a valid border until 1920-09-31
-      * after 1920-10-01 this was split into 2 sub-districts
-         * the border itself did NOT change
-      * we what to use these LINESTRING for both periods
-      * it is always a good idea to view the result before an Update is done!
-         * if something is incorrect, the UPDATED Geometry could be **destroyed** !
+* Task:
+   * Create a new LINESTRING from a portion of another LINESTRING **64**
+   * Replace the original LINESTRING **64** with what is left of the LINESTRING
+      * Scenario: 
+         * we have a LINESTRING that was a valid border until 1920-09-31
+         * after 1920-10-01 this was split into 2 sub-districts
+            * the border itself did NOT change
+         * we what to use these LINESTRING for both periods
+         * it is always a good idea to view the result before an Update is done!
+          * if something is incorrect, the UPDATED Geometry could be **destroyed** !
 
 ```sql
 SELECT name,SanitizeGeometry
