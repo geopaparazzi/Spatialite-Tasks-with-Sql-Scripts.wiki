@@ -11,7 +11,10 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
          * after 1920-10-01 this was split into 2 sub-districts
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
-         * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
+            * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
+            * the red lines are the 1938 borders 
+               * among them a copy of the new 1920 border that we will set further south later
+                  * this is explained in ['ST_SetPoint'[|ST_SetPoint]], if that is what you are looking for
       * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
 Since it is always a good idea to view the result before an Update is done!
@@ -159,6 +162,9 @@ SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments W
 * did it return the correct amount of POINTs as the original (**102**)?
 
 In this case it did, so we are happy.
+
+* now is the time to set the new 1920 border further south to meet, the just completed, LINESTRINGs
+   * this is explained in ['ST_SetPoint'[|ST_SetPoint]]
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany
