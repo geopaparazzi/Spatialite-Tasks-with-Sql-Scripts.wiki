@@ -29,6 +29,7 @@ In this case the Geometry looks correct, no missing links to be seen
 * the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGS
 ```sql
 SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring FROM berlin_geometries WHERE id_geometry IN (213);
+
 ```
 
 Here the result is:
@@ -42,7 +43,11 @@ Geometry type: MULTILINESTRING
   2) 55 vertices
   3) 193 vertices
 ```
-      * I used `copy and paste` (**NOT** the `copy` button)
+
+      * I used `copy and paste` (**NOT** the `copy` button) to copy the `EWKT` text into an editor
+         * this returns each POINT in **one** line (as apposed to the `copy` button which returns one line only)
+      * there I confirmed, that for whatever reason, the same LINESTRING was being read in twice
+         * 2 x **55** POINTS
 ---
 2014-04-01: Mark Johnson, Berlin Germany
 
