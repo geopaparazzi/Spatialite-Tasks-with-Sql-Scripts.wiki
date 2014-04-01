@@ -11,6 +11,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
          * after 1920-10-01 this was split into 2 sub-districts
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
+         * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
+      * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
 Since it is always a good idea to view the result before an Update is done!
 * if something is incorrect, the UPDATED Geometry could be **destroyed** !
@@ -23,7 +25,7 @@ SELECT name,SanitizeGeometry
   -- Parm 1: the LINESTRING to use
   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
   -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- starting at position of POINT **14** of LINESTRING **64*
+  --- starting at position of POINT 14 of LINESTRING 64
   ST_Line_Locate_Point
   (
    -- Parm 1: the line to use
@@ -32,7 +34,7 @@ SELECT name,SanitizeGeometry
    (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
   ),
   -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- end at position of the last POINT of LINESTRING **64*
+  --- end at position of the last POINT of LINESTRING 64
   1.0
  )
 )
@@ -61,7 +63,7 @@ VALUES
    -- Parm 1: the LINESTRING to use
    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
    -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-   --- starting at position of POINT **14** of LINESTRING **64*
+   --- starting at position of POINT 14 of LINESTRING 64
    ST_Line_Locate_Point
    (
     -- Parm 1: the line to use
@@ -70,7 +72,7 @@ VALUES
     (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
    ),
    -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-   --- end at position of the last POINT of LINESTRING **64*
+   --- end at position of the last POINT of LINESTRING 64
    1.0
   )
  ),
