@@ -85,7 +85,7 @@ VALUES
 
 After checking that the result is correct 
  * (I often copy the database to a directory called `save`, just in case ...)
- * we will now **replace** the original LINESTRING **64** with the western portion (Wedding) of the original LINESTRING
+ * we will now **replace** the original LINESTRING **64** with the western portion (Wedding)
     * updating the database entries
 
 ```sql
