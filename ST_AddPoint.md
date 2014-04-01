@@ -2,6 +2,13 @@ adding a point somewhere in a LINESTRING
 
 Original Documentation [[`spatialite 4.1.0 LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p7]] ST_AddPoint( line LineString , point Point [ , position Integer ] ) : Linestring  
 
+Notes:
+   * `position Integer` 
+      * **0** : Add a POINT at the `beginning` of the LINESTRING (before the `first` POINT)
+      * **1** : Add a POINT `between` the first and second POINT of the LINESTRING
+...
+      * **-1** : Add a POINT at the `end` of the LINESTRING (after the `last` POINT)
+
 * Display the result before an Update is done!
 ```sql
 SELECT name,SanitizeGeometry
