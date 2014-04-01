@@ -1,5 +1,7 @@
 adding a point somewhere in a LINESTRING
 
+*View [[`spatialite 4.1.0 LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p7]] ST_AddPoint( line LineString , point Point [ , position Integer ] ) : Linestring * 
+
 * Display the result
 ```sql
 SELECT name,SanitizeGeometry
