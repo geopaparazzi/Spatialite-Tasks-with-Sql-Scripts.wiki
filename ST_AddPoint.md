@@ -11,7 +11,7 @@ Notes:
       * **-1** : Add a POINT at the `end` of the LINESTRING (after the `last` POINT)
 
 * Display the result 
-   * adding the POINT 43 of LINSTRING **441** to the `start` of LINESTRING **406**
+   * adding the POINT **43** of LINSTRING **441** to the `start` of LINESTRING **406**
       * it is always a good idea to view the result before an Update is done!
          * if something is incorrect, the UPDATED Geometry could be **destroyed** !
 ```sql
