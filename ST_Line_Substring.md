@@ -18,7 +18,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
                   * this is explained in [['ST_SetPoint'|ST_SetPoint]], if that is what you are looking for
       * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
-Since it is always a good idea to view the result before an Update is done!
+It is always a good idea to view the result before an Update is done!
 * if something is incorrect, the UPDATED Geometry could be **destroyed** !
 * this `SELECT` command will show you the following:
    * `id_segment`  the primary ID
