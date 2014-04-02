@@ -24,31 +24,11 @@ Since it is always a good idea to view the result before an Update is done!
    * `id_segment`  the primary ID
    * `name`  the main text field
    * `soldner_segment`  the original Geometry
-   * `first_part`  the first part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
-   * `second_part`  the second part of the Geometry  [from first POINT to POINT **14** of the LINESTRING **64**]
+   * `first_part`  the second part of the Geometry  [from first POINT to POINT **14** of the LINESTRING **64**]
+   * `second_part`  the first part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
 
 ```sql
 SELECT id_segment,name,soldner_segment,
-SanitizeGeometry
-(
- ST_Line_Substring
- (
-  -- Parm 1: the LINESTRING to use
-  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
-  -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- starting at position of POINT 14 of LINESTRING 64
-  ST_Line_Locate_Point
-  (
-   -- Parm 1: the line to use
-   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
-   -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
-   (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
-  ),
-  -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-  --- end at position of the last POINT of LINESTRING 64
-  1.0
- )
-) AS first_part,
 SanitizeGeometry
 (
  ST_Line_Substring
@@ -67,6 +47,26 @@ SanitizeGeometry
    -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
    (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
   )
+ )
+) AS first_part,
+SanitizeGeometry
+(
+ ST_Line_Substring
+ (
+  -- Parm 1: the LINESTRING to use
+  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
+  -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+  --- starting at position of POINT 14 of LINESTRING 64
+  ST_Line_Locate_Point
+  (
+   -- Parm 1: the line to use
+   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
+   -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
+   (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
+  ),
+  -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+  --- end at position of the last POINT of LINESTRING 64
+  1.0
  )
 ) AS second_part
 FROM berlin_ortsteil_segments WHERE id_segment = 64;
