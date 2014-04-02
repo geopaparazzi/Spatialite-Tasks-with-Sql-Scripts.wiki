@@ -32,7 +32,7 @@ Since it is always a good idea to view the result before an Update is done!
 SELECT 
 id_segment,
 name,
-AsEWKT(ST_PointN(soldner_segment,23)) AS ewkt_point,
+AsEWKT(ST_PointN(soldner_segment,14)) AS ewkt_point,
 soldner_segment,
 SanitizeGeometry
 (
