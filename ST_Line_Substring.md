@@ -20,9 +20,16 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 
 Since it is always a good idea to view the result before an Update is done!
 * if something is incorrect, the UPDATED Geometry could be **destroyed** !
+* this `SELECT` command will show you the following:
+   * `id_segment`  the primary ID
+   * `name`  the main text field
+   * `soldner_segment`  the original Geometry
+   * `first_part`  the first part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
+   * `second_part`  the second part of the Geometry  [from first POINT to POINT **14** of the LINESTRING **64**]
 
 ```sql
-SELECT name,SanitizeGeometry
+SELECT id_segment,name,soldner_segment,
+SanitizeGeometry
 (
  ST_Line_Substring
  (
