@@ -28,7 +28,10 @@ Since it is always a good idea to view the result before an Update is done!
    * `second_part`  the first part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
 
 ```sql
-SELECT id_segment,name,soldner_segment,
+SELECT 
+id_segment,
+name,
+soldner_segment,
 SanitizeGeometry
 (
  ST_Line_Substring
