@@ -23,7 +23,7 @@ Since it is always a good idea to view the result before an Update is done!
 * this `SELECT` command will show you the following:
    * `id_segment`  the primary ID
    * `name`  the main text field
-   * `ewkt_point`  the `Extended Well Know Text` of the given point [to compare if the correct number was given]
+   * `ewkt_point`  the `Extended Well Known Text` of the given point [to compare if the correct number was given]
    * `soldner_segment`  the original Geometry
    * `first_part`  the first part of the Geometry  [from first POINT to POINT **14** of the LINESTRING **64**]
    * `second_part`  the second part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
