@@ -25,8 +25,8 @@ Since it is always a good idea to view the result before an Update is done!
    * `name`  the main text field
    * `ewkt_point`  the `Extended Well Know Text` of the given point [to compare if the correct number was given]
    * `soldner_segment`  the original Geometry
-   * `first_part`  the second part of the Geometry  [from first POINT to POINT **14** of the LINESTRING **64**]
-   * `second_part`  the first part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
+   * `first_part`  the first part of the Geometry  [from first POINT to POINT **14** of the LINESTRING **64**]
+   * `second_part`  the second part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
 
 ```sql
 SELECT 
@@ -200,6 +200,6 @@ In this case it did, so we are happy.
    * this is explained in [['ST_SetPoint'|ST_SetPoint]]
 
 ---
-2014-04-01: Mark Johnson, Berlin Germany
+2014-04-02: Mark Johnson, Berlin Germany
 
 ---
