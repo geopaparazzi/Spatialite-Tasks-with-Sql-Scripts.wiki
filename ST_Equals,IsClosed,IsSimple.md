@@ -11,8 +11,15 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type Geometry`|http:
 
 ---
 Scenario: 
-* we have a collection of LINESTRING that should create a valid POLYGON.
+* we have a collection of LINESTRINGs that should create a valid POLYGON.
    * this however fails
+* mostly this is caused by one of the LINESTRINGs not having a common **Start/EndPoint** with the next LINESTRING
+* but it can also be caused 
+   * when the final LINESTRING is not:
+      * `closed`
+      * `simple`
+         * a `simple` LINESTRING does **NOT**  overlap itself
+         * a `complex` LINESTRING does overlap itself (A self-intersecting (complex) line) 
 
 
 ```sql
