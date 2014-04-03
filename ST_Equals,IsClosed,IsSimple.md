@@ -22,7 +22,7 @@ Scenario:
          * a `complex` LINESTRING does overlap itself (A self-intersecting (complex) line) 
 
 In this case shown here, I had the **Start/EndPoint** problem and 
-   * resolved using [['ST_SetPoint'|ST_SetPoint]]
+   * resolved this using [['ST_SetPoint'|ST_SetPoint]]
 
 
 ```sql
@@ -45,6 +45,8 @@ ST_Equals
 ```
 0 1 SRID=3068;POINT(35426.75747266755 14052.76416914919) SRID=3068;POINT(35426.75747266755 14052.76416914919) 1
 ```
+So the first problem was resolved and now I had to search the 35680.383315 meters long LINESTRING 
+   * were I found this POINT about 33 cm over the LINESTRING:
 
       * ![after ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.01.png)
 
