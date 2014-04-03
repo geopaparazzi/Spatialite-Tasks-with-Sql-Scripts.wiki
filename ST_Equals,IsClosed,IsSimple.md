@@ -21,6 +21,9 @@ Scenario:
          * a `simple` LINESTRING does **NOT**  overlap itself
          * a `complex` LINESTRING does overlap itself (A self-intersecting (complex) line) 
 
+In this case shown here, I had the **Start/EndPoint** problem and 
+   * resolved using [['ST_SetPoint',ST_SetPoint]]
+
 
 ```sql
 SELECT 
@@ -37,13 +40,14 @@ ST_Equals
 
 * `is_simple` returns **FALSE** (0)
 * `is_closed` returns **TRUE** (1)
-
 * `is_equal` returns **TRUE** (1)
+
 ```
 0 1 SRID=3068;POINT(35426.75747266755 14052.76416914919) SRID=3068;POINT(35426.75747266755 14052.76416914919) 1
 ```
 
-      * ![after ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.01)
+      * ![after ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.01.png)
+
 ---
 2014-04-03: Mark Johnson, Berlin Germany
 
