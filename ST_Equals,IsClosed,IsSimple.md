@@ -22,7 +22,7 @@ Scenario:
          * a `complex` LINESTRING does overlap itself (A self-intersecting (complex) line) 
 
 In this case shown here, I had the **Start/EndPoint** problem and 
-   * resolved using [['ST_SetPoint',ST_SetPoint]]
+   * resolved using [['ST_SetPoint'|ST_SetPoint]]
 
 
 ```sql
