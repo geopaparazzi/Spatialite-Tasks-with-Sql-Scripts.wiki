@@ -41,8 +41,9 @@ ST_Equals
 * `is_equal` returns **TRUE** (1)
 ```
 0 1 SRID=3068;POINT(35426.75747266755 14052.76416914919) SRID=3068;POINT(35426.75747266755 14052.76416914919) 1
-
 ```
+
+      * ![after ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.01)
 ---
 2014-04-03: Mark Johnson, Berlin Germany
 
