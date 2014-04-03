@@ -49,7 +49,7 @@ So the first problem was resolved and now I had to search the 35680.383315 meter
 
       * ![after ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.01.png)
 
-   * So after the needed correction, this problem was also resolved.
+   * So after the needed correction (blue line), this problem was also resolved.
 
       * ![after correction ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.02.png)
 
