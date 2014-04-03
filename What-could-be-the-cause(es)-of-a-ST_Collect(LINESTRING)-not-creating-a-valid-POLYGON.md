@@ -19,7 +19,7 @@ Some of these conditions are:
 With these facts in mind, we will attempt to resolve this with existing commands
 * `overlapping`
    * this can be checked with
-      * using [['ST_IsSimple'|ST_Equals,IsClosed,IsSimple]]
+      * using [['ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
 * `not closed`
    * this can be checked with
       * using [['ST_IsClosed'|ST_Equals,IsClosed,IsSimple]]
