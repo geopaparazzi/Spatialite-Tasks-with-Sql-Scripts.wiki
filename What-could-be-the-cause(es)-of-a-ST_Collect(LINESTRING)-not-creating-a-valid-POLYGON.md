@@ -18,10 +18,11 @@ Some of these conditions are:
 
 With these facts in mind, we will attempt to resolve this with existing commands
 * `overlapping`
-   * not the faintest idea how to do this
-      * a quick and simple answer
-      * if anybody has a solution, I will gladly add it
+   * this can be checked with
+      * using [['ST_IsSimple'|ST_Equals,IsClosed,IsSimple]]
 * `not closed`
+   * this can be checked with
+      * using [['ST_IsClosed'|ST_Equals,IsClosed,IsSimple]]
    * `ST_LineMerge(ST_Collect(soldner_segment))`
      * is here your friend
 
