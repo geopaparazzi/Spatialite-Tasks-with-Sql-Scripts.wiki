@@ -11,6 +11,17 @@ Most of these sample are based on experiences during an ongoing project
 * therefore will be updated often
 
 ---
-2014-04-01: Mark Johnson, Berlin Germany
+* `Commands`:
+   * [['ST_AddPoint'|ST_AddPoint]]
+   * [['ST_Equals,IsClosed,IsRing,IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
+   * [['ST_Line_Substring'|ST_Line_Substring]]
+   * [['ST_SetPoint'|ST_SetPoint]]
+
+* `Themes`: 
+   * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
+   * [['What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
+
+---
+2014-04-03: Mark Johnson, Berlin Germany
 
 ---
