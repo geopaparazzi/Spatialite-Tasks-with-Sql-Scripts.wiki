@@ -16,6 +16,7 @@ Most of these sample are based on experiences during an ongoing project
    * [['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
    * [['ST_Collect and ST_LineMerge'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['ST_Line_Substring'|ST_Line_Substring]]
+   * [['MakeLine (without 'ST_''|MakeLine]]
    * [['ST_SetPoint'|ST_SetPoint]]
 
 * `Themes`: 
@@ -23,6 +24,6 @@ Most of these sample are based on experiences during an ongoing project
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
 
 ---
-2014-04-03: Mark Johnson, Berlin Germany
+2014-04-05: Mark Johnson, Berlin Germany
 
 ---
