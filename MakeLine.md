@@ -6,7 +6,7 @@ Original Documentation [[`spatialite 4.1.0 SQL utility functions [non-standard] 
 Goal:
 * create a new LINESTRING Geometry, connection between 2 LINESTRINGs that already exist
 
-      * ![Show two LINESTRINGS to connect to](images/20140405.MakeLine.01.png)
+      * ![Showing the two LINESTRINGS to connect to](images/20140405.MakeLine.01.png)
 
 ```sql
 INSERT INTO berlin_ortsteil_segments
@@ -35,10 +35,9 @@ VALUES
  '1230-01-01',
  '1938-03-31'
 );
-
 ```
 
-After which we only need to adapt the LINESTRING, since the **Start/EndPoint** has already been set.  
+* After which we only need to adapt the LINESTRING, since the **Start/EndPoint** has already been set.  
 
       * ![Show new LINESTRING after MakeLine](images/20140405.MakeLine.02.png)
 
