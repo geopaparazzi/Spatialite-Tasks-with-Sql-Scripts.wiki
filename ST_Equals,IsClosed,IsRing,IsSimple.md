@@ -29,14 +29,46 @@ In this case shown here, I first had the **Start/EndPoint** problem and
 
 ```sql
 SELECT 
-ST_IsSimple((SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (335))) AS is_simple,
-ST_IsClosed((SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (335))) AS is_closed,
-AsEWKT((SELECT ST_StartPoint(soldner_segment) FROM berlin_ortsteil_segments WHERE id_segment = 373)) AS point_one,
-AsEWKT((SELECT ST_EndPoint(soldner_segment) FROM berlin_ortsteil_segments WHERE id_segment = 84)) AS point_two,
+ST_IsSimple
+(
+ (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+) AS is_simple,
+ST_IsClosed
+(
+ (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+) AS is_closed,
+AsEWKT
+(
+ (
+  SELECT ST_StartPoint
+  (
+   (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+  )
+ )
+) AS point_start,
+AsEWKT
+(
+ (
+  SELECT ST_EndPoint
+  (
+   (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+  )
+ )
+) AS point_end,
 ST_Equals
 ( 
- (SELECT ST_StartPoint(soldner_segment) FROM berlin_ortsteil_segments WHERE id_segment = 373),
- (SELECT ST_EndPoint(soldner_segment) FROM berlin_ortsteil_segments WHERE id_segment = 84)
+ (
+  SELECT ST_StartPoint
+  (
+   (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+  )
+ ),
+ (
+  SELECT ST_EndPoint
+  (
+   (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+  )
+ )
 ) AS is_equal;
 ```
 
