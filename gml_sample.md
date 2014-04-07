@@ -29,6 +29,13 @@
 </ogr:FeatureCollection>
 ```
 
+Using the command shown here:
+* [['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
+   * I copied the GML output of the geometry into the `gml_sample` above
+      * renaming `gml_sample` to `wilhelmsruh_1920`
+         * and loaded the `gml` into QGIS
+            * turning of the the other LINESTRING's being shown
+
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ogr:FeatureCollection
