@@ -34,7 +34,7 @@ Using the command shown here:
    * I copied the GML output of the geometry into the `gml_sample` above
       * renaming `gml_sample` to `wilhelmsruh_1920`
          * and loaded the `gml` into QGIS
-            * turning of the the other LINESTRING's being shown
+            * turning off the the other LINESTRING's being shown
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
