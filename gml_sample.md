@@ -62,7 +62,7 @@ Using the command shown here:
 
 This helped me resolve this problem:
 
-       * ![sloppy setting of EndPoint returning ST_IsSimple return FALSE (0)](images/20140407.ST_IsSimple.03.png)
+ ![sloppy setting of EndPoint returning ST_IsSimple return FALSE (0)](images/20140407.ST_IsSimple.03.png)
 
 
 ---
