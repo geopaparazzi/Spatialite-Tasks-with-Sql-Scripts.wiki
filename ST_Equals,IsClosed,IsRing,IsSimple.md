@@ -29,6 +29,7 @@ In this case shown here, I first had the **Start/EndPoint** problem and
 
 ```sql
 SELECT 
+(SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423)) AS line_merge, 
 ST_IsSimple
 (
  (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
@@ -71,13 +72,13 @@ ST_Equals
  )
 ) AS is_equal;
 ```
-
+* `line_merge` returns the Geometry for Viewing
 * `is_simple` returns **FALSE** (0)
 * `is_closed` returns **TRUE** (1)
 * `is_equal` returns **TRUE** (1)
 
 ```
-0 1 SRID=3068;POINT(35426.75747266755 14052.76416914919) SRID=3068;POINT(35426.75747266755 14052.76416914919) 1
+BLOB sz=1536 GEOMETRY 0 1 SRID=3068;POINT(35426.75747266755 14052.76416914919) SRID=3068;POINT(35426.75747266755 14052.76416914919) 1
 ```
 So the first problem was resolved and now I had to search the 35680.383315 meters long LINESTRING 
    * were I found this POINT about 33 cm over the LINESTRING:
@@ -89,6 +90,6 @@ So the first problem was resolved and now I had to search the 35680.383315 meter
       * ![after correction ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.02.png)
 
 ---
-2014-04-03: Mark Johnson, Berlin Germany
+2014-04-07: Mark Johnson, Berlin Germany
 
 ---
