@@ -1,5 +1,4 @@
 
-
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <ogr:FeatureCollection
@@ -18,6 +17,7 @@
       <ogr:geometryProperty>
 <!--
  Replace this comment with the result of the spatialite_gui GML output
+ (Rename 'gml_sample' to something useful and load in QGIS)
 -->  
       </ogr:geometryProperty>
     </ogr:gml_sample>
