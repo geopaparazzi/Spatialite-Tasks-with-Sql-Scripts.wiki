@@ -5,7 +5,7 @@ While working on some older borders, two new LINESTRINGs were created from exist
    * unfortunately, only for the southern portion would this be true
       * the northern reamined valid until 2001
    * the 2 LINESTRINGs are the vertical blue LINE that can be seen 
-* so we must merge these LINESTRINGs with [['ST_LineMerge'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]] 
+* so we must merge these LINESTRINGs with [['ST_LineMerge'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]] and ***split*** that
    * at the Intersection of the yellow horizontal LINESTRING, doing this with [['ST_Intersection'|ST_Intersects,ST_Intersection]]
       * the yellow LINESTRING also must be split at the same Intersection POINT
 
