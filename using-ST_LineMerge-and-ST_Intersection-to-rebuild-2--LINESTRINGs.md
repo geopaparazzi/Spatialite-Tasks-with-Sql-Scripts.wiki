@@ -189,6 +189,26 @@ WHERE id_segment IN (133);
 * create the West portion, with new common **Start/EndPoint**
 
 ```sql
+INSERT INTO berlin_ortsteil_segments 
+(
+ soldner_segment,
+ name,
+ comment,
+ belongs_to_01,
+ belongs_to_02,
+ valid_since,
+ valid_until
+)
+VALUES
+(
+ (SELECT line_merge FROM line_132_652 WHERE id_line=2),
+ 'Hohenschönhausen (Nord),Malchow 1985',
+ '',
+ '1911001105',
+ '1911001106',
+ '1985-09-01',
+ '2000-08-31'
+);
 ```
 
 * replace the West/East LINESTRING, with the East portion, that has been split with new common **Start/EndPoint**
@@ -203,7 +223,7 @@ soldner_segment=
 (
  SELECT line_split FROM line_132_652 WHERE id_line=2
 )
-WHERE id_segment IN (83);
+WHERE id_segment IN (652);
 ```
 
 * after-which a 
