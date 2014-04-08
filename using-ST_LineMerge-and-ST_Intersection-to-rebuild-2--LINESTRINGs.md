@@ -56,7 +56,7 @@ After checking that the results are correct
 * `geometry_intersection` has the following value:
    * `SRID=3068;POINT(31738.21701518122 27871.02492615875)`
 * the `EWKT` of `line_merge` has this:
-   * 
+
 ```
 SRID=3068;LINESTRING(31858.28480596125 25997.12530949264,
 31813.92927906492 26897.71705624269,
@@ -70,7 +70,7 @@ SRID=3068;LINESTRING(31858.28480596125 25997.12530949264,
 31999.95950935608 29470.44894953445,
 32043.05585828635 29469.29083059703)
 ```
-If you look closely, you will see that `geometry_intersection` as a POINT does **not** exist
+If you look closely, you will see that `geometry_intersection` as a POINT does **not** exist in `line_merge`
 * the same is true for `line_split`
 
 ```sql
