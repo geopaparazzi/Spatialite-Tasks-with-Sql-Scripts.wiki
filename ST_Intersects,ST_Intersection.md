@@ -38,6 +38,17 @@ ST_GeometryType
 ) AS geometry_type;
 ```
 
+This will return something like this:
+
+```
+1 BLOB sz=60 GEOMETRY POINT
+```
+The POINT will then look something like this:
+
+```
+SRID=3068;POINT(31738.21701518122 27871.02492615875)
+```
+
 ---
 2014-04-08: Mark Johnson, Berlin Germany
 
