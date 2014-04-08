@@ -55,6 +55,8 @@ After that check that the results are correct
 * important here is that `line_merge` 
    * is a `LINESTRING`  
       * and not a **MULTILINESTRING** or otherwise invalid
+
+In this case:
 * `geometry_intersection` has the following value:
    * `SRID=3068;POINT(31738.21701518122 27871.02492615875)`
 * the `EWKT` of `line_merge` has this:
