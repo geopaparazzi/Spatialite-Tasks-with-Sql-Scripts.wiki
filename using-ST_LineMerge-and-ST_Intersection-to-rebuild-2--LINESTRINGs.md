@@ -162,6 +162,50 @@ If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the o
 
 ---
 Now we can `UPDATE` or `INSERT` the geometries with the results in `line_132_652`
+* replace the North/South LINESTRING with new common **Start/EndPoint**
+
+```sql
+UPDATE berlin_ortsteil_segments 
+SET 
+name='Malchow,Wartenberg (Nord) 1920',
+valid_until='2000-01-01',
+soldner_segment=
+(
+ SELECT line_split FROM line_132_652 WHERE id_line=1
+)
+WHERE id_segment IN (132);
+
+UPDATE berlin_ortsteil_segments 
+SET 
+name='Malchow,Wartenberg (Süd) 1920',
+valid_until='1985-08-31',
+soldner_segment=
+(
+ SELECT line_merge FROM line_132_652 WHERE id_line=1
+)
+WHERE id_segment IN (133);
+```
+
+* create the West portion, with new common **Start/EndPoint**
+
+```sql
+```
+
+* replace the West/East LINESTRING, with the East portion, that has been split with new common **Start/EndPoint**
+
+```sql
+UPDATE berlin_ortsteil_segments 
+SET 
+name='Hohenschönhausen (Nord),Wartenberg 1985',
+belongs_to_01='1911001105',
+belongs_to_02='1911001107',
+soldner_segment=
+(
+ SELECT line_split FROM line_132_652 WHERE id_line=2
+)
+WHERE id_segment IN (83);
+```
+
 * after-which a 
    * `DROP TABLE line_132_652`
       * can be done
