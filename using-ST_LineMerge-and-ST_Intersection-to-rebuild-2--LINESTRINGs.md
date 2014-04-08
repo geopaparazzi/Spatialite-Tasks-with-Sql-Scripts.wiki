@@ -152,7 +152,8 @@ If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the o
 * with [['ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]]
    * it should fail
       * reason:
-         * `geometry_intersection` will have been added to the split LINESTRINGs
+         * the ** POINT** `geometry_intersection` will have been added to the split LINESTRINGs
+            * and are therefore different
 
 ---
 Now we can `UPDATE` or `INSERT` the geometries with the results in `line_132_652`
