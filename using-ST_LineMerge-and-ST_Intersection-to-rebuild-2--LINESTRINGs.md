@@ -51,7 +51,7 @@ CREATE TABLE line_132_652 AS
  AS line_split;
 ```
 
-After checking that the results are correct
+After that check that the results are correct
 * important here is that `line_merge` 
    * is a `LINESTRING`  
       * and not a **MULTILINESTRING** or otherwise invalid
