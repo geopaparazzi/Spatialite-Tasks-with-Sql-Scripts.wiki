@@ -73,6 +73,9 @@ SRID=3068;LINESTRING(31858.28480596125 25997.12530949264,
 If you look closely, you will see that `geometry_intersection` as a POINT does **not** exist in `line_merge`
 * the same is true for `line_split`
 
+---
+Now we will `split` both LINESTRINGs with the `geometry_intersection` and store the results in the `line_132_652` table:
+
 ```sql
 INSERT INTO line_132_652 
  SELECT 
