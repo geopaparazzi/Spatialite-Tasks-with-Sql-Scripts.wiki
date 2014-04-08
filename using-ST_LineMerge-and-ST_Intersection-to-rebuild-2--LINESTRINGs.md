@@ -120,8 +120,9 @@ INSERT INTO line_132_652
   ) AS line_split;
 ```
 Then, we should replace 
-* `1 AS id_line,` with **2 AS id_line,**
-* `line_merge` with **line_split** (all 4 cases)
+* `1 AS id_line,` with '**2 AS id_line,**' 
+* `line_merge` with '**line_split**' 
+   * (all 4 cases)
 
 and INSERT the new record.
 
