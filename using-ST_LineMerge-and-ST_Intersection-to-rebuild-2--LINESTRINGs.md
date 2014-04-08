@@ -32,16 +32,19 @@ Since it is very easy to goof up, we will use a temporary table to store the res
 CREATE TABLE line_132_652 AS
  SELECT 
  0 AS id_line,
+ -- the 2 LINESTRINGs that, after merging will be split
  (
   SELECT ST_LineMerge(ST_Collect(soldner_segment)) 
   FROM berlin_ortsteil_segments 
   WHERE id_segment IN (132,133)
  ) AS line_merge,
+ -- the POINT to use with ST_Line_Substring to split both LINESTRINGs
  ST_Intersection
  (
   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (132)),
   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
  ) AS geometry_intersection,
+ -- the LINESTRING that, also, will be split
  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
  AS line_split;
 ```
