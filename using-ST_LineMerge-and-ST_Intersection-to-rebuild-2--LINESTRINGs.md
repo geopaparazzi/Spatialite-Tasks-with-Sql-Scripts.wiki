@@ -145,6 +145,17 @@ WHERE id_line > 0;
 If `AsEWKT(EndPoint(line_merge))` and `AsEWKT(StartPoint(line_split))` are the same as `geometry_intersection`
 * the the results are correct
 
+If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the original LINESTRING
+* with [['ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]]
+   * it should fail
+      * reason:
+         * `geometry_intersection` will have been added to the split LINESTRINGs
+
+---
+Now we can `UPDATE` or `INSERT` the geometries with the results in `line_132_652`
+* after-which a 
+   * `DROP TABLE line_132_652`
+      * can be done
 
 ---
 2014-04-08: Mark Johnson, Berlin Germany
