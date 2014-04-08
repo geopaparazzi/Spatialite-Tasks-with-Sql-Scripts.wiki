@@ -20,7 +20,7 @@ First it is important to test that:
 
 The sample Sql in [['ST_Intersection'|ST_Intersects,ST_Intersection]] shows us that:
 * `is_intersects` is TRUE (1)
-* `geometry_intersection'  shows a valid POINT
+* `geometry_intersection`  shows a valid POINT
 * `geometry_type` shows us that the geometry returned is indeed a `POINT`
 
 So the pre-conditions are fulfilled.
