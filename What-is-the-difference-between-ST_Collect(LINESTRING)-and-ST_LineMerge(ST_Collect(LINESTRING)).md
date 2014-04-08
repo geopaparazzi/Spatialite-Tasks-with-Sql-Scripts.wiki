@@ -76,6 +76,9 @@ SRID=3068;LINESTRING(20227.37136504452 21116.58184714516,
 
 ---
 Sample based on [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
+* `LINESTRING 83` was a copy of '***LINESTRING 652***' 
+* `LINESTRING 652` was split using ST_Intersection
+   * the ST_Intersection `POINT` was added to the LINESTRING
 
 ```sql
 UPDATE berlin_ortsteil_segments SET 
