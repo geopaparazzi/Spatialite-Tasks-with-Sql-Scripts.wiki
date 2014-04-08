@@ -126,7 +126,7 @@ Then, we should replace
 * `line_merge` with '**line_split**' 
    * (all 4 cases)
 
-and INSERT the new record.
+and split `line_split` INSERTing the results.
 
 ---
 One way to check if the results are correct is:
