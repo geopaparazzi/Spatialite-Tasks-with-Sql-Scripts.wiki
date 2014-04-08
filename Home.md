@@ -25,6 +25,6 @@ Most of these sample are based on experiences during an ongoing project
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
 
 ---
-2014-04-05: Mark Johnson, Berlin Germany
+2014-04-08: Mark Johnson, Berlin Germany
 
 ---
