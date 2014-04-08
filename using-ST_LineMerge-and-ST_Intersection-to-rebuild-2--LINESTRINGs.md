@@ -32,13 +32,17 @@ Since it is very easy to goof up, we will use a temporary table to store the res
 CREATE TABLE line_132_652 AS
  SELECT 
  0 AS id_line,
- (SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments WHERE id_segment IN (132,133)) AS line_merge,
-ST_Intersection
-(
- (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (132)),
+ (
+  SELECT ST_LineMerge(ST_Collect(soldner_segment)) 
+  FROM berlin_ortsteil_segments 
+  WHERE id_segment IN (132,133)
+ ) AS line_merge,
+ ST_Intersection
+ (
+  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (132)),
+  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
+ ) AS geometry_intersection,
  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
-) AS geometry_intersection,
-(SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
  AS line_split;
 ```
 
