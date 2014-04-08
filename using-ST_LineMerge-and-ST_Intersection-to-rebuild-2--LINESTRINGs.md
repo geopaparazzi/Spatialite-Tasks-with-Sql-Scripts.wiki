@@ -18,6 +18,32 @@ First it is important to test that:
    * if not
       * [['ST_Line_Substring'|ST_Line_Substring]] will not work correctly
 
+The sample Sql in [['ST_Intersection'|ST_Intersects,ST_Intersection]] shows us that:
+* `is_intersects` is TRUE (1)
+* `geometry_intersection'  shows a valid POINT
+* `geometry_type` shows us that the geometry returned is indeed a `POINT`
+
+So the pre-conditions are fulfilled.
+
+Since it is very easy to goof up, we will use a temporary table to store the results
+* this avoiding destroying the original geometries
+
+```sql
+CREATE TABLE line_132_652 AS
+ SELECT 
+ 0 AS id_line,
+ (SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments WHERE id_segment IN (132,133)) AS line_merge,
+ST_Intersection
+(
+ (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (132)),
+ (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
+) AS geometry_intersection,
+(SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
+ AS line_split;
+```
+
+
+
 ---
 2014-04-08: Mark Johnson, Berlin Germany
 
