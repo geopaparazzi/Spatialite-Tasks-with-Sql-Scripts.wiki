@@ -77,6 +77,7 @@ If you look closely, you will see that `geometry_intersection` as a POINT does *
 
 ---
 Now we will `split` both LINESTRINGs with the `geometry_intersection` and store the results in the `line_132_652` table:
+* first `line_merge` 
 
 ```sql
 INSERT INTO line_132_652 
@@ -124,9 +125,9 @@ INSERT INTO line_132_652
 Then, we should replace 
 * `1 AS id_line,` with '**2 AS id_line,**' 
 * `line_merge` with '**line_split**' 
-   * (all 4 cases)
+   * all 4 cases
 
-and split `line_split` INSERTing the results.
+and split `line_split`, INSERTing the results.
 
 ---
 One way to check if the results are correct is:
@@ -148,7 +149,7 @@ WHERE id_line > 0;
 ```
 
 If `AsEWKT(EndPoint(line_merge))` and `AsEWKT(StartPoint(line_split))` are the same as `geometry_intersection`
-* the the results are correct
+* then the results are correct
 
 If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the original LINESTRING
 * with [['ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]]
