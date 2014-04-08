@@ -93,7 +93,7 @@ soldner_segment=
   ) 
  )
 )
-WHERE id_segment IN (652);
+WHERE id_segment IN (83);
 ```
 
 ---
