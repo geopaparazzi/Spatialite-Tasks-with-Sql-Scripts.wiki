@@ -50,10 +50,53 @@ CREATE TABLE line_132_652 AS
 ```
 
 After checking that the results are correct
-* important here that `line_merge` 
+* important here is that `line_merge` 
    * is a `LINESTRING`  
       * and not a **MULTILINESTRING** or otherwise invalid
 
+```sql
+INSERT INTO line_132_652 
+ SELECT 
+  1 AS id_line,
+  SanitizeGeometry
+  (
+   ST_Line_Substring
+   (
+    -- Parm 1: the LINESTRING to use
+    (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+    -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    0.0,
+    -- to the selected POINT
+    ST_Line_Locate_Point
+    (
+     -- Parm 1: the line to use
+     (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+     -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
+     (SELECT geometry_intersection FROM line_132_652 WHERE id_line = 0)
+    )
+   )
+  ) AS line_merge,
+  (SELECT geometry_intersection FROM line_132_652 WHERE id_line = 0)
+  AS geometry_intersection,
+  SanitizeGeometry
+  (
+   ST_Line_Substring
+   (
+    -- Parm 1: the LINESTRING to use
+    (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+    -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    ST_Line_Locate_Point
+    (
+     -- Parm 1: the line to use
+     (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+     -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
+     (SELECT geometry_intersection FROM line_132_652 WHERE id_line = 0)
+    ),
+    -- to the end of the LINESTRING
+    1.0
+   )
+  ) AS line_split;
+```
 
 
 ---
