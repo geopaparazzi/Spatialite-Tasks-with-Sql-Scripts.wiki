@@ -56,7 +56,8 @@ After checking that the results are correct
 * `geometry_intersection` has the following value:
    * `SRID=3068;POINT(31738.21701518122 27871.02492615875)`
 * the `EWKT` of `line_merge` has this:
-   * ```
+   * 
+```
 SRID=3068;LINESTRING(31858.28480596125 25997.12530949264,
 31813.92927906492 26897.71705624269,
 31726.22074366048 27627.40293486569,
