@@ -32,7 +32,7 @@ Since it is very easy to goof up, we will use a temporary table to store the res
 CREATE TABLE line_132_652 AS
  SELECT 
  0 AS id_line,
- -- the 2 LINESTRINGs that, after merging will be split
+ -- the 2 LINESTRINGs that, after merging, will be split
  (
   SELECT ST_LineMerge(ST_Collect(soldner_segment)) 
   FROM berlin_ortsteil_segments 
@@ -48,6 +48,11 @@ CREATE TABLE line_132_652 AS
  (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652))
  AS line_split;
 ```
+
+After checking that the results are correct
+* important here that `line_merge` 
+   * is a `LINESTRING`  
+      * and not a **MULTILINESTRING** or otherwise invalid
 
 
 
