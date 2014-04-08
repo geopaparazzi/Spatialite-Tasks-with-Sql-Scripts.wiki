@@ -53,6 +53,24 @@ After checking that the results are correct
 * important here is that `line_merge` 
    * is a `LINESTRING`  
       * and not a **MULTILINESTRING** or otherwise invalid
+* `geometry_intersection` has the following value:
+   * `SRID=3068;POINT(31738.21701518122 27871.02492615875)`
+* the `EWKT` of `line_merge` has this:
+   * ```
+SRID=3068;LINESTRING(31858.28480596125 25997.12530949264,
+31813.92927906492 26897.71705624269,
+31726.22074366048 27627.40293486569,
+31738.7514254823 27881.87780669689,
+31748.22196248423 28205.51445156485,
+31752.17515451253 28372.29933159583,
+31772.46526644813 28600.13603332037,
+31812.57272384351 29065.34748782119,
+31848.78366324592 29477.96249998423,
+31999.95950935608 29470.44894953445,
+32043.05585828635 29469.29083059703)
+```
+If you look closely, you will see that `geometry_intersection` as a POINT does **not** exist
+* the same is true for `line_split`
 
 ```sql
 INSERT INTO line_132_652 
@@ -97,6 +115,12 @@ INSERT INTO line_132_652
    )
   ) AS line_split;
 ```
+Then, we should replace 
+* `1 AS id_line,` with **2 AS id_line,**
+* `line_merge` with **line_split** (all 4 cases)
+
+and INSERT the new record.
+
 
 
 ---
