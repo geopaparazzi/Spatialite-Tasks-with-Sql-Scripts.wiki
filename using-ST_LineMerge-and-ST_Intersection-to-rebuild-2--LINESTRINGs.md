@@ -155,7 +155,7 @@ If `AsEWKT(EndPoint(line_merge))` and `AsEWKT(StartPoint(line_split))` are the s
 
 If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the original LINESTRING
 * with [['ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]]
-   * it should fail
+   * it will fail ([['sql used in ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]])
       * reason:
          * the ***POINT*** `geometry_intersection` will have been added to the split LINESTRINGs
             * and are therefore different
