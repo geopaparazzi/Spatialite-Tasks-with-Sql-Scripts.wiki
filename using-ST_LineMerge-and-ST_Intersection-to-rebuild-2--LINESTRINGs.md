@@ -126,6 +126,24 @@ Then, we should replace
 
 and INSERT the new record.
 
+```sql
+SELECT
+ id_line,
+ -- this POINT will always be different
+ AsEWKT(StartPoint(line_merge)) AS start_point_merge,
+ -- this POINT should always be the same as geometry_intersection
+ AsEWKT(EndPoint(line_merge)) AS end_point_merge,
+ -- this POINT should always be the same as geometry_intersection
+ AsEWKT(StartPoint(line_split)) AS start_point_split,
+ -- this POINT will always be different
+ AsEWKT(EndPoint(line_split)) AS end_point_split
+FROM line_132_652 
+ -- skip the original LINESTRINGs
+WHERE id_line > 0;
+```
+
+If `AsEWKT(EndPoint(line_merge))` and `AsEWKT(StartPoint(line_split))` are the same as `geometry_intersection`
+* the the results are correct
 
 
 ---
