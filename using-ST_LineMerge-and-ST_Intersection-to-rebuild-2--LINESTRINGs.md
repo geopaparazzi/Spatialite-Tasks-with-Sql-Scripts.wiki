@@ -126,6 +126,9 @@ Then, we should replace
 
 and INSERT the new record.
 
+---
+One way to check if the results are correct is:
+
 ```sql
 SELECT
  id_line,
