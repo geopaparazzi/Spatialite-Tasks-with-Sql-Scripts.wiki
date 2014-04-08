@@ -25,8 +25,10 @@ The sample Sql in [['ST_Intersection'|ST_Intersects,ST_Intersection]] shows us t
 
 So the pre-conditions are fulfilled.
 
+---
+
 Since it is very easy to goof up, we will use a temporary table to store the results
-* this avoiding destroying the original geometries
+* thus avoiding destroying the original geometries
 
 ```sql
 CREATE TABLE line_132_652 AS
