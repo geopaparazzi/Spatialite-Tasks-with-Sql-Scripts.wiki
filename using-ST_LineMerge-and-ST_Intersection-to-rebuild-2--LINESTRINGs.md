@@ -31,7 +31,7 @@ Since it is very easy to goof up, we will use a temporary table to store the res
 * thus avoiding destroying the original geometries
 
 ```sql
-CREATE TABLE line_132_652 AS
+CREATE TABLE line_merge_split AS
  SELECT 
  0 AS id_line,
  -- the 2 LINESTRINGs that, after merging, will be split
@@ -82,7 +82,7 @@ Now we will `split` both LINESTRINGs with the `geometry_intersection` and store 
 * first `line_merge` 
 
 ```sql
-INSERT INTO line_132_652 
+INSERT INTO line_merge_split
  SELECT 
   1 AS id_line,
   SanitizeGeometry
@@ -90,34 +90,34 @@ INSERT INTO line_132_652
    ST_Line_Substring
    (
     -- Parm 1: the LINESTRING to use
-    (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+    (SELECT line_merge FROM line_merge_split WHERE id_line = 0),
     -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
     0.0,
     -- to the selected POINT
     ST_Line_Locate_Point
     (
      -- Parm 1: the line to use
-     (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+     (SELECT line_merge FROM line_merge_split WHERE id_line = 0),
      -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
-     (SELECT geometry_intersection FROM line_132_652 WHERE id_line = 0)
+     (SELECT geometry_intersection FROM line_merge_split WHERE id_line = 0)
     )
    )
   ) AS line_merge,
-  (SELECT geometry_intersection FROM line_132_652 WHERE id_line = 0)
+  (SELECT geometry_intersection FROM line_merge_split WHERE id_line = 0)
   AS geometry_intersection,
   SanitizeGeometry
   (
    ST_Line_Substring
    (
     -- Parm 1: the LINESTRING to use
-    (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+    (SELECT line_merge FROM line_merge_split WHERE id_line = 0),
     -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
     ST_Line_Locate_Point
     (
      -- Parm 1: the line to use
-     (SELECT line_merge FROM line_132_652 WHERE id_line = 0),
+     (SELECT line_merge FROM line_merge_split WHERE id_line = 0),
      -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
-     (SELECT geometry_intersection FROM line_132_652 WHERE id_line = 0)
+     (SELECT geometry_intersection FROM line_merge_split WHERE id_line = 0)
     ),
     -- to the end of the LINESTRING
     1.0
@@ -145,7 +145,7 @@ SELECT
  AsEWKT(StartPoint(line_split)) AS start_point_split,
  -- this POINT will always be different
  AsEWKT(EndPoint(line_split)) AS end_point_split
-FROM line_132_652 
+FROM line_merge_split 
  -- skip the original LINESTRINGs
 WHERE id_line > 0;
 ```
@@ -161,7 +161,7 @@ If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the o
             * and are therefore different
 
 ---
-Now we can `UPDATE` or `INSERT` the geometries with the results in `line_132_652`
+Now we can `UPDATE` or `INSERT` the geometries with the results in `line_merge_split`
 * replace the North/South LINESTRING with new common **Start/EndPoint**
 
 ```sql
@@ -171,7 +171,7 @@ name='Malchow,Wartenberg (Nord) 1920',
 valid_until='2000-01-01',
 soldner_segment=
 (
- SELECT line_split FROM line_132_652 WHERE id_line=1
+ SELECT line_split FROM line_merge_split WHERE id_line=1
 )
 WHERE id_segment IN (132);
 
@@ -181,7 +181,7 @@ name='Malchow,Wartenberg (Süd) 1920',
 valid_until='1985-08-31',
 soldner_segment=
 (
- SELECT line_merge FROM line_132_652 WHERE id_line=1
+ SELECT line_merge FROM line_merge_split WHERE id_line=1
 )
 WHERE id_segment IN (133);
 ```
@@ -201,7 +201,7 @@ INSERT INTO berlin_ortsteil_segments
 )
 VALUES
 (
- (SELECT line_merge FROM line_132_652 WHERE id_line=2),
+ (SELECT line_merge FROM line_merge_split WHERE id_line=2),
  'Hohenschönhausen (Nord),Malchow 1985',
  '',
  '1911001105',
@@ -221,16 +221,16 @@ belongs_to_01='1911001105',
 belongs_to_02='1911001107',
 soldner_segment=
 (
- SELECT line_split FROM line_132_652 WHERE id_line=2
+ SELECT line_split FROM line_merge_split WHERE id_line=2
 )
 WHERE id_segment IN (652);
 ```
 
 * after-which a 
-   * `DROP TABLE line_132_652`
+   * `DROP TABLE line_merge_split`
       * can be done
 
 ---
-2014-04-08: Mark Johnson, Berlin Germany
+2014-04-10: Mark Johnson, Berlin Germany
 
 ---
