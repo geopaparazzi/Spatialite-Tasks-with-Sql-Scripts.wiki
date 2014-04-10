@@ -78,7 +78,7 @@ If you look closely, you will see that `geometry_intersection` as a POINT does *
 * the same is true for `line_split`
 
 ---
-Now we will `split` both LINESTRINGs with the `geometry_intersection` and store the results in the `line_132_652` table:
+Now we will `split` both LINESTRINGs with the `geometry_intersection` and store the results in the `line_merge_split` table:
 * first `line_merge` 
 
 ```sql
