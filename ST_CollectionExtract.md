@@ -1,7 +1,12 @@
-
-Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators
-[GEOS advanced features]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
+Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
    * ST_CollectionExtract( geom Geometry , type Integer ) : Geometry
+
+* While using  [['ST_Intersection'|ST_Intersects,ST_Intersection]] I received a `GEOMETRYCOLLECTION`
+   * it had 1 POINT and LINESTRINGs
+      * the red LINESTRING crosses the blue LINESTRING and merges later into the blue LINESTRING
+         * Goal: is to cut the red LINESTRING where it crosses the blue LINESTRING, removing the rest
+
+ ![multiple results from ST_Intersection](images/20140414.ST_Intersection.02.png)
 
 ```sql
 SELECT 
@@ -42,6 +47,17 @@ ST_GeometryType
   1
  )
 ) AS geometry_type;
+```
+
+This returned something like this:
+
+```
+1 BLOB sz=69 GEOMETRY MULTIPOINT
+```
+The POINT will then look something like this:
+
+```
+SRID=3068;MULTIPOINT(31728.54049562893 20279.87778570565)
 ```
 
 ---
