@@ -54,6 +54,8 @@ SRID=3068;POINT(31738.21701518122 27871.02492615875)
 It is important that a ***POINT*** is received.
 * I just received a `GEOMETRYCOLLECTION`
    * it had 1 POINT and LINESTRINGs
+      * the red LINESTRING crosses the blue LINESTRING and merges later into the blue LINESTRING
+         * Goal: is to cut the red LINESTRING where it crosses the blue LINESTRING, removing the rest
 
  ![multiple results from ST_Intersection](images/20140414.ST_Intersection.02.png)
 
