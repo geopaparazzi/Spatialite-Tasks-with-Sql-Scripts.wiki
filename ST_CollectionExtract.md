@@ -4,7 +4,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 * While using  [['ST_Intersection'|ST_Intersects,ST_Intersection]] I received a `GEOMETRYCOLLECTION`
    * it had 1 POINT and LINESTRINGs
       * the red LINESTRING crosses the blue LINESTRING and merges later into the blue LINESTRING
-         * Goal: is to cut the red LINESTRING where it crosses the blue LINESTRING, removing the rest
+         * Goal: is to cut the red LINESTRING where it crosses the blue LINESTRING
+            * removing the upper portion that merges with the blue LINESTRING laster
 
  ![multiple results from ST_Intersection](images/20140414.ST_Intersection.02.png)
 
