@@ -52,10 +52,8 @@ SRID=3068;POINT(31738.21701518122 27871.02492615875)
 ---
 
 It is important that a ***POINT*** is received.
-* I just received a `GEOMETRYCOLLECTION`
-   * it had 1 POINT and LINESTRINGs
-
- ![multiple results from ST_Intersection](images/20140414.ST_Intersection.02.png)
+* if a `GEOMETRYCOLLECTION` is received, where a single POINT has been found
+   * then [['ST_CollectionExtract'|ST_CollectionExtract]] can be used
 
 ---
 2014-04-14: Mark Johnson, Berlin Germany
