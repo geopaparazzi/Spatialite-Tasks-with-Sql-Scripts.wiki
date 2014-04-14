@@ -104,6 +104,9 @@ UPDATE berlin_ortsteil_segments SET soldner_segment =
 WHERE id_segment IN (680);
 ```
 
+The final result now looks like this:
+
+ ![after cutting with multiple results from ST_Intersection](images/20140414.ST_Intersection.03.png)
 
 ---
 2014-04-14: Mark Johnson, Berlin Germany
