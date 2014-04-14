@@ -8,6 +8,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 
  ![multiple results from ST_Intersection](images/20140414.ST_Intersection.02.png)
 
+So we will adapt the sql to use ST_CollectionExtract to extract from the `GEOMETRYCOLLECTION` the needed `POINT`
+
 ```sql
 SELECT 
 ST_Intersects
