@@ -14,7 +14,6 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
    * it will look for common **Start/EndPoint** of the LINESTRING's
       * each of the LINESTRINGs in the MULTILINESTRING will reflect the original LINESTRING
 
-
 ```sql
 SELECT 
  ST_Collect(soldner_segment) AS collect_linestrings,
@@ -74,6 +73,31 @@ SRID=3068;LINESTRING(20227.37136504452 21116.58184714516,
 
 * if **none** of the given `soldner_segment` LINESTRINGs were **not** found (invalid numbers)
    * `NULL` will be returned
+
+---
+Sample based on [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
+* `LINESTRING 83` was a copy of '***LINESTRING 652***' 
+* `LINESTRING 652` was split using ST_Intersection
+   * the ST_Intersection `POINT` will be added to the merged LINESTRING
+
+```sql
+UPDATE berlin_ortsteil_segments SET 
+soldner_segment=
+(
+ SELECT 
+ ST_LineMerge
+ (
+  ST_Collect
+  (
+   -- first part if LINESTRING
+   (SELECT line_merge FROM line_132_652 WHERE id_line=2),
+   -- second part if LINESTRING
+   (SELECT line_split FROM line_132_652 WHERE id_line=2)
+  ) 
+ )
+)
+WHERE id_segment IN (83);
+```
 
 ---
 2014-04-01: Mark Johnson, Berlin Germany

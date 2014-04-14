@@ -90,6 +90,24 @@ So the first problem was resolved and now I had to search the 35680.383315 meter
       * ![after correction ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.02.png)
 
 ---
-2014-04-07: Mark Johnson, Berlin Germany
+Sample based on [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
+
+```sql
+SELECT 
+ST_Equals
+( 
+ ( -- original LINESTRING before splitting with Intersection POINT
+  SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (652)
+ ),
+ ( -- split and merged LINESTRING with 'geometry_intersection' added as common POINT
+  SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (83)
+ )
+) AS is_equal;
+```
+returns FALSE (0)  - as expected
+* the ***POINT*** `geometry_intersection` has been added to the split LINESTRING
+
+---
+2014-04-08: Mark Johnson, Berlin Germany
 
 ---

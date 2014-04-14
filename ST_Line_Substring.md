@@ -50,6 +50,7 @@ SanitizeGeometry
    -- Parm 1: the line to use
    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment = 64),
    -- Parm 2: the POINT to search for [will return a value between 0.0 and 1.0]
+   -- if the LINESTRING has 10 POINTS, the first woult be '1' the last '10' - 1-based
    (SELECT ST_PointN(soldner_segment,14)  FROM berlin_ortsteil_segments WHERE id_segment = 64)
   )
  )
