@@ -62,6 +62,48 @@ The POINT will then look something like this:
 SRID=3068;MULTIPOINT(31728.54049562893 20279.87778570565)
 ```
 
+The following sql was used to UPDATE the red LINESTRING with the portion that we needed
+   * ***Note*** : the received `MULTIPOINT` ***must*** be cast to a `POINT`
+
+
+```sql
+UPDATE berlin_ortsteil_segments SET soldner_segment = 
+ SanitizeGeometry
+ (
+  ST_Line_Substring
+  (
+   -- Parm 1: the LINESTRING to use
+   (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (680)),
+   -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+   ST_Line_Locate_Point
+   (
+    (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (680)),
+    -- the single POINT in the MULTIPOINT must be cast to a POINT
+    CastToPoint
+    (
+     ST_CollectionExtract
+     (
+      ST_Intersection
+      (
+       -- first LINESTRING
+       (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (680)),
+       -- second LINESTRING
+       (SELECT soldner_segment FROM berlin_ortsteil_segments WHERE id_segment IN (106))
+       -- returns the geometry (if any)
+      ),
+      -- 1 = POINT, 2=LINESTRING, 3=POLYGON
+      1
+     )
+    )
+   ),
+   -- to the end of the LINESTRING
+   1.0
+  )
+ ) 
+WHERE id_segment IN (680);
+```
+
+
 ---
 2014-04-14: Mark Johnson, Berlin Germany
 
