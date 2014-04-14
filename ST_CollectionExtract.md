@@ -105,6 +105,8 @@ WHERE id_segment IN (680);
 ```
 
 The final result now looks like this:
+* the lower blue LINESTRING (valid until 1938) and the red LINESTRING (valid since 1938)
+   * now will use the common blue upper LINESTRING (valid until present)
 
  ![after cutting with multiple results from ST_Intersection](images/20140414.ST_Intersection.03.png)
 
