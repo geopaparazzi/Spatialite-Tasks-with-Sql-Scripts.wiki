@@ -41,7 +41,7 @@ There are 3 Database types to support:
 ---
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 
-   * VECTOR_LAYERS_QUERY_EXTENT_VALID_V4
+   * **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4**
       * this query will only return ***valid*** records
 ```sql
 SELECT  
@@ -95,13 +95,48 @@ This will return 3 fields:
 
 
    * **VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4**
-      * this query will only return ***valid*** records
+      * this query will only return ***invalid*** records
+
 ```sql
+SELECT  
+ vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
+ CASE WHEN vector_layers_statistics.row_count IS NULL THEN 'row_count' ELSE  vector_layers_statistics.row_count END ||';'|| 
+ CASE WHEN vector_layers_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE vector_layers_statistics.extent_min_x END ||','|| 
+ CASE WHEN vector_layers_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE vector_layers_statistics.extent_min_y END ||','|| 
+ CASE WHEN vector_layers_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE vector_layers_statistics.extent_max_x END ||','|| 
+ CASE WHEN vector_layers_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE vector_layers_statistics.extent_max_y END ||';'|| 
+ CASE WHEN vector_layers_statistics.last_verified IS NULL THEN 'last_verified' ELSE vector_layers_statistics.last_verified END AS vector_extent 
+FROM  
+ vector_layers_statistics INNER JOIN vector_layers ON 
+ vector_layers_statistics.table_name = vector_layers.table_name AND 
+ vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
+WHERE 
+ (vector_layers_statistics.row_count IS NULL) OR 
+ (vector_layers_statistics.row_count == 0) OR 
+ (vector_layers_statistics.extent_min_x IS NULL) OR
+ (vector_layers_statistics.extent_min_y IS NULL) OR 
+ (vector_layers_statistics.extent_max_x IS NULL) OR 
+ (vector_layers_statistics.extent_max_y IS NULL) 
+ORDER BY 
+ vector_layers_statistics.layer_type DESC, 
+ vector_layers_statistics.table_name ASC, 
+ vector_layers_statistics.geometry_column ASC;
 ```
 
-   * VECTOR_LAYERS_QUERY_EXTENT_VALID_V4
-      * this query will only return ***valid*** records
+   * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
+      * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
+SELECT  
+ vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
+FROM  
+ vector_layers_statistics INNER JOIN  vector_layers ON  vector_layers_statistics.table_name =  vector_layers.table_name AND
+ vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
+ORDER BY 
+ vector_layers_statistics.layer_type DESC, 
+ vector_layers_statistics.table_name ASC, 
+ vector_layers_statistics.geometry_column ASC;
 ```
 	
 ---
