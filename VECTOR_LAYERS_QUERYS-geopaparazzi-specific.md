@@ -298,6 +298,53 @@ ORDER BY
    * **LAYERS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
 ```sql
+SELECT 
+ f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
+ CASE 
+  WHEN type = 'GEOMETRY' THEN '0' 
+  WHEN type = 'POINT' THEN '1' 
+  WHEN type = 'LINESTRING' THEN '2' 
+  WHEN type = 'POLYGON' THEN '3' 
+  WHEN type = 'MULTIPOINT' THEN '4' 
+  WHEN type = 'MULTILINESTRING' THEN '5' 
+  WHEN type = 'MULTIPOLYGON' THEN '6' 
+  WHEN type = 'GEOMETRYCOLLECTION' THEN '7' 
+ END||';'||
+ CASE 
+  WHEN ((coord_dimension = '2') OR (coord_dimension = 'XY')) THEN '2' 
+  WHEN ((coord_dimension = '3') OR (coord_dimension = 'XYZ') OR (coord_dimension = 'XYM')) THEN '3' 
+  WHEN ((coord_dimension = '4') OR (coord_dimension = 'XYZM')) THEN '4' 
+ END||';'||srid||';'||spatial_index_enabled||';' AS vector_data,
+ CASE 
+  WHEN layer_statistics.row_count IS NULL THEN 'row_count' ELSE layer_statistics.row_count 
+ END ||';'|| 
+ CASE 
+  WHEN layer_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE layer_statistics.extent_min_x 
+ END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE layer_statistics.extent_min_y 
+ END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE layer_statistics.extent_max_x 
+ END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE layer_statistics.extent_max_y 
+ END ||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+ geometry_columns.f_table_name = layer_statistics.table_name AND 
+ geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+WHERE 
+ (layer_statistics.row_count IS NULL) OR
+ (layer_statistics.row_count == 0) OR
+ (layer_statistics.extent_min_x IS NULL) OR
+ (layer_statistics.extent_min_y IS NULL) OR
+ (layer_statistics.extent_max_x IS NULL) OR
+ (layer_statistics.extent_max_y IS NULL) 
+ORDER BY  
+ layer_statistics.table_name ASC,
+ layer_statistics.geometry_column ASC;
 ```
 
 * This query will attempt to return information that should never fail:
