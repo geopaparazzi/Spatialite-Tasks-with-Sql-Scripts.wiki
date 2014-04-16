@@ -93,6 +93,16 @@ This will return 3 fields:
          * `y_max` 
       *  `date-time stamp` : not used by geopaparazzi
 
+
+   * **VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4**
+      * this query will only return ***valid*** records
+```sql
+```
+
+   * VECTOR_LAYERS_QUERY_EXTENT_VALID_V4
+      * this query will only return ***valid*** records
+```sql
+```
 	
 ---
 * for spatialite 4.0 with non-working `vector_layers_statistics`
