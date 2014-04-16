@@ -39,6 +39,11 @@ There are 3 Database types to support:
          * thus different query’s must be used
 
 ---
+**Goals**:
+* despite the different sql needed
+   * the returned result should be the same
+
+---
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 
    * **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4**
