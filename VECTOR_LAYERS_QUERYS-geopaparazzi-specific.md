@@ -29,7 +29,7 @@ There are 3 Database types to support:
    *  but still has a valid `layers_statistics` table
       * mostly original 3.1.0 databases 
          * where `UpdateLayerStatistics` has ***not*** been called for each table
-            * this is a situation that ***can be permanently*** resolved by geopaparazzi
+            * this is a situation that ***can be permanently*** resolved by `geopaparazzi`
                * `SELECT UpdateLayerStatistics('table_name','geometry_name');`
                   * returns 1 and `valid vector_layers_statistics` has a valid entry
 
@@ -42,6 +42,14 @@ There are 3 Database types to support:
 **Goals**:
 * despite the different sql needed
    * the returned result should be the same
+
+---
+**Tips**:
+* before coping a Database for use with `geopaparazzi` 
+   * the **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4** sql should be run against the Database 
+      * using `spatialite_gui` 
+   * only when this shows the correct results
+      * can you assume that it will work correctly with `geopaparazzi`
 
 ---
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
