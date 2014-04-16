@@ -56,7 +56,8 @@ SELECT
  vector_layers_statistics.extent_max_x||','|| vector_layers_statistics.extent_max_y||';'|| vector_layers_statistics.last_verified AS vector_extent 
 FROM  
  vector_layers_statistics INNER JOIN vector_layers ON 
-  vector_layers_statistics.table_name =  vector_layers.table_name AND vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
+ vector_layers_statistics.table_name =  vector_layers.table_name AND 
+ vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
 WHERE 
  (vector_layers_statistics.row_count IS NOT NULL) AND 
  (vector_layers_statistics.row_count > 0) AND 
