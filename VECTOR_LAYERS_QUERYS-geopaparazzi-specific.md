@@ -149,7 +149,7 @@ This will return the same 3 fields above:
 
 * This query will attempt to return information that should never fail:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
-      * this query will minimal information on a ***valid*** or ***invalid*** database
+      * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT  
  vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
@@ -252,9 +252,13 @@ ORDER BY
  vector_layers.table_name ASC, 
  vector_layers.geometry_column ASC;
 ```
+* this query may not be needed since
+   * **LAYER_QUERY_EXTENT_INVALID_V4**
+      * will now be used
 
 ---
 * for pre-spatialite 4.0 Databases `tables`
+   * **Note**: these queries will **not** run on spatialite 4.* Databases
 
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
@@ -351,7 +355,35 @@ ORDER BY
    * **LAYERS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
+SELECT 
+ f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
+ CASE 
+  WHEN type = 'GEOMETRY' THEN '0' 
+  WHEN type = 'POINT' THEN '1' 
+  WHEN type = 'LINESTRING' THEN '2' 
+  WHEN type = 'POLYGON' THEN '3' 
+  WHEN type = 'MULTIPOINT' THEN '4' 
+  WHEN type = 'MULTILINESTRING' THEN '5' 
+  WHEN type = 'MULTIPOLYGON' THEN '6' 
+  WHEN type = 'GEOMETRYCOLLECTION' THEN '7' 
+ END||';'||
+ CASE 
+  WHEN ((coord_dimension = '2') OR (coord_dimension = 'XY')) THEN '2' 
+  WHEN ((coord_dimension = '3') OR (coord_dimension = 'XYZ') OR (coord_dimension = 'XYM')) THEN '3' 
+  WHEN ((coord_dimension = '4') OR (coord_dimension = 'XYZM')) THEN '4' 
+ END||';'||srid||';'||spatial_index_enabled||';' AS vector_data 
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+ geometry_columns.f_table_name = layer_statistics.table_name AND 
+ geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+ORDER BY  
+ layer_statistics.table_name ASC,
+ layer_statistics.geometry_column ASC;
 ```
+* this query may not be needed since
+   * **LAYER_QUERY_EXTENT_INVALID_V4**
+      * will now be used
 
 ---
 * for pre-spatialite 4.0 Databases `views`
@@ -372,6 +404,11 @@ This will return the first 2 fields above:
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
 ```
+
+* this query may not be needed since
+   * **LAYER_QUERY_EXTENT_INVALID_V4**
+      * will now be used
+
 ---
 ---
 
