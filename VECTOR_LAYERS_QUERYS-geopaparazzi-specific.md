@@ -42,6 +42,7 @@ There are 3 Database types to support:
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 
    * VECTOR_LAYERS_QUERY_EXTENT_VALID_V4
+      * this query will only return ***valid*** records
 ```sql
 SELECT  
  vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
@@ -64,6 +65,35 @@ ORDER BY
  vector_layers_statistics.geometry_column ASC;
 ```
 
+This will return 3 fields:
+* `vector_key`
+   * `geometries_berlin_1307;soldner_segments;SpatialView;ROWID;-1`
+      * `table-name` 
+      * `geometry-name` 
+      * `table-type` : only `SpatialView` or `SpatialTable`
+      * `Primary-Key` : ***ROWID*** will be later replaced with the real PK
+      * `Row count` : ***-1*** will be later replaced with the real row count
+* `vector_data`
+   * `5;2;3068;1;`
+      * `geometry-type` : 2 = `LINESTRING` ; 5 = `POLYGON` 
+         * older spatialite databases ***can*** have `LINESTRING` or `POLYGON`
+            * this will be replaced later with the numeric value used today
+      * `coordinate dimension` : 2 = XY
+      *  `srid` : the srid of the geometry (here `Soldner Berlin`)
+      * `Spatial Index Status` : 1 = Spatial Index is activ
+         * if this is `true` : a recovery can be attempted by `geopaparazzi`
+         * otherwise the geometry will be considered `invalid`
+* `vector_extent`
+   * `2;24276.0426920011,20506.4637327919,25863.544725456,21938.6169137599;2014-04-15T05:20:10.254Z`
+      *  `row count` : this will replace the above `-1` 
+      *  `bounds` : separated with a  `,`
+         * `x_min` 
+         * `y_min` 
+         * `x_max` 
+         * `y_max` 
+      *  `date-time stamp` : not used by geopaparazzi
+
+	
 ---
 * for spatialite 4.0 with non-working `vector_layers_statistics`
 
