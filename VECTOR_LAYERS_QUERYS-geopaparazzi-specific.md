@@ -93,7 +93,7 @@ This will return 3 fields:
          * `y_max` 
       *  `date-time stamp` : not used by geopaparazzi
 
-
+* This query will attempt to analyze what error has occurred 
    * **VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
 
@@ -124,6 +124,12 @@ ORDER BY
  vector_layers_statistics.geometry_column ASC;
 ```
 
+This will return the same 3 fields above:
+* only those fields have no ***valid*** value
+   * will return the `field-name` 
+      * in this way we can attempt to decide if a recovery is possible 
+
+This will return the first 2 fields above:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
@@ -138,6 +144,11 @@ ORDER BY
  vector_layers_statistics.table_name ASC, 
  vector_layers_statistics.geometry_column ASC;
 ```
+
+This will return the first 2 fields above:
+* this query may not be needed since
+   * **VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4**
+      * will now be used
 	
 ---
 * for spatialite 4.0 with non-working `vector_layers_statistics`
