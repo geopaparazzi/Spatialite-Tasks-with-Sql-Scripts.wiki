@@ -466,12 +466,13 @@ ORDER BY
 
 ---
 * for pre-spatialite 4.0 Databases `views`
+   * **Note**: `read_only` will be to `0` as default
 
    * **VIEWS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
 ```sql
 SELECT 
- views_geometry_columns.view_name||';'||views_geometry_columns.view_geometry||';'||
+ view_name||';'||view_geometry||';'||
  'SpatialView'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
