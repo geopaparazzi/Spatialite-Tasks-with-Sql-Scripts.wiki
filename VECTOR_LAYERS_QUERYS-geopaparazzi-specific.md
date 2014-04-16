@@ -83,7 +83,7 @@ This will return 3 fields:
       * `geometry-name` 
       * `table-type` : only `SpatialView` or `SpatialTable`
       * `Primary-Key` : ***ROWID*** will be later replaced with the real PK
-      * `Row count` : ***-1*** will be later replaced with the real row count
+      * `View read-only` : ***-1*** will be later replaced with the real value (`0` or `1`)
 * `vector_data`
    * `5;2;3068;1;`
       * `geometry-type` : 2 = `LINESTRING` ; 5 = `POLYGON` 
@@ -96,7 +96,7 @@ This will return 3 fields:
          * otherwise the geometry will be considered `invalid`
 * `vector_extent`
    * `2;24276.0426920011,20506.4637327919,25863.544725456,21938.6169137599;2014-04-15T05:20:10.254Z`
-      *  `row count` : this will replace the above `-1` 
+      *  `row count` : amount of rows
       *  `bounds` : separated with a  `,`
          * `x_min` 
          * `y_min` 
@@ -472,7 +472,7 @@ ORDER BY
 ```sql
 SELECT 
  views_geometry_columns.view_name||';'||views_geometry_columns.view_geometry||';'||
- 'SpatialView'||';view_rowid;0' AS vector_key,
+ 'SpatialView'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
   WHEN type = 'POINT' THEN '1' 
