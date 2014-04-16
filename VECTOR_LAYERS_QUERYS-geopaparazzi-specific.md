@@ -160,6 +160,30 @@ This will return the first 2 fields above:
    * **LAYERS_QUERY_EXTENT_VALID_V4**
       * * this query will only return ***valid*** records
 ```sql
+SELECT 
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data,
+ layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||
+ layer_statistics.extent_max_y||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+ geometry_columns.f_table_name = layer_statistics.table_name AND 
+ geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+ INNER JOIN vector_layers ON 
+ vector_layers.table_name = layer_statistics.table_name AND 
+ vector_layers.geometry_column = layer_statistics.geometry_column
+WHERE 
+ (layer_statistics.row_count IS NOT NULL) AND 
+ (layer_statistics.row_count > 0) AND 
+ (layer_statistics.extent_min_x IS NOT NULL) AND 
+ (layer_statistics.extent_min_y IS NOT NULL) AND 
+ (layer_statistics.extent_max_x IS NOT NULL) AND 
+ (layer_statistics.extent_max_y IS NOT NULL) 
+ORDER BY  
+ vector_layers.layer_type DESC, 
+ vector_layers.table_name ASC, 
+ vector_layers.geometry_column ASC;
 ```
 
 * This query will attempt to analyze what error has occurred 
