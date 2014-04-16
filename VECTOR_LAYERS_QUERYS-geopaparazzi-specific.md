@@ -156,13 +156,90 @@ This will return the first 2 fields above:
 	
 ---
 * for spatialite 4.0 with non-working `vector_layers_statistics`
+   * This should only be needed for cases where `UpdateLayerStatistics` has failed
+   * **LAYERS_QUERY_EXTENT_VALID_V4**
+      * * this query will only return ***valid*** records
+```sql
+```
+
+* This query will attempt to analyze what error has occurred 
+   * **LAYER_QUERY_EXTENT_INVALID_V4**
+      * this query will only return ***invalid*** records
+```sql
+SELECT 
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
+ CASE WHEN layer_statistics.row_count IS NULL THEN 'row_count' ELSE layer_statistics.row_count END ||';'|| 
+ CASE WHEN layer_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE layer_statistics.extent_min_x END ||','|| 
+ CASE WHEN layer_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE layer_statistics.extent_min_y END ||','|| 
+ CASE WHEN layer_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE layer_statistics.extent_max_x END ||','|| 
+ CASE WHEN layer_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE layer_statistics.extent_max_y END ||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+ geometry_columns.f_table_name = layer_statistics.table_name AND 
+ geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+ INNER JOIN vector_layers ON 
+ vector_layers.table_name = layer_statistics.table_name AND 
+ vector_layers.geometry_column = layer_statistics.geometry_column 
+WHERE 
+ (layer_statistics.row_count IS NULL) OR 
+ (layer_statistics.row_count == 0) OR 
+ (layer_statistics.extent_min_x IS NULL) OR 
+ (layer_statistics.extent_min_y IS NULL) OR 
+ (layer_statistics.extent_max_x IS NULL) OR 
+ (layer_statistics.extent_max_y IS NULL) 
+ORDER BY  
+ vector_layers.layer_type DESC, 
+ vector_layers.table_name ASC, 
+ vector_layers.geometry_column ASC;
+```
+
+This will return the first 2 fields above:
+   * **LAYERS_QUERY_EXTENT_LIST_V4**
+      * this query will minimal information on a ***valid*** or ***invalid*** database
+```sql
+```
 
 ---
 * for pre-spatialite 4.0 Databases `tables`
 
+   * **LAYERS_QUERY_EXTENT_VALID_V4**
+      * * this query will only return ***valid*** records
+```sql
+```
+
+* This query will attempt to analyze what error has occurred 
+   * **LAYERS_QUERY_EXTENT_INVALID_V3**
+      * this query will only return ***invalid*** records
+```sql
+```
+
+This will return the first 2 fields above:
+   * **LAYERS_QUERY_EXTENT_LIST_V3**
+      * this query will minimal information on a ***valid*** or ***invalid*** database
+```sql
+```
+
 ---
 * for pre-spatialite 4.0 Databases `views`
 
+   * **VIEWS_QUERY_EXTENT_VALID_V3**
+      * * this query will only return ***valid*** records
+```sql
+```
+
+* This query will attempt to analyze what error has occurred 
+   * **VIEWS_QUERY_EXTENT_INVALID_V3**
+      * this query will only return ***invalid*** records
+```sql
+```
+
+This will return the first 2 fields above:
+   * **VIEWS_QUERY_EXTENT_LIST_V3**
+      * this query will minimal information on a ***valid*** or ***invalid*** database
+```sql
+```
 ---
 ---
 
