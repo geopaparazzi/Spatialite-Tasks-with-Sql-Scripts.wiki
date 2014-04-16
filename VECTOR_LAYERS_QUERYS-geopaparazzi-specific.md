@@ -33,7 +33,7 @@ There are 3 Database types to support:
                * `SELECT UpdateLayerStatistics('table_name','geometry_name');`
                   * returns 1 and `valid vector_layers_statistics` has a valid entry
 
-* for pre-spatialite 4.0 Databases
+* for [pre-spatialite 4.0 Databases](#pre-spatialite)
    * for spatialite 2.4 until 3.1.0
       * `tables` and `views` must be handled separately 
          * thus different query’s must be used
@@ -322,6 +322,8 @@ ORDER BY
       * will now be used
 
 ---
+<a name="pre-spatialite"/>
+## pre-spatialite 4.0 Databases
 * for pre-spatialite 4.0 Databases `tables`
    * **Notes**: 
       * these queries will **not** run on spatialite 4.* Databases
