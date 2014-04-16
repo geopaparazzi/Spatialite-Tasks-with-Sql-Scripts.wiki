@@ -103,30 +103,38 @@ This will return 3 fields:
       * this query will only return ***invalid*** records
 
 ```sql
-SELECT  
- vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
+SELECT 
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
- CASE WHEN vector_layers_statistics.row_count IS NULL THEN 'row_count' ELSE  vector_layers_statistics.row_count END ||';'|| 
- CASE WHEN vector_layers_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE vector_layers_statistics.extent_min_x END ||','|| 
- CASE WHEN vector_layers_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE vector_layers_statistics.extent_min_y END ||','|| 
- CASE WHEN vector_layers_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE vector_layers_statistics.extent_max_x END ||','|| 
- CASE WHEN vector_layers_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE vector_layers_statistics.extent_max_y END ||';'|| 
- CASE WHEN vector_layers_statistics.last_verified IS NULL THEN 'last_verified' ELSE vector_layers_statistics.last_verified END AS vector_extent 
-FROM  
- vector_layers_statistics INNER JOIN vector_layers ON 
- vector_layers_statistics.table_name = vector_layers.table_name AND 
- vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
+ CASE 
+  WHEN layer_statistics.row_count IS NULL THEN 'row_count' ELSE layer_statistics.row_count END ||';'|| 
+ CASE 
+  WHEN layer_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE layer_statistics.extent_min_x END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE layer_statistics.extent_min_y END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE layer_statistics.extent_max_x END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE layer_statistics.extent_max_y END ||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+ geometry_columns.f_table_name = layer_statistics.table_name AND 
+ geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+ INNER JOIN vector_layers ON 
+ vector_layers.table_name = layer_statistics.table_name AND 
+ vector_layers.geometry_column = layer_statistics.geometry_column 
 WHERE 
- (vector_layers_statistics.row_count IS NULL) OR 
- (vector_layers_statistics.row_count == 0) OR 
- (vector_layers_statistics.extent_min_x IS NULL) OR
- (vector_layers_statistics.extent_min_y IS NULL) OR 
- (vector_layers_statistics.extent_max_x IS NULL) OR 
- (vector_layers_statistics.extent_max_y IS NULL) 
-ORDER BY 
- vector_layers_statistics.layer_type DESC, 
- vector_layers_statistics.table_name ASC, 
- vector_layers_statistics.geometry_column ASC;
+ (layer_statistics.row_count IS NULL) OR 
+ (layer_statistics.row_count == 0) OR 
+ (layer_statistics.extent_min_x IS NULL) OR 
+ (layer_statistics.extent_min_y IS NULL) OR 
+ (layer_statistics.extent_max_x IS NULL) OR 
+ (layer_statistics.extent_max_y IS NULL) 
+ORDER BY  
+ vector_layers.layer_type DESC, 
+ vector_layers.table_name ASC, 
+ vector_layers.geometry_column ASC;
 ```
 
 This will return the same 3 fields above:
