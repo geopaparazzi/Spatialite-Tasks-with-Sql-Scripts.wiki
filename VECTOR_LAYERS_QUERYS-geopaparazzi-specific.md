@@ -629,8 +629,8 @@ ORDER BY
 
 ---
 
-These sql queries are build as `static` string in `DaoSpatialite` 
-* and are used as needed
+These sql queries are build as `static` strings in `DaoSpatialite` 
+* and are used as needed, depending on which Database version was found
 
 ---
 
