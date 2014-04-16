@@ -115,15 +115,15 @@ SELECT
  vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'||
  vector_layers.spatial_index_enabled||';' AS vector_data,
  CASE 
-  WHEN vector_layers_statistics.row_count IS NULL THEN 'row_count' ELSE  vector_layers_statistics.row_count END ||';'|| 
+  WHEN vector_layers_statistics.row_count IS NULL THEN 'row_count' ELSE vector_layers_statistics.row_count END||';'|| 
  CASE 
-  WHEN vector_layers_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE vector_layers_statistics.extent_min_x END ||','|| 
+  WHEN vector_layers_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE vector_layers_statistics.extent_min_x END||','|| 
  CASE 
-  WHEN vector_layers_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE vector_layers_statistics.extent_min_y END ||','|| 
+  WHEN vector_layers_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE vector_layers_statistics.extent_min_y END||','|| 
  CASE 
-  WHEN vector_layers_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE vector_layers_statistics.extent_max_x END ||','|| 
+  WHEN vector_layers_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE vector_layers_statistics.extent_max_x END||','|| 
  CASE 
-  WHEN vector_layers_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE vector_layers_statistics.extent_max_y END ||';'|| 
+  WHEN vector_layers_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE vector_layers_statistics.extent_max_y END||';'|| 
  CASE 
   WHEN vector_layers_statistics.last_verified IS NULL THEN 'last_verified' ELSE vector_layers_statistics.last_verified END
  AS vector_extent 
