@@ -223,6 +223,20 @@ This will return the first 2 fields above:
    * **LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
+SELECT 
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+ geometry_columns.f_table_name = layer_statistics.table_name AND geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+ INNER JOIN vector_layers ON 
+ vector_layers.table_name = layer_statistics.table_name AND 
+ vector_layers.geometry_column = layer_statistics.geometry_column 
+ORDER BY  
+ vector_layers.layer_type DESC, 
+ vector_layers.table_name ASC, 
+ vector_layers.geometry_column ASC;
 ```
 
 ---
