@@ -345,7 +345,8 @@ SELECT
   WHEN ((coord_dimension = '2') OR (coord_dimension = 'XY')) THEN '2' 
   WHEN ((coord_dimension = '3') OR (coord_dimension = 'XYZ') OR (coord_dimension = 'XYM')) THEN '3' 
   WHEN ((coord_dimension = '4') OR (coord_dimension = 'XYZM')) THEN '4' 
- END||';'||srid||';'||spatial_index_enabled||';' AS vector_data, layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||
+ END||';'||srid||';'||spatial_index_enabled||';' AS vector_data,
+layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||
 layer_statistics.extent_max_x||','||layer_statistics.extent_max_y||';'||
 strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
 FROM 
