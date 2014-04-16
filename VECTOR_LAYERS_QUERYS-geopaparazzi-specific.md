@@ -2,7 +2,7 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 * if this a valid spatial database
 
 ---
-Note: when `view` : **only** spatial-views are meant by this
+Note: when the term `view` is used : **only** spatial-views are meant by this
 * non-spatial-views are not supported
 
 
