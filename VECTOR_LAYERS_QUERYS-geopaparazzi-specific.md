@@ -128,6 +128,10 @@ This will return the same 3 fields above:
 * only those fields have no ***valid*** value
    * will return the `field-name` 
       * in this way we can attempt to decide if a recovery is possible 
+         * if the `bounds` are not `NULL` and
+            * the `row count` is `NULL` or `0` 
+               * then the Table/View is **empty**
+                  * thus need not be loaded into geopaparazzi
 
 This will return the first 2 fields above:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
