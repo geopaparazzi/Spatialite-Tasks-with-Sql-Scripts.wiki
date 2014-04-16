@@ -245,6 +245,39 @@ ORDER BY
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
 ```sql
+SELECT 
+ f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
+ CASE 
+  WHEN type = 'GEOMETRY' THEN '0' 
+  WHEN type = 'POINT' THEN '1' 
+  WHEN type = 'LINESTRING' THEN '2' 
+  WHEN type = 'POLYGON' THEN '3' 
+  WHEN type = 'MULTIPOINT' THEN '4' 
+  WHEN type = 'MULTILINESTRING' THEN '5' 
+  WHEN type = 'MULTIPOLYGON' THEN '6' 
+  WHEN type = 'GEOMETRYCOLLECTION' THEN '7' 
+ END||';'||
+ CASE 
+  WHEN ((coord_dimension = '2') OR (coord_dimension = 'XY')) THEN '2' 
+  WHEN ((coord_dimension = '3') OR (coord_dimension = 'XYZ') OR (coord_dimension = 'XYM')) THEN '3' 
+  WHEN ((coord_dimension = '4') OR (coord_dimension = 'XYZM')) THEN '4' 
+ END||';'||srid||';'||spatial_index_enabled||';' AS vector_data,
+ layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||layer_statistics.extent_max_y||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+FROM 
+ geometry_columns 
+ INNER JOIN layer_statistics ON 
+  geometry_columns.f_table_name = layer_statistics.table_name AND 
+  geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+WHERE 
+ (layer_statistics.row_count IS NOT NULL) AND 
+ (layer_statistics.row_count > 0) AND 
+ (layer_statistics.extent_min_x IS NOT NULL) AND 
+ (layer_statistics.extent_min_y IS NOT NULL) AND 
+ (layer_statistics.extent_max_x IS NOT NULL) AND 
+ (layer_statistics.extent_max_y IS NOT NULL) 
+ORDER BY 
+ layer_statistics.table_name ASC,
+ layer_statistics.geometry_column ASC;
 ```
 
 * This query will attempt to analyze what error has occurred 
