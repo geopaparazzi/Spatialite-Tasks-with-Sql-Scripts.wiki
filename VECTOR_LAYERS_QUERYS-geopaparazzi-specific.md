@@ -177,10 +177,14 @@ This will return the same 3 fields above:
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT  
- vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
+ vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'||
+ vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'||
+ vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
 FROM  
- vector_layers_statistics INNER JOIN  vector_layers ON  vector_layers_statistics.table_name =  vector_layers.table_name AND
+ vector_layers_statistics 
+ INNER JOIN vector_layers ON  
+ vector_layers_statistics.table_name =  vector_layers.table_name AND
  vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
 ORDER BY 
  vector_layers_statistics.layer_type DESC, 
@@ -200,8 +204,12 @@ This will return the first 2 fields above:
       * * this query will only return ***valid*** records
 ```sql
 SELECT 
- layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data, layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
+ vector_layers.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||
+ vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data,
+ layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||
+ layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||
  layer_statistics.extent_max_y||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
 FROM 
  geometry_columns 
@@ -229,13 +237,35 @@ ORDER BY
       * this query will only return ***invalid*** records
 ```sql
 SELECT 
- layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
- CASE WHEN layer_statistics.row_count IS NULL THEN 'row_count' ELSE layer_statistics.row_count END ||';'|| 
- CASE WHEN layer_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE layer_statistics.extent_min_x END ||','|| 
- CASE WHEN layer_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE layer_statistics.extent_min_y END ||','|| 
- CASE WHEN layer_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE layer_statistics.extent_max_x END ||','|| 
- CASE WHEN layer_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE layer_statistics.extent_max_y END ||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
+ vector_layers.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| 
+ vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
+ CASE 
+  WHEN layer_statistics.row_count IS NULL 
+  THEN 'row_count' 
+  ELSE layer_statistics.row_count 
+ END ||';'|| 
+ CASE 
+  WHEN layer_statistics.extent_min_x IS NULL 
+   THEN 'extent_min_x' 
+   ELSE layer_statistics.extent_min_x 
+  END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_min_y IS NULL 
+   THEN 'extent_min_y' 
+   ELSE layer_statistics.extent_min_y 
+  END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_max_x IS NULL 
+   THEN 'extent_max_x' 
+   ELSE layer_statistics.extent_max_x 
+  END ||','|| 
+ CASE 
+  WHEN layer_statistics.extent_max_y IS NULL 
+   THEN 'extent_max_y' 
+   ELSE layer_statistics.extent_max_y 
+  END ||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
 FROM 
  geometry_columns 
  INNER JOIN layer_statistics ON 
@@ -262,12 +292,15 @@ ORDER BY
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT 
- layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
+ layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
+ vector_layers.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| 
+ vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
 FROM 
  geometry_columns 
  INNER JOIN layer_statistics ON 
- geometry_columns.f_table_name = layer_statistics.table_name AND geometry_columns.f_geometry_column = layer_statistics.geometry_column 
+ geometry_columns.f_table_name = layer_statistics.table_name AND 
+ geometry_columns.f_geometry_column = layer_statistics.geometry_column 
  INNER JOIN vector_layers ON 
  vector_layers.table_name = layer_statistics.table_name AND 
  vector_layers.geometry_column = layer_statistics.geometry_column 
@@ -312,7 +345,9 @@ SELECT
   WHEN ((coord_dimension = '2') OR (coord_dimension = 'XY')) THEN '2' 
   WHEN ((coord_dimension = '3') OR (coord_dimension = 'XYZ') OR (coord_dimension = 'XYM')) THEN '3' 
   WHEN ((coord_dimension = '4') OR (coord_dimension = 'XYZM')) THEN '4' 
- END||';'||srid||';'||spatial_index_enabled||';' AS vector_data, layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||layer_statistics.extent_max_y||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+ END||';'||srid||';'||spatial_index_enabled||';' AS vector_data, layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||
+layer_statistics.extent_max_x||','||layer_statistics.extent_max_y||';'||
+strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
 FROM 
  geometry_columns 
  INNER JOIN layer_statistics ON 
@@ -352,20 +387,31 @@ SELECT
   WHEN ((coord_dimension = '4') OR (coord_dimension = 'XYZM')) THEN '4' 
  END||';'||srid||';'||spatial_index_enabled||';' AS vector_data,
  CASE 
-  WHEN layer_statistics.row_count IS NULL THEN 'row_count' ELSE layer_statistics.row_count 
- END ||';'|| 
+  WHEN layer_statistics.row_count IS NULL 
+   THEN 'row_count' 
+   ELSE layer_statistics.row_count 
+  END ||';'|| 
  CASE 
-  WHEN layer_statistics.extent_min_x IS NULL THEN 'extent_min_x' ELSE layer_statistics.extent_min_x 
- END ||','|| 
+  WHEN layer_statistics.extent_min_x IS NULL 
+   THEN 'extent_min_x' 
+   ELSE layer_statistics.extent_min_x 
+  END ||','|| 
  CASE 
-  WHEN layer_statistics.extent_min_y IS NULL THEN 'extent_min_y' ELSE layer_statistics.extent_min_y 
- END ||','|| 
+  WHEN layer_statistics.extent_min_y IS NULL 
+   THEN 'extent_min_y' 
+   ELSE layer_statistics.extent_min_y 
+  END ||','|| 
  CASE 
-  WHEN layer_statistics.extent_max_x IS NULL THEN 'extent_max_x' ELSE layer_statistics.extent_max_x 
- END ||','|| 
+  WHEN layer_statistics.extent_max_x IS NULL 
+   THEN 'extent_max_x' 
+  ELSE layer_statistics.extent_max_x 
+  END ||','|| 
  CASE 
-  WHEN layer_statistics.extent_max_y IS NULL THEN 'extent_max_y' ELSE layer_statistics.extent_max_y 
- END ||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+  WHEN layer_statistics.extent_max_y IS NULL 
+   THEN 'extent_max_y' 
+   ELSE layer_statistics.extent_max_y 
+  END ||';'||
+ strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
 FROM 
  geometry_columns 
  INNER JOIN layer_statistics ON 
