@@ -133,7 +133,7 @@ This will return the same 3 fields above:
                * then the Table/View is **empty**
                   * thus need not be loaded into geopaparazzi
 
-This will return the first 2 fields above:
+* This query will attempt to return information that should never fail:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
@@ -219,7 +219,7 @@ ORDER BY
  vector_layers.geometry_column ASC;
 ```
 
-This will return the first 2 fields above:
+* This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
@@ -242,7 +242,7 @@ ORDER BY
 ---
 * for pre-spatialite 4.0 Databases `tables`
 
-   * **LAYERS_QUERY_EXTENT_VALID_V4**
+   * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
 ```sql
 ```
@@ -253,7 +253,7 @@ ORDER BY
 ```sql
 ```
 
-This will return the first 2 fields above:
+* This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
