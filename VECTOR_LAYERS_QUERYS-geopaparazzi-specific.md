@@ -20,12 +20,12 @@ There a 3 categories:
 ---
 
 There are 3 Database types to support:
-* for spatialite 4.0 with a `valid vector_layers_statistics` view
+* [for spatialite 4.0 with a `valid vector_layers_statistics` view] (#valid-spatialite_40)
    * not all of which have a `layers_statistics` table
       * mostly original 3.1.0 databases still have this table
       * 4.1.0 databases do ***not*** have this table anymore
 
-* for spatialite 4.0 with non-working `vector_layers_statistics`
+* [for spatialite 4.0 with non-working `vector_layers_statistics`] (#invalid-spatialite_40)
    *  but still has a valid `layers_statistics` table
       * mostly original 3.1.0 databases 
          * where `UpdateLayerStatistics` has ***not*** been called for each table
@@ -52,6 +52,8 @@ There are 3 Database types to support:
       * can you assume that it will work correctly with `geopaparazzi`
 
 ---
+<a name="valid-spatialite_40"/>
+## valid spatialite 4.0 Databases
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 
    * **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4**
@@ -206,6 +208,8 @@ This will return the first 2 fields above:
       * will now be used
 	
 ---
+<a name="invalid-spatialite_40"/>
+## invalid spatialite 4.0 Databases
 * for spatialite 4.0 with non-working `vector_layers_statistics`
    * This should only be needed for cases where `UpdateLayerStatistics` has failed
    * **LAYERS_QUERY_EXTENT_VALID_V4**
