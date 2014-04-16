@@ -50,12 +50,17 @@ There are 3 Database types to support:
       * this query will only return ***valid*** records
 ```sql
 SELECT  
- vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'|| vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
- vector_layers_statistics.row_count||';'|| vector_layers_statistics.extent_min_x||','|| vector_layers_statistics.extent_min_y||','||
- vector_layers_statistics.extent_max_x||','|| vector_layers_statistics.extent_max_y||';'|| vector_layers_statistics.last_verified AS vector_extent 
+ vector_layers_statistics.table_name||';'||vector_layers_statistics.geometry_column||';'||
+ vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
+ vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||
+ vector_layers.spatial_index_enabled||';' AS vector_data,
+ vector_layers_statistics.row_count||';'|| vector_layers_statistics.extent_min_x||','|| 
+ vector_layers_statistics.extent_min_y||','||
+ vector_layers_statistics.extent_max_x||','|| vector_layers_statistics.extent_max_y||';'|| 
+ vector_layers_statistics.last_verified AS vector_extent 
 FROM  
- vector_layers_statistics INNER JOIN vector_layers ON 
+ vector_layers_statistics 
+ INNER JOIN vector_layers ON 
  vector_layers_statistics.table_name =  vector_layers.table_name AND 
  vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
 WHERE 
@@ -176,8 +181,7 @@ This will return the first 2 fields above:
 ```sql
 SELECT 
  layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data,
- layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||
+ vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data, layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||
  layer_statistics.extent_max_y||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
 FROM 
  geometry_columns 
@@ -263,9 +267,11 @@ ORDER BY
       * `geometry_columns` uses the name `type` instead of `geometry_type` 
          * ' type` can be:
             * `POINT`,`LINESTRING`, `POLYGON` or `GEOMETRYCOLLECTION` plus `MULTI*`
+               * all of my samples use these values
          * `coord_dimension` can be:
             * `XY`,`XYZ`, `XYM` or `XYZM` **or**
             * `2`,`3`, or `4` (there is no extra value for `XYM`)
+         * these queries return the values used in the present spatialite version
 
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
