@@ -12,10 +12,23 @@ This Page will contain a list of test Spatialite Databases used to
       * `spatialite_2-2.test.sqlite`
       * `spatialite_2-3.test.sqlite`
       * `spatialite_2-4.spatialview.sqlite`
+         * this contains a `SpatialView`
+            * possible the first ever
+               * [the LAYERS_QUERY_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
    * spatialite test databases with known errors that may need correction
       * `20131217.aurina.sqlite`
+         * pre-spatialite 4.*
+         * missing `layer_statistics` table
+         * old format for `type` and `coord_dimension` fields in `geometry_columns`
+      * `Tim_Howard.ADK_TestDB.sqlite` **and**
       * `Eli_Adam.NGS_BM.sqlite`
-      * `Tim_Howard.ADK_TestDB.sqlite`
+         * pre-spatialite 4.* that has been changed by a spatialite 4.* software
+            * still has a `layer_statistics` table with valid data
+               * which spatialite 4 Database do **not** have
+            * `vector_layers_statistics` exists with `NULL` values
+               * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+               * [the LAYERS_QUERY_V4 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
+
 
 ---
 2014-04-17: Mark Johnson, Berlin Germany
