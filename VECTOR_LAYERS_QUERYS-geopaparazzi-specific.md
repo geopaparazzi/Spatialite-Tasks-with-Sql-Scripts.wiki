@@ -97,7 +97,7 @@ This will return 3 fields (all queries shown here return this format):
    * `5;2;3068;1;`
       * `geometry-type` : 2 = `LINESTRING` ; 5 = `POLYGON` 
          * older spatialite databases ***can*** have `LINESTRING` or `POLYGON`
-            * this will be replaced later with the numeric value used today
+            * the sql will be replaced these with the numeric value used today
       * `coordinate dimension` : 2 = XY
       *  `srid` : the srid of the geometry (here `Soldner Berlin`)
       * `Spatial Index Status` : 1 = Spatial Index is activ
