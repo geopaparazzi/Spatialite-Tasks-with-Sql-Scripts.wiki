@@ -5,7 +5,6 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 Note: when the term `view` is used : **only** spatial-views are meant by this
 * non-spatial-views are not supported
 
-
 ---
 
 There a 3 categories:
@@ -339,6 +338,10 @@ ORDER BY
             * `XY`,`XYZ`, `XYM` or `XYZM` **or**
             * `2`,`3`, or `4` (there is no extra value for `XYM`)
          * these queries return the values used in the present spatialite version
+         * if these queries fail with a 
+            * `no such table: layer_statistics`
+               * then a `SELECT UpdateLayerStatistics()` must be executed
+                  * that will create the needed `layer_statistics` table
 
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
