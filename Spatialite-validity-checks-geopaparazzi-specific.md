@@ -78,6 +78,13 @@ The intention of the Page to to explain the methods / reasons
          * if correct these values will be added to `spatialVectorMap` with
             * `spatialVectorMap.put(vector_key,vector_data+vector_extent);` 
 
+**Possible error corrections**
+* for this a global static var has been created
+   * `VECTOR_LAYERS_QUERY_MODE` 
+      * `0` = strict [at the moment default]
+      * `1` = tolerant
+      * `1` = corrective
+
 
 
 ---
