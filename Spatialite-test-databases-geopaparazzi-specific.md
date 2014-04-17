@@ -29,7 +29,7 @@ This Page will contain a list of test Spatialite Databases used to
       * `Eli_Adam.NGS_BM.sqlite`
          * pre-spatialite 4.* that has been changed by a spatialite 4.* software
             * still has a `layer_statistics` table with valid data
-               * which spatialite 4 Database do **not** have
+               * which spatialite 4 Databases do **not** have
             * `vector_layers_statistics` exists with `NULL` values
                * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
                * [the LAYERS_QUERY_V4 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
