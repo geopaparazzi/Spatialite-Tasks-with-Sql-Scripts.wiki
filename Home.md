@@ -31,6 +31,7 @@ Most of these sample are based on experiences during an ongoing project
       * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
           * these can be used in `spatialite_gui`
    * [['How geopaparazzi checks for valid geometries'|Spatialite-validity-checks-geopaparazzi-specific]]
+   * [['Spatialitelite test Databases used to check for valid geometries'|Spatialite-test-databases-geopaparazzi-specific]]
 
 
 ---
