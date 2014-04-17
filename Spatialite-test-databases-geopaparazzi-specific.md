@@ -18,8 +18,8 @@ This Page will contain a list of test Spatialite Databases used to
    * spatialite test databases with known errors that may need correction
       * `20131217.aurina.sqlite`
          * pre-spatialite 4.*
-         * missing `layer_statistics` table
          * old format for `type` and `coord_dimension` fields in `geometry_columns`
+         * missing `layer_statistics` table
                * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
                * [the LAYERS_QUERY_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
                * [the LAYERS_QUERY_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
