@@ -88,7 +88,7 @@ ORDER BY
 * all queries shown here return this format
 * each field uses `;` as a delimiter
 
-This will return 3 fields ():
+This will return 3 fields:
 * `vector_key`
    * `geometries_berlin_1307;soldner_segments;SpatialView;ROWID;-1`
       * `table-name` 
