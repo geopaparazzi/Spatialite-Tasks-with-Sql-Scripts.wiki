@@ -52,7 +52,6 @@ There are 3 Database types to support:
 
 ---
 <a name="valid-spatialite_40"/>
-## valid spatialite 4.0 Databases
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 
    * **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4**
