@@ -26,6 +26,16 @@ The intention of the Page to to explain the methods / reasons
 
 ---
 * `DaoSpatialite.checkDatabaseTypeAndValidity`
+  * the first task is to determine what type of database we have
+     * `gpkg` or `spatialite`
+  * for `spatialite` we check if
+     * the tables: `geometry_columns` and `layers_statistics` exist
+     * the views: `vector_layers_statistics` and `vector_layers` exist
+        * if this is the case `SPATIALITE4` is assumed
+           * normally `layers_statistics` will **not** exist
+              * but pre-spatialite 4.* that has been changed by a spatialite 4.* software often do
+     * if `geometry_columns` exists and `vector_layers_statistics` and `vector_layers` do **not* exist
+        * if this is the case `SPATIALITE3` is assumed
 
 ---
 2014-04-17: Mark Johnson, Berlin Germany
