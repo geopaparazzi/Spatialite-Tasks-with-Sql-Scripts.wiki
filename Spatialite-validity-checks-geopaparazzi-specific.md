@@ -51,14 +51,24 @@ The intention of the Page to to explain the methods / reasons
 ---
 * `getSpatialVectorMap_V3`
    * when called by `checkDatabaseTypeAndValidity` a `b_layers_statistics` parameter
-      * was the `layers_statistics` found
+      * was the `layers_statistics` table was found
          * if not: `SpatialiteUpdateLayerStatistics` will be called
             * and a `UpdateLayerStatistics` will be done for all tables in the Database
-               * [[this should resolve the probe described in the test Database page|Spatialite-test-databases-geopaparazzi-specific#20131217.aurina.sqlite]]
+               * [[this should resolve the probem described in the test Database page|Spatialite-test-databases-geopaparazzi-specific#20131217.aurina.sqlite]]
 
+* a apposed to spatialite 4 Databases, the collection of the geometries must be done in 2 steps
+   * one for SpatialViews
+   * one for SpatialTables
+   * also a pre-condition for this to work is that a `layers_statistics` table exists
+      * thus the `UpdateLayerStatistics` is done beforehand
 
 ---
 * `getSpatialVectorMap_V4`
+   * the first task here is to collect the list of `invalid` geometries
+      * this will be used later to try to resolve and resolvable problems
+   * the second task is to collect the list of `valid` geometries
+      * for this the [['Spatialite specfic Vector-Layer query is used'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40]]
+         * this will return [['description in the VECTOR_LAYERS_QUERYS Page'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent]]
 
 
 
