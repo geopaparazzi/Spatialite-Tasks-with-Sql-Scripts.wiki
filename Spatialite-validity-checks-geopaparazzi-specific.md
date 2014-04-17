@@ -61,6 +61,7 @@ The intention of the Page to to explain the methods / reasons
    * one for SpatialTables
    * also a pre-condition for this to work is that a `layers_statistics` table exists
       * thus the `UpdateLayerStatistics` is done beforehand
+* every else is done in the same way as `getSpatialVectorMap_V4`
 
 ---
 * `getSpatialVectorMap_V4`
@@ -72,7 +73,7 @@ The intention of the Page to to explain the methods / reasons
          * `vector_key` sample: `segments_berlin_1928;soldner_segment;SpatialView;ROWID;-1`
          * `vector_data` sample: `2;2;3068;1;`
          * `vector_extent` sample: `349;-4.24035848509084,1208.43017876675,49230.1528101726,38747.9589061869;2014-04-15T05:21:54.603Z`
-      * when a `SpatialView` is found : `DaoSpatialite.getViewRowid` will be called and
+      * when a `SpatialView` is found : `DaoSpatialite.getViewRowid()` will be called and
          * replace `ROWID;-1` with (in this case) `id_segment;1`
       * a check is done if `vector_extent` is not `NULL` (the only portion of the query that could fail)
          * if correct these values will be added to `spatialVectorMap` with
@@ -81,11 +82,20 @@ The intention of the Page to to explain the methods / reasons
 **Possible error corrections**
 * for this a global static var has been created
    * `VECTOR_LAYERS_QUERY_MODE` 
-      * `0` = strict [at the moment default]
+      * `0` = strict 
+         * will only use the `valid` entries
       * `1` = tolerant
-      * `1` = corrective
+         * the `bounds` will be queried with `DaoSpatialite.SpatialiteRetrieveBounds()`
+            * this can be **very** time consuming
+      * `2` = corrective [at the moment default]
+         * for each geometry: `DaoSpatialite.SpatialiteUpdateLayerStatistics()` will be called
 
+* the last task is to check if `spatialVectorMapErrors` is not empty
+   * if `VECTOR_LAYERS_QUERY_MODE` > 0
+      * `DaoSpatialite.getSpatialVectorMap_Correct()` will be called
 
+---
+* `getSpatialVectorMap_Correct` 
 
 ---
 2014-04-17: Mark Johnson, Berlin Germany
