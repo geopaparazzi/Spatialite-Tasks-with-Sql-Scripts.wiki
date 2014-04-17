@@ -85,7 +85,7 @@ ORDER BY
  vector_layers_statistics.geometry_column ASC;
 ```
 
-This will return 3 fields:
+This will return 3 fields (all queries shown here return this format):
 * `vector_key`
    * `geometries_berlin_1307;soldner_segments;SpatialView;ROWID;-1`
       * `table-name` 
@@ -331,7 +331,7 @@ ORDER BY
    * **Notes**: 
       * these queries will **not** run on spatialite 4.* Databases
       * `geometry_columns` uses the name `type` instead of `geometry_type` 
-         * ' type` can be:
+         * `type` can be:
             * `POINT`,`LINESTRING`, `POLYGON` or `GEOMETRYCOLLECTION` plus `MULTI*`
                * all of my samples use these values
          * `coord_dimension` can be:
