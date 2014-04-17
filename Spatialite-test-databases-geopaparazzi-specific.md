@@ -19,6 +19,7 @@ This Page will contain a list of test Spatialite Databases used to
             * possibly the first ever
                * [the LAYERS_QUERY_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
    * spatialite test databases with known errors that may need correction
+<a name="20131217.aurina.sqlite"/>
       * `20131217.aurina.sqlite`
          * pre-spatialite 4.*
          * old format for `type` and `coord_dimension` fields in `geometry_columns`
@@ -28,6 +29,7 @@ This Page will contain a list of test Spatialite Databases used to
                * [the LAYERS_QUERY_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
                   * a `SELECT UpdateLayerStatistics()` must be executed
                      * that will create the needed `layer_statistics` table
+                  * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
       * `Tim_Howard.ADK_TestDB.sqlite` **and**
       * `Eli_Adam.NGS_BM.sqlite`
          * pre-spatialite 4.* that has been changed by a spatialite 4.* software
