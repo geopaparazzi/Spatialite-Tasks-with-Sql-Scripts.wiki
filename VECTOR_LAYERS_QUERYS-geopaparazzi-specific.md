@@ -338,11 +338,11 @@ ORDER BY
             * `XY`,`XYZ`, `XYM` or `XYZM` **or**
             * `2`,`3`, or `4` (there is no extra value for `XYM`)
          * these queries return the values used in the present spatialite version
-         * if these queries fail with a 
-            * `no such table: layer_statistics`
-               * then a `SELECT UpdateLayerStatistics()` must be executed
-                  * that will create the needed `layer_statistics` table
-                     * then try the query again
+      * if these queries fail with a 
+         * `no such table: layer_statistics`
+            * then a `SELECT UpdateLayerStatistics()` must be executed
+               * that will create the needed `layer_statistics` table
+                  * then try the query again
 
 ---
 
