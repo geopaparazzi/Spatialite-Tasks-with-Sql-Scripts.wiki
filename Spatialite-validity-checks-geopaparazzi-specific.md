@@ -74,7 +74,7 @@ The intention of the Page to to explain the methods / reasons
          * `vector_extent` sample: `349;-4.24035848509084,1208.43017876675,49230.1528101726,38747.9589061869;2014-04-15T05:21:54.603Z`
       * when a `SpatialView` is found : `DaoSpatialite.getViewRowid` will be called and
          * replace `ROWID;-1` with (in this case) `id_segment;1`
-      * a check is done if `vector_extent` (the only portion of the query that could fail)
+      * a check is done if `vector_extent` is not `NULL` (the only portion of the query that could fail)
          * if correct these values will be added to `spatialVectorMap` with
             * `spatialVectorMap.put(vector_key,vector_data+vector_extent);` 
 
