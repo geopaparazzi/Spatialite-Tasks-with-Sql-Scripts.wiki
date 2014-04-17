@@ -20,6 +20,11 @@ This Page will contain a list of test Spatialite Databases used to
          * pre-spatialite 4.*
          * missing `layer_statistics` table
          * old format for `type` and `coord_dimension` fields in `geometry_columns`
+               * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+               * [the LAYERS_QUERY_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
+               * [the LAYERS_QUERY_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
+                  * a `SELECT UpdateLayerStatistics()` must be executed
+                     * that will create the needed `layer_statistics` table
       * `Tim_Howard.ADK_TestDB.sqlite` **and**
       * `Eli_Adam.NGS_BM.sqlite`
          * pre-spatialite 4.* that has been changed by a spatialite 4.* software
