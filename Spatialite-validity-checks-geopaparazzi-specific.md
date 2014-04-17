@@ -83,6 +83,9 @@ The intention of the Page to to explain the methods / reasons
    * if `VECTOR_LAYERS_QUERY_MODE` > 0
       * `DaoSpatialite.getSpatialVectorMap_Correct()` will be called
 
+---
+* `getSpatialVectorMap_Correct` 
+
 **Possible error corrections**
 * for this a global static var has been created
    * `VECTOR_LAYERS_QUERY_MODE` 
@@ -93,9 +96,6 @@ The intention of the Page to to explain the methods / reasons
             * this can be **very** time consuming
       * `2` = corrective [at the moment default]
          * for each geometry: `DaoSpatialite.SpatialiteUpdateLayerStatistics()` will be called
-
----
-* `getSpatialVectorMap_Correct` 
 
 ---
 2014-04-17: Mark Johnson, Berlin Germany
