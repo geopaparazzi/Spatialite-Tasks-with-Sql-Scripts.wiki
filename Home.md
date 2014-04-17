@@ -26,8 +26,13 @@ Most of these sample are based on experiences during an ongoing project
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
 
+* `geopaparazzi-specific`: 
+   * [['Sql used to retrieve Spatialite Geometries'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific]]
+      * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
+          * these can be used in `spatialite_gui`
+
 
 ---
-2014-04-08: Mark Johnson, Berlin Germany
+2014-04-17: Mark Johnson, Berlin Germany
 
 ---
