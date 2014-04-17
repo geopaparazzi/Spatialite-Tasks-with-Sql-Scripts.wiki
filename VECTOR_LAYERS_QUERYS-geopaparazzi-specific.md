@@ -342,6 +342,9 @@ ORDER BY
             * `no such table: layer_statistics`
                * then a `SELECT UpdateLayerStatistics()` must be executed
                   * that will create the needed `layer_statistics` table
+                     * then try the query again
+
+---
 
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
@@ -643,6 +646,6 @@ These sql queries are build as `static` strings in `DaoSpatialite`
 
 ---
 
-2014-04-16: Mark Johnson, Berlin Germany
+2014-04-17: Mark Johnson, Berlin Germany
 
 ---
