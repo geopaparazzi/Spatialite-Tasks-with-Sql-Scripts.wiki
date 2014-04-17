@@ -8,6 +8,7 @@ This Page will contain a list of test Spatialite Databases used to
 * Spatialtite test databases (to be found in the `spatialite_versions` directory of this repository)
    * original spatialite test databases for pre-3.0 versions
       * `ItalyRail.atlas.sqlite`
+         * this exceeds the maximum size (50 MB) permitted by git and is not included
       * `spatialite_2-1.test.sqlite`
       * `spatialite_2-2.test.sqlite`
       * `spatialite_2-3.test.sqlite`
