@@ -83,8 +83,12 @@ ORDER BY
  vector_layers_statistics.table_name ASC, 
  vector_layers_statistics.geometry_column ASC;
 ```
+<a name="vector_key_data_extent"/>
+**Note:** 
+* all queries shown here return this format
+* each field uses `;` as a delimiter
 
-This will return 3 fields (all queries shown here return this format):
+This will return 3 fields ():
 * `vector_key`
    * `geometries_berlin_1307;soldner_segments;SpatialView;ROWID;-1`
       * `table-name` 
