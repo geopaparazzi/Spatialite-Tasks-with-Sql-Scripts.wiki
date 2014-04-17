@@ -207,7 +207,6 @@ This will return the first 2 fields above:
 	
 ---
 <a name="invalid-spatialite_40"/>
-## invalid spatialite 4.0 Databases
 * for spatialite 4.0 with non-working `vector_layers_statistics`
    * This should only be needed for cases where `UpdateLayerStatistics` has failed
    * **LAYERS_QUERY_EXTENT_VALID_V4**
@@ -325,7 +324,6 @@ ORDER BY
 
 ---
 <a name="pre-spatialite"/>
-## pre-spatialite 4.0 Databases
 * for pre-spatialite 4.0 Databases `tables`
    * **Notes**: 
       * these queries will **not** run on spatialite 4.* Databases
