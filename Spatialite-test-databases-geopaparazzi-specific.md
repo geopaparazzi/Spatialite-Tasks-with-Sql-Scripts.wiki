@@ -29,7 +29,8 @@ This Page will contain a list of test Spatialite Databases used to
                * [the LAYERS_QUERY_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
                   * a `SELECT UpdateLayerStatistics()` must be executed
                      * that will create the needed `layer_statistics` table
-                  * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
+                     * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
+                        * this should permanent resolution of this problem
       * `Tim_Howard.ADK_TestDB.sqlite` **and**
       * `Eli_Adam.NGS_BM.sqlite`
          * pre-spatialite 4.* that has been changed by a spatialite 4.* software
