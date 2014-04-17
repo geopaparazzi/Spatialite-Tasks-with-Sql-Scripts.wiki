@@ -87,6 +87,7 @@ ORDER BY
 **Note:** 
 * all queries shown here return this format
 * each field uses `;` as a delimiter
+* pre-spatialite 4* values are converted to spatialite 4 values
 
 This will return 3 fields:
 * `vector_key`
