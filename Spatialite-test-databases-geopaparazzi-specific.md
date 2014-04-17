@@ -14,7 +14,7 @@ This Page will contain a list of test Spatialite Databases used to
       * `spatialite_2-1.test.sqlite`
       * `spatialite_2-2.test.sqlite`
       * `spatialite_2-3.test.sqlite`
-      * `spatialite_2-4.spatialview.sqlite`
+      * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
          * this contains a `SpatialView`
             * possibly the first ever
                * [the LAYERS_QUERY_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
