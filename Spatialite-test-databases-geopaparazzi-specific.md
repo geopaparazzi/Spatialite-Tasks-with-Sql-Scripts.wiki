@@ -5,7 +5,7 @@ This Page will contain a list of test Spatialite Databases used to
 
 ---
 <a name="test-spatialite_databases"/>
-* Spatialtite test databases (to be found in the `spatialite_versions` directory of this repository
+* Spatialtite test databases (to be found in the `spatialite_versions` directory of this repository)
    * original spatialite test databases for pre-3.0 versions
       * `ItalyRail.atlas.sqlite`
       * `spatialite_2-1.test.sqlite`
