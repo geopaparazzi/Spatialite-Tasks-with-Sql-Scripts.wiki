@@ -11,6 +11,7 @@ Most of these sample are based on experiences during an ongoing project
 * therefore will be updated often
 
 ---
+<a name="commands"/>
 * `Commands`:
    * [['ST_AddPoint'|ST_AddPoint]]
    * [['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
@@ -21,11 +22,13 @@ Most of these sample are based on experiences during an ongoing project
    * [['MakeLine (without 'ST_')'|MakeLine]]
    * [['ST_SetPoint'|ST_SetPoint]]
 
+<a name="themes"/>
 * `Themes`: 
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
 
+<a name="geopaparazzi-specific"/>
 * `geopaparazzi-specific`: 
    * [['Sql used to retrieve Spatialite Geometries'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific]]
       * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
