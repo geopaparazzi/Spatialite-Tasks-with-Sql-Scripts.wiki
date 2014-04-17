@@ -50,7 +50,11 @@ The intention of the Page to to explain the methods / reasons
 
 ---
 * `getSpatialVectorMap_V3`
-
+   * when called by `checkDatabaseTypeAndValidity` a `b_layers_statistics` parameter
+      * was the `layers_statistics` found
+         * if not: `SpatialiteUpdateLayerStatistics` will be called
+            * and a `UpdateLayerStatistics` will be done for all tables in the Database
+               * [[this should resolve the probe described in the test Database page|Spatialite-test-databases-geopaparazzi-specific#20131217.aurina.sqlite]]
 
 
 ---
