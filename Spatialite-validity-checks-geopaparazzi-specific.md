@@ -79,6 +79,10 @@ The intention of the Page to to explain the methods / reasons
          * if correct these values will be added to `spatialVectorMap` with
             * `spatialVectorMap.put(vector_key,vector_data+vector_extent);` 
 
+* the last task is to check if `spatialVectorMapErrors` is not empty
+   * if `VECTOR_LAYERS_QUERY_MODE` > 0
+      * `DaoSpatialite.getSpatialVectorMap_Correct()` will be called
+
 **Possible error corrections**
 * for this a global static var has been created
    * `VECTOR_LAYERS_QUERY_MODE` 
@@ -89,10 +93,6 @@ The intention of the Page to to explain the methods / reasons
             * this can be **very** time consuming
       * `2` = corrective [at the moment default]
          * for each geometry: `DaoSpatialite.SpatialiteUpdateLayerStatistics()` will be called
-
-* the last task is to check if `spatialVectorMapErrors` is not empty
-   * if `VECTOR_LAYERS_QUERY_MODE` > 0
-      * `DaoSpatialite.getSpatialVectorMap_Correct()` will be called
 
 ---
 * `getSpatialVectorMap_Correct` 
