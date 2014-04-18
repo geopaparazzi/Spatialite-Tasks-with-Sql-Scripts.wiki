@@ -98,6 +98,12 @@ The intention of the Page to to explain the methods / reasons
          * for each geometry: `DaoSpatialite.SpatialiteUpdateLayerStatistics()` will be called
 
 ---
+* `SpatialiteRetrieveBounds` 
+   * it is possible that all geometries of a table are `NULL` 
+      * a table column has been prepared, but not filled
+         * this is to be considered invalid
+
+---
 2014-04-17: Mark Johnson, Berlin Germany
 
 ---
