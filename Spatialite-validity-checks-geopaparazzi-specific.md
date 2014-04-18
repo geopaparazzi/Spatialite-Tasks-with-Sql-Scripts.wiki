@@ -105,6 +105,7 @@ The intention of the Page to to explain the methods / reasons
    * called from 
       * `getSpatialiteUpdateLayerStatistics`
       * `getSpatialVectorMap_Correct` 
+         * where the `spatialVectorMap.put(vector_key,vector_data+vector_extent);` is done
 
 ---
 2014-04-17: Mark Johnson, Berlin Germany
