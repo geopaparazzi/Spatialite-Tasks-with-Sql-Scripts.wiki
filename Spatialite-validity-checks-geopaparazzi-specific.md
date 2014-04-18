@@ -102,6 +102,7 @@ The intention of the Page to to explain the methods / reasons
    * it is possible that all geometries of a table are `NULL` 
       * a table column has been prepared, but not filled
          * this is to be considered invalid
+            * `vector_extent` is empty
    * called from 
       * `getSpatialiteUpdateLayerStatistics`
       * `getSpatialVectorMap_Correct` 
