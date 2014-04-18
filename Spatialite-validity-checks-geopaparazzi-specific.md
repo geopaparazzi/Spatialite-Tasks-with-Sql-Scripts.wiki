@@ -109,7 +109,7 @@ The intention of the Page to to explain the methods / reasons
          * where the `spatialVectorMap.put(vector_key,vector_data+vector_extent);` is done
 
 ---
-**Conditions where a `geometry` column will not be loaded** [**no attempt** to recover will be made]
+**Conditions where **no attempt** to recover will be made and `geometry` column will therefor not be loaded** 
 * the table has more than one geometry
    * one for `Soldner Berlin`
    * one for `Wsg84`
