@@ -14,7 +14,7 @@ This Page will contain a list of test Spatialite Databases used to
       * `spatialite_2-2.test.sqlite` **and**
       * `spatialite_2-3.test.sqlite` 
          * do **not** have a `views_geometry_columns` table
-            * they are considered **invalid** and should be skipped
+            * they are considered **invalid** and will be skipped without error
       * `ItalyRail.atlas.sqlite`
             * will be treated as a `2.4` version
          * this exceeds the maximum size (50 MB) permitted by git and is not included
