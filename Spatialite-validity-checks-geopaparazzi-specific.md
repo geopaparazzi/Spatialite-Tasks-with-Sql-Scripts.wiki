@@ -109,14 +109,10 @@ The intention of the Page to to explain the methods / reasons
          * where the `spatialVectorMap.put(vector_key,vector_data+vector_extent);` is done
 
 ---
-**Conditions where no attempt to recover will be made**  and `geometry` column will therefore **not** be loaded
-* the table has more than one geometry
-   * one for `Soldner Berlin`
-   * one for `Wsg84`
-      * the row count `is > 0`
-      * this will only be filled **after** the development of the `Soldner Berlin` are completed
-         * thus: all these geometries are `NULL`
-            * this should not be loaded
+**Conditions where no attempt to recover will be made** and the `geometry` column will therefore **not** be loaded
+* the table has a defined geometry
+   * the row count is `> 0`
+   * all these geometries are `NULL`
 * the table row count is == `0`
 * the `spatial_index_enabled` == `0`
 
