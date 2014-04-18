@@ -48,6 +48,16 @@ This Page will contain a list of test Spatialite Databases used to
                * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
                * [the LAYERS_QUERY_V4 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
 
+---
+***SpatialiteDatabaseType***
+* `SPATIALITE2` 
+   * version `2.0` until `2.3`
+      * these versions are **not** supported [no `views_geometry_columns`]
+         * avoids a `IllegalArgumentException` in `DaoSpatialite.SpatialiteDatabaseType`
+* `SPATIALITE3` 
+   * version `2.4` until `3.*`
+* `SPATIALITE4` 
+   * version `4.*` 
 
 ---
 2014-04-18: Mark Johnson, Berlin Germany
