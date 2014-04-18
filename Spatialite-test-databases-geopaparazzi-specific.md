@@ -14,8 +14,8 @@ This Page will contain a list of test Spatialite Databases used to
       * `spatialite_2-1.test.sqlite` **and**
       * `spatialite_2-2.test.sqlite` **and**
       * `spatialite_2-3.test.sqlite` 
-         * do **not** a `views_geometry_columns` table
-            * they are considered **invalid**
+         * do **not** have a `views_geometry_columns` table
+            * they are considered **invalid** and should be skipped
       * `spatialite_2-4.dogane.sqlite` [2009-10-29]
          * this contains only `SpatialTable`
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
@@ -46,6 +46,6 @@ This Page will contain a list of test Spatialite Databases used to
 
 
 ---
-2014-04-17: Mark Johnson, Berlin Germany
+2014-04-18: Mark Johnson, Berlin Germany
 
 ---
