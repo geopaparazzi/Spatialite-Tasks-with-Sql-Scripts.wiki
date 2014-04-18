@@ -11,9 +11,13 @@ This Page will contain a list of test Spatialite Databases used to
          * this exceeds the maximum size (50 MB) permitted by git and is not included
          * can be downloaded from
             * [[gaia-sins/libreatlas-resources/ItalyRail.zip|http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip]]
-      * `spatialite_2-1.test.sqlite`
-      * `spatialite_2-2.test.sqlite`
-      * `spatialite_2-3.test.sqlite`
+      * `spatialite_2-1.test.sqlite` **and**
+      * `spatialite_2-2.test.sqlite` **and**
+      * `spatialite_2-3.test.sqlite` 
+         * do **not** a `views_geometry_columns` table
+            * they are considered **invalid**
+      * `spatialite_2-4.dogane.sqlite` [2009-10-29]
+         * this contains only `SpatialTable`
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
          * this contains a `SpatialView`
             * possibly the first ever
