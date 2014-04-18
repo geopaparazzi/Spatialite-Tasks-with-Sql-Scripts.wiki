@@ -113,9 +113,12 @@ The intention of the Page to to explain the methods / reasons
 * the table has more than one geometry
    * one for `Soldner Berlin`
    * one for `Wsg84`
+      * the row count `is &gt; 0`
       * this will only be filled **after** the development of the `Soldner Berlin` are compleated
          * thus: all these geometries are `NULL`
             * this should not be loaded
+* the table row count `is == 0`
+* the `spatial_index_enabled` == `0`
 
 ---
 2014-04-18: Mark Johnson, Berlin Germany
