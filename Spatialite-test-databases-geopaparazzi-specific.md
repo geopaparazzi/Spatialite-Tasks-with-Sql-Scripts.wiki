@@ -17,9 +17,9 @@ This Page will contain a list of test Spatialite Databases used to
          * do **not** have a `views_geometry_columns` table
             * they are considered **invalid** and should be skipped
       * `spatialite_2-4.dogane.sqlite` [2009-10-29]
-         * this contains only `SpatialTable`
+         * this contains only `SpatialTable`'s 
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
-         * this contains a `SpatialView`
+         * this contains a `SpatialView` and `SpatialTable`'s 
             * possibly the first ever
                * [the LAYERS_QUERY_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
    * spatialite test databases with known errors that may need correction
