@@ -56,15 +56,17 @@ There are 3 Database types to support:
 
    * **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4**
       * this query will only return ***valid*** records
+         * **Note**: `spatial_index_enabled` **must** be `1`
+            * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT  
  vector_layers_statistics.table_name||';'||vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||
  vector_layers.spatial_index_enabled||';' AS vector_data,
- vector_layers_statistics.row_count||';'|| vector_layers_statistics.extent_min_x||','|| 
+ vector_layers_statistics.row_count||';'||vector_layers_statistics.extent_min_x||','|| 
  vector_layers_statistics.extent_min_y||','||
- vector_layers_statistics.extent_max_x||','|| vector_layers_statistics.extent_max_y||';'|| 
+ vector_layers_statistics.extent_max_x||','||vector_layers_statistics.extent_max_y||';'|| 
  vector_layers_statistics.last_verified AS vector_extent 
 FROM  
  vector_layers_statistics 
@@ -72,6 +74,7 @@ FROM
  vector_layers_statistics.table_name =  vector_layers.table_name AND 
  vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
 WHERE 
+ (vector_layers.spatial_index_enabled = 1) AND 
  (vector_layers_statistics.row_count IS NOT NULL) AND 
  (vector_layers_statistics.row_count > 0) AND 
  (vector_layers_statistics.extent_min_x IS NOT NULL) AND 
@@ -216,6 +219,8 @@ This will return the first 2 fields above:
    * This should only be needed for cases where `UpdateLayerStatistics` has failed
    * **LAYERS_QUERY_EXTENT_VALID_V4**
       * * this query will only return ***valid*** records
+         * **Note**: `spatial_index_enabled` **must** be `1`
+            * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT 
  layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
@@ -234,6 +239,7 @@ FROM
  vector_layers.table_name = layer_statistics.table_name AND 
  vector_layers.geometry_column = layer_statistics.geometry_column
 WHERE 
+ (vector_layers.spatial_index_enabled = 1) AND 
  (layer_statistics.row_count IS NOT NULL) AND 
  (layer_statistics.row_count > 0) AND 
  (layer_statistics.extent_min_x IS NOT NULL) AND 
@@ -350,6 +356,8 @@ ORDER BY
 
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
+         * **Note**: `spatial_index_enabled` **must** be `1`
+            * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT 
  f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
@@ -377,6 +385,7 @@ FROM
   geometry_columns.f_table_name = layer_statistics.table_name AND 
   geometry_columns.f_geometry_column = layer_statistics.geometry_column 
 WHERE 
+ (geometry_columns.spatial_index_enabled = 1) AND 
  (layer_statistics.row_count IS NOT NULL) AND 
  (layer_statistics.row_count > 0) AND 
  (layer_statistics.extent_min_x IS NOT NULL) AND 
@@ -492,6 +501,8 @@ ORDER BY
 
    * **VIEWS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
+         * **Note**: `spatial_index_enabled` **must** be `1`
+            * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT 
  view_name||';'||view_geometry||';'||
@@ -523,6 +534,7 @@ FROM
  geometry_columns.f_table_name = views_geometry_columns.f_table_name AND 
  geometry_columns.f_geometry_column = views_geometry_columns.f_geometry_column 
 WHERE 
+ (spatial_index_enabled = 1) AND 
  (layer_statistics.row_count IS NOT NULL) AND 
  (layer_statistics.row_count > 0) AND 
  (layer_statistics.extent_min_x IS NOT NULL) AND 
