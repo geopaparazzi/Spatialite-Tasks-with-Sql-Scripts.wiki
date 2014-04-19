@@ -167,6 +167,7 @@ FROM
  vector_layers_statistics.table_name = vector_layers.table_name AND 
  vector_layers_statistics.geometry_column =  vector_layers.geometry_column 
 WHERE 
+ (vector_layers.spatial_index_enabled = 0) OR 
  (vector_layers_statistics.row_count IS NULL) OR 
  (vector_layers_statistics.row_count == 0) OR 
  (vector_layers_statistics.extent_min_x IS NULL) OR
@@ -295,6 +296,7 @@ FROM
  vector_layers.table_name = layer_statistics.table_name AND 
  vector_layers.geometry_column = layer_statistics.geometry_column 
 WHERE 
+ (geometry_columns.spatial_index_enabled = 0) OR 
  (layer_statistics.row_count IS NULL) OR 
  (layer_statistics.row_count == 0) OR 
  (layer_statistics.extent_min_x IS NULL) OR 
@@ -450,6 +452,7 @@ FROM
  geometry_columns.f_table_name = layer_statistics.table_name AND 
  geometry_columns.f_geometry_column = layer_statistics.geometry_column 
 WHERE 
+ (geometry_columns.spatial_index_enabled = 0) OR 
  (layer_statistics.row_count IS NULL) OR
  (layer_statistics.row_count == 0) OR
  (layer_statistics.extent_min_x IS NULL) OR
@@ -603,6 +606,7 @@ FROM
  geometry_columns.f_table_name = views_geometry_columns.f_table_name AND 
  geometry_columns.f_geometry_column = views_geometry_columns.f_geometry_column 
 WHERE 
+ (geometry_columns.spatial_index_enabled = 0) OR 
  (layer_statistics.row_count IS NULL) OR
  (layer_statistics.row_count == 0) OR
  (layer_statistics.extent_min_x IS NULL) OR
