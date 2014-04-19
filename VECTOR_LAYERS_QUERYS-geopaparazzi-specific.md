@@ -239,7 +239,7 @@ FROM
  vector_layers.table_name = layer_statistics.table_name AND 
  vector_layers.geometry_column = layer_statistics.geometry_column
 WHERE 
- (vector_layers.spatial_index_enabled = 1) AND 
+ (geometry_columns.spatial_index_enabled = 1) AND 
  (layer_statistics.row_count IS NOT NULL) AND 
  (layer_statistics.row_count > 0) AND 
  (layer_statistics.extent_min_x IS NOT NULL) AND 
@@ -534,7 +534,7 @@ FROM
  geometry_columns.f_table_name = views_geometry_columns.f_table_name AND 
  geometry_columns.f_geometry_column = views_geometry_columns.f_geometry_column 
 WHERE 
- (spatial_index_enabled = 1) AND 
+ (geometry_columns.spatial_index_enabled = 1) AND 
  (layer_statistics.row_count IS NOT NULL) AND 
  (layer_statistics.row_count > 0) AND 
  (layer_statistics.extent_min_x IS NOT NULL) AND 
@@ -660,6 +660,6 @@ These sql queries are build as `static` strings in `DaoSpatialite`
 
 ---
 
-2014-04-17: Mark Johnson, Berlin Germany
+2014-04-19: Mark Johnson, Berlin Germany
 
 ---
