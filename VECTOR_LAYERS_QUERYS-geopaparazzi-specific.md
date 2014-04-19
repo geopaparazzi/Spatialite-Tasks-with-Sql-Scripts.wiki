@@ -59,7 +59,7 @@ There are 3 Database types to support:
          * **Note**: `spatial_index_enabled` **must** be `1`
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
-SELECT  
+SELECT DISTINCT
  vector_layers_statistics.table_name||';'||vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||
@@ -125,7 +125,7 @@ This will return 3 fields:
       * this query will only return ***invalid*** records
 
 ```sql
-SELECT  
+SELECT DISTINCT
  vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'||
@@ -193,7 +193,7 @@ This will return the same 3 fields above:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
-SELECT  
+SELECT DISTINCT
  vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'||
@@ -223,7 +223,7 @@ This will return the first 2 fields above:
          * **Note**: `spatial_index_enabled` **must** be `1`
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
-SELECT 
+SELECT DISTINCT
  layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
  vector_layers.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||
@@ -257,7 +257,7 @@ ORDER BY
    * **LAYER_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
 ```sql
-SELECT 
+SELECT DISTINCT
  layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
  vector_layers.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| 
@@ -313,7 +313,7 @@ ORDER BY
    * **LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
-SELECT 
+SELECT DISTINCT
  layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
  vector_layers.layer_type||';ROWID;-1' AS vector_key,
  vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| 
@@ -361,7 +361,7 @@ ORDER BY
          * **Note**: `spatial_index_enabled` **must** be `1`
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
-SELECT 
+SELECT DISTINCT
  f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
@@ -403,7 +403,7 @@ ORDER BY
    * **LAYERS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
 ```sql
-SELECT 
+SELECT DISTINCT
  f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
@@ -468,7 +468,7 @@ ORDER BY
    * **LAYERS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
-SELECT 
+SELECT DISTINCT
  f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
@@ -507,7 +507,7 @@ ORDER BY
          * **Note**: `spatial_index_enabled` **must** be `1`
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
-SELECT 
+SELECT DISTINCT 
  view_name||';'||view_geometry||';'||
  'SpatialView'||';ROWID;-1' AS vector_key,
  CASE 
@@ -553,7 +553,7 @@ ORDER BY
    * **VIEWS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
 ```sql
-SELECT 
+SELECT DISTINCT
  view_name||';'||view_geometry||';'||
  'SpatialView'||';ROWID;-1' AS vector_key,
  CASE 
@@ -622,7 +622,7 @@ This will return the first 2 fields above:
    * **VIEWS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
-SELECT 
+SELECT DISTINCT
  view_name||';'||view_geometry||';'||
  'SpatialView'||';ROWID;-1' AS vector_key,
  CASE 
