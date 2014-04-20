@@ -67,16 +67,22 @@ Results:
 
 <a name="result_ItalyRail.atlas.sqlite"/>
 * `ItalyRail.atlas.sqlite`
+      * this Database had a valid Virtual SpatialIndex Table
       * [the LAYERS_QUERY_EXTENT_VALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
-         * 
+
 ```
-TrueMarble_metadata;geometry;SpatialTable;ROWID;-1;3;2;4326;1;	195;6.25,35.2520833333333,18.75,47.75;2014-04-20T06:56:28.146Z
-admin_areas;geom;SpatialTable;ROWID;-1;6;2;4326;1;	8224;6.62662136875086,35.4923866204876,18.5203843199615,47.0917763919494;2014-04-20T06:56:28.146Z
-railway_stations;geom;SpatialTable;ROWID;-1;1;2;4326;1;	2607;6.7099661,36.7336061,18.4140906,46.9381359;2014-04-20T06:56:28.146Z
-railways;geom;SpatialTable;ROWID;-1;5;2;4326;1;	30754;6.6575914,36.7296309,18.4812289,47.0206088;2014-04-20T06:56:28.146Z
-srtm_metadata;geometry;SpatialTable;ROWID;-1;3;2;4326;1;	1211;6.2493751041835,35.2512081320119,18.7489585069537,47.7507915347821;2014-04-20T06:56:28.146Z
-towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;	20021;6.68333,35.8629,18.48593,47.05;2014-04-20T06:56:28.146Z
+TrueMarble_metadata;geometry;SpatialTable;ROWID;-1;3;2;4326;1;195;6.25,35.2520833333333,18.75,47.75;2014-04-20T06:56:28.146Z
+admin_areas;geom;SpatialTable;ROWID;-1;6;2;4326;1;8224;6.62662136875086,35.4923866204876,18.5203843199615,47.0917763919494;2014-04-20T06:56:28.146Z
+railway_stations;geom;SpatialTable;ROWID;-1;1;2;4326;1;2607;6.7099661,36.7336061,18.4140906,46.9381359;2014-04-20T06:56:28.146Z
+railways;geom;SpatialTable;ROWID;-1;5;2;4326;1;30754;6.6575914,36.7296309,18.4812289,47.0206088;2014-04-20T06:56:28.146Z
+srtm_metadata;geometry;SpatialTable;ROWID;-1;3;2;4326;1;1211;6.2493751041835,35.2512081320119,18.7489585069537,47.7507915347821;2014-04-20T06:56:28.146Z
+towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05;2014-04-20T06:56:28.146Z
 ```
+   * although `geopaparazzi does not support the `atlas` directly
+      * the file extension will **not** be recognized  (here I added `.sqlite`)
+      * the geometries can be read
+         * railroads, railroad station, administration areas and towns
+      * the included `rasters` **cannot**
 
  ![tables admin_areas and railways venice](images/geopaparazzi_testdb/20140419.ItalyRail_atlas_venice.png)
 
