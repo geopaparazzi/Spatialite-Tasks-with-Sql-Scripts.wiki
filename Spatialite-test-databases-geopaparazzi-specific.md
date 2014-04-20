@@ -80,9 +80,9 @@ towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05
 ```
    * although `geopaparazzi` does not support the `atlas` format directly
       * the file extension will **not** be recognized  (here I added `.sqlite`)
-      * the geometries can be read
+      * the included `rasters` **cannot** be read
+      * the geometries can 
          * railroads, railroad station, administration areas and towns
-      * the included `rasters` **cannot**
 
  ![tables admin_areas and railways venice](images/geopaparazzi_testdb/20140419.ItalyRail_atlas_venice.png)
 
