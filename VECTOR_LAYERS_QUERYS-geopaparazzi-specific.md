@@ -223,6 +223,7 @@ This will return the first 2 fields above:
 <a name="invalid-spatialite_40"/>
 * for spatialite 4.0 with non-working `vector_layers_statistics`
    * This should only be needed for cases where `UpdateLayerStatistics` has failed
+
 <a name="LAYERS_QUERY_EXTENT_VALID_V4"/>
    * **LAYERS_QUERY_EXTENT_VALID_V4**
       * * this query will only return ***valid*** records
