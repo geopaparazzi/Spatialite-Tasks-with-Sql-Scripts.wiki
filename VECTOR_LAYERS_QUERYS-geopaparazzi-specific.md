@@ -260,10 +260,9 @@ ORDER BY
  vector_layers.geometry_column ASC;
 ```
 
-<a name="LAYER_QUERY_EXTENT_INVALID_V4"/>
-
+<a name="LAYERS_QUERY_EXTENT_INVALID_V4"/>
 * This query will attempt to analyze what error has occurred 
-   * **LAYER_QUERY_EXTENT_INVALID_V4**
+   * **LAYERS_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
 ```sql
 SELECT DISTINCT
