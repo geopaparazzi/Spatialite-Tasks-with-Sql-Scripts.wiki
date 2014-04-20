@@ -69,8 +69,11 @@ Results:
       * [the LAYERS_QUERY_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
          * `capoluoghi;Geometry;SpatialTable;ROWID;-1	1;2;32632;1;	8101;321594.141241,3944616.10818,1306506.89062,5215372.27174;2014-04-20T03:26:20.593Z`
             * as **valid** 
-         * `reg2008_s;Geometry;SpatialTable;ROWID;-1	6;2;32632;0;	20;313360.9997,3933878.6099,1312106.7174,5220491.2037;2014-04-20T03:46:04.459Z` 
+         * `reg2008_s;Geometry;SpatialTable;ROWID;-1;6;2;32632;**0**;20;313360.9997,3933878.6099,1312106.7174,5220491.2037;2014-04-20T03:46:04.459Z` 
             * as **invalid** 
+               * the `spatial_index_enabled` is `0`
+                  * `DaoSpatialite.SpatialiteCreateSpatialIndex` will be called to correct this
+             
 
 
 ---
