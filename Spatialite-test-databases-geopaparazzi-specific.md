@@ -20,6 +20,7 @@ This Page will contain a list of test Spatialite Databases used to
          * this exceeds the maximum size (50 MB) permitted by git and is not included
          * can be downloaded from
             * [[gaia-sins/libreatlas-resources/ItalyRail.zip|http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip]]
+         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_ItalyRail.atlas.sqlite)
       * `spatialite_2-4.dogane.sqlite` [2009-10-29]
          * this contains only `SpatialTable`'s 
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
@@ -47,6 +48,7 @@ This Page will contain a list of test Spatialite Databases used to
             * `vector_layers_statistics` exists with `NULL` values
                * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
                * [the LAYERS_QUERY_EXTENT_VALID_V4 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
+         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_Tim_Howard.ADK_TestDB.sqlite)
 
 ---
 ***SpatialiteDatabaseType***
@@ -62,6 +64,13 @@ This Page will contain a list of test Spatialite Databases used to
 ---
 Results:
 * the changes that `geopaparazzi` make for the test db's
+
+<a name="result_ItalyRail.atlas.sqlite"/>
+* `ItalyRail.atlas.sqlite`
+
+ ![tables admin_areas and railways venice](images/geopaparazzi_testdb/20140419.ItalyRail_atlas_venice.png)
+
+ ![table railways north italy](images/geopaparazzi_testdb/20140419.ItalyRail_atlas_railroads.png)
 
 <a name="result_spatialite_2-4.spatialview.sqlite"/>
 * `spatialite_2-4.spatialview.sqlite`
@@ -131,6 +140,13 @@ topraster_triangular;Geometry;SpatialTable;ROWID;-1;1;2;32632;1;3111;724770.25,5
 ```
 
  ![tables topraster_gaussian and topraster_triangular](images/geopaparazzi_testdb/20140419.aurina.01.png)
+
+---
+
+<a name="result_Tim_Howard.ADK_TestDB.sqlite"/>
+* `Tim_Howard.ADK_TestDB.sqlite`
+
+ ![table AlpineSummitsToSample_2013_final](images/geopaparazzi_testdb/20140420.Tim_Howard.ADK_TestDB.01.png)
 
 ---
 2014-04-18: Mark Johnson, Berlin Germany
