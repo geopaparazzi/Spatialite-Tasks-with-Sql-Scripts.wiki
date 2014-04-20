@@ -467,6 +467,7 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
+
 <a name="LAYERS_QUERY_EXTENT_LIST_V3"/>
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V3**
@@ -555,7 +556,9 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
+
 <a name="VIEWS_QUERY_EXTENT_INVALID_V3"/>
+
 * This query will attempt to analyze what error has occurred 
    * **VIEWS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
@@ -624,7 +627,9 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
+
 <a name="VIEWS_QUERY_EXTENT_LIST_V3"/>
+
 This will return the first 2 fields above:
    * **VIEWS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
