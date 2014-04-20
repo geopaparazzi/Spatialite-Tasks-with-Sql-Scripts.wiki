@@ -261,6 +261,7 @@ ORDER BY
 ```
 
 <a name="LAYER_QUERY_EXTENT_INVALID_V4"/>
+
 * This query will attempt to analyze what error has occurred 
    * **LAYER_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
