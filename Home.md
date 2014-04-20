@@ -40,5 +40,6 @@ Most of these sample are based on experiences during an ongoing project
 
 ---
 2014-04-20: Mark Johnson, Berlin Germany
-- moved to geopaparazzi
+* moved to geopaparazzi
+
 ---
