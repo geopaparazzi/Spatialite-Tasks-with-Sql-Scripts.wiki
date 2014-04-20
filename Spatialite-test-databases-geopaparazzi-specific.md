@@ -25,16 +25,16 @@ This Page will contain a list of test Spatialite Databases used to
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
          * this contains a `SpatialView` and `SpatialTable`'s 
             * possibly the first `SpatialView` ever
-               * [the LAYERS_QUERY_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
+               * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
    * spatialite test databases with known errors that may need correction
 <a name="20131217.aurina.sqlite"/>
       * `20131217.aurina.sqlite`
          * pre-spatialite 4.*
          * old format for `type` and `coord_dimension` fields in `geometry_columns`
          * missing `layer_statistics` table
-               * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
-               * [the LAYERS_QUERY_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
-               * [the LAYERS_QUERY_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
+               * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
+               * [the LAYERS_QUERY_EXTENT_VALID_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
+               * [the LAYERS_QUERY_EXTENT_VALID_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
                   * a `SELECT UpdateLayerStatistics()` must be executed
                      * that will create the needed `layer_statistics` table
                      * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
@@ -45,8 +45,8 @@ This Page will contain a list of test Spatialite Databases used to
             * still has a `layer_statistics` table with valid data
                * which spatialite 4 Databases do **not** have
             * `vector_layers_statistics` exists with `NULL` values
-               * [the VECTOR_LAYERS_QUERYS fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
-               * [the LAYERS_QUERY_V4 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
+               * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
+               * [the LAYERS_QUERY_EXTENT_VALID_V4 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
 
 ---
 ***SpatialiteDatabaseType***
@@ -66,11 +66,11 @@ Results:
 <a name="result_spatialite_2-4.spatialview.sqlite"/>
 * `spatialite_2-4.spatialview.sqlite`
    * before
-      * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
+      * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
          * `capoluoghi;Geometry;SpatialTable;ROWID;-1	1;2;32632;1;	8101;321594.141241,3944616.10818,1306506.89062,5215372.27174;2014-04-20T03:26:20.593Z`
             * as **valid** 
  
-      * [the LAYERS_QUERY_EXTENT_INVALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite_ERROR)       
+      * [the LAYERS_QUERY_EXTENT_INVALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)       
          * `reg2008_s;Geometry;SpatialTable;ROWID;-1;6;2;32632;0; 20;313360.9997,3933878.6099,1312106.7174,5220491.2037;2014-04-20T03:46:04.459Z`
             * as **invalid** 
                * the `spatial_index_enabled` is `0`
@@ -78,7 +78,8 @@ Results:
          * there are 2 other tables, that don't show up at all
             * `com2008_s`
             * `prov2008_s`
-             
+  
+toscana_meridionale;Geometry;SpatialView;ROWID;-1	6;2;32632;1;	103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T04:53:08.190Z           
 
 
 ---
