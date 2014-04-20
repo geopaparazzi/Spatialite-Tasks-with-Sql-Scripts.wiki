@@ -78,7 +78,7 @@ railways;geom;SpatialTable;ROWID;-1;5;2;4326;1;30754;6.6575914,36.7296309,18.481
 srtm_metadata;geometry;SpatialTable;ROWID;-1;3;2;4326;1;1211;6.2493751041835,35.2512081320119,18.7489585069537,47.7507915347821;2014-04-20T06:56:28.146Z
 towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05;2014-04-20T06:56:28.146Z
 ```
-   * although `geopaparazzi does not support the `atlas` directly
+   * although `geopaparazzi` does not support the `atlas` format directly
       * the file extension will **not** be recognized  (here I added `.sqlite`)
       * the geometries can be read
          * railroads, railroad station, administration areas and towns
