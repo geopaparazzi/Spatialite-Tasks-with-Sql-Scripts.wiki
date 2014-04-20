@@ -42,6 +42,7 @@ This Page will contain a list of test Spatialite Databases used to
                      * that will create the needed `layer_statistics` table
                      * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
                         * this should permanent resolution of this problem
+         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_20131217.aurina.sqlite)
       * `Tim_Howard.ADK_TestDB.sqlite` **and**
       * `Eli_Adam.NGS_BM.sqlite`
          * pre-spatialite 4.* that has been changed by a spatialite 4.* software
@@ -107,13 +108,19 @@ toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;103;639238.0014314
 which is a **correct** result.
 
 The **table** `prov2008_s` shows up in geopaparazzi as:
+
  ![table prov2008_s](images/geopaparazzi_testdb/20140419.spatialite_2-4.spatialview.prov2008_s.png)
 
 The **view** `toscana_meridionale` shows up in geopaparazzi as:
+
  ![view toscana_meridionale](images/geopaparazzi_testdb/20140419.spatialite_2-4.spatialview.toscana_meridionale.png)
 
 
 ---
+
+<a name="result_20131217.aurina.sqlite"/>
+* `20131217.aurina.sqlite`
+
 
 ---
 2014-04-18: Mark Johnson, Berlin Germany
