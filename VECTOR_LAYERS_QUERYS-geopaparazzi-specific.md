@@ -51,6 +51,7 @@ There are 3 Database types to support:
       * can you assume that it will work correctly with `geopaparazzi`
 
 ---
+
 <a name="valid-spatialite_40"/>
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 <a name="VECTOR_LAYERS_QUERY_EXTENT_VALID_V4"/>
@@ -86,6 +87,7 @@ ORDER BY
  vector_layers_statistics.table_name ASC, 
  vector_layers_statistics.geometry_column ASC;
 ```
+
 <a name="vector_key_data_extent"/>
 **Note:** 
 * all queries shown here return this format
@@ -217,6 +219,7 @@ This will return the first 2 fields above:
       * will now be used
 	
 ---
+
 <a name="invalid-spatialite_40"/>
 * for spatialite 4.0 with non-working `vector_layers_statistics`
    * This should only be needed for cases where `UpdateLayerStatistics` has failed
@@ -255,6 +258,7 @@ ORDER BY
  vector_layers.table_name ASC, 
  vector_layers.geometry_column ASC;
 ```
+
 <a name="LAYER_QUERY_EXTENT_INVALID_V4"/>
 * This query will attempt to analyze what error has occurred 
    * **LAYER_QUERY_EXTENT_INVALID_V4**
@@ -340,6 +344,7 @@ ORDER BY
       * will now be used
 
 ---
+
 <a name="pre-spatialite"/>
 * for pre-spatialite 4.0 Databases `tables`
    * **Notes**: 
@@ -359,6 +364,7 @@ ORDER BY
                   * then try the query again
 
 ---
+
 <a name="LAYERS_QUERY_EXTENT_VALID_V3"/>
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
@@ -402,6 +408,7 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
+
 <a name="LAYERS_QUERY_EXTENT_INVALID_V3"/>
 * This query will attempt to analyze what error has occurred 
    * **LAYERS_QUERY_EXTENT_INVALID_V3**
@@ -506,7 +513,6 @@ ORDER BY
 ---
 
 <a name="VIEWS_QUERY_EXTENT_VALID_V3"/>
-
 * for pre-spatialite 4.0 Databases `views`
    * **Note**: `read_only` will be to `0` as default
 
@@ -558,7 +564,6 @@ ORDER BY
 ```
 
 <a name="VIEWS_QUERY_EXTENT_INVALID_V3"/>
-
 * This query will attempt to analyze what error has occurred 
    * **VIEWS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
@@ -629,7 +634,6 @@ ORDER BY
 ```
 
 <a name="VIEWS_QUERY_EXTENT_LIST_V3"/>
-
 This will return the first 2 fields above:
    * **VIEWS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
