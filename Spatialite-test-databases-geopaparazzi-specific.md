@@ -126,7 +126,7 @@ The **view** `toscana_meridionale` shows up in geopaparazzi as:
 <a name="result_20131217.aurina.sqlite"/>
 * `20131217.aurina.sqlite`
    * missing `layer_statistics` table
-      * a `SELECT UpdateLayerStatistics()` must be executed
+      * a `SELECT UpdateLayerStatistics()` must be executed for the whole Database
          * that will create the needed `layer_statistics` table
          * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
          * this will be permanent resolution of this problem
@@ -145,6 +145,11 @@ topraster_triangular;Geometry;SpatialTable;ROWID;-1;1;2;32632;1;3111;724770.25,5
 
 <a name="result_Tim_Howard.ADK_TestDB.sqlite"/>
 * `Tim_Howard.ADK_TestDB.sqlite`
+
+      * a `SELECT RecoverSpatialIndex('table','geometry',0)` must be executed for each table/geometry field
+         * which will check if a recovery is needed
+            * if yes, a recovery will be done
+      * a `SELECT UpdateLayerStatistics('table','geometry')` must be executed for each table/geometry field
 
  ![table AlpineSummitsToSample_2013_final](images/geopaparazzi_testdb/20140420.Tim_Howard.ADK_TestDB.01.png)
 
