@@ -62,12 +62,13 @@ This Page will contain a list of test Spatialite Databases used to
    * version `4.*` 
 
 ---
-Results:
-* the changes that `geopaparazzi` make for the test db's
+**Results**:
+* the changes that `geopaparazzi` make for the above test db's:
 
 <a name="result_ItalyRail.atlas.sqlite"/>
 * `ItalyRail.atlas.sqlite`
-      * this Database had a valid Virtual SpatialIndex Table
+   * no corrections were needed
+      * this Database had a valid Virtual `SpatialIndex` Table
       * [the LAYERS_QUERY_EXTENT_VALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
 
 ```
