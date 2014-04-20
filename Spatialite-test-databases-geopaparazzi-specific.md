@@ -38,10 +38,6 @@ This Page will contain a list of test Spatialite Databases used to
                * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
                * [the LAYERS_QUERY_EXTENT_VALID_V4 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
                * [the LAYERS_QUERY_EXTENT_VALID_V3 fails] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
-                  * a `SELECT UpdateLayerStatistics()` must be executed
-                     * that will create the needed `layer_statistics` table
-                     * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
-                        * this should permanent resolution of this problem
          * [the corrections that `geopaparazzi` will perform can be seen here] (#result_20131217.aurina.sqlite)
       * `Tim_Howard.ADK_TestDB.sqlite` **and**
       * `Eli_Adam.NGS_BM.sqlite`
@@ -120,7 +116,21 @@ The **view** `toscana_meridionale` shows up in geopaparazzi as:
 
 <a name="result_20131217.aurina.sqlite"/>
 * `20131217.aurina.sqlite`
+   * missing `layer_statistics` table
+      * a `SELECT UpdateLayerStatistics()` must be executed
+         * that will create the needed `layer_statistics` table
+         * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
+         * this will be permanent resolution of this problem
 
+After `geopaparazzi runs 
+* **LAYERS_QUERY_EXTENT_VALID_V3** shows the following:
+```
+topcloud;Geometry;SpatialTable;ROWID;-1;1;2;32632;1;3837;724768.03,5204934.98,725978.4,5206945.28;2014-04-20T05:52:17.399Z
+topraster_gaussian;Geometry;SpatialTable;ROWID;-1;1;2;32632;1;2552;724770.25,5204938.0,725975.75,5206943.0;2014-04-20T05:52:17.399Z
+topraster_triangular;Geometry;SpatialTable;ROWID;-1;1;2;32632;1;3111;724770.25,5204938.5,725975.75,5206943.0;2014-04-20T05:52:17.399Z
+```
+
+ ![tables topraster_gaussian and topraster_triangular](images/geopaparazzi_testdb/20140419.aurina.01.png)
 
 ---
 2014-04-18: Mark Johnson, Berlin Germany
