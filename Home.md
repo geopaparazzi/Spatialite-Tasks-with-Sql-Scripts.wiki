@@ -34,6 +34,23 @@ Most of these sample are based on experiences during an ongoing project
       * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
           * these can be used in `spatialite_gui`
       * [['Description of the record returned'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent]]
+         * [for spatialite 4.0 with a `valid vector_layers_statistics` view] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+            * [VECTOR_LAYERS_QUERY_EXTENT_VALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
+            * [VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4)
+            * [VECTOR_LAYERS_QUERY_EXTENT_LIST_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_LIST_V4)
+         * [for spatialite 4.0 with non-working `vector_layers_statistics`] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
+            * [LAYERS_QUERY_EXTENT_VALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
+            * [LAYERS_QUERY_EXTENT_INVALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V4)
+            * [LAYERS_QUERY_EXTENT_LIST_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_LIST_V4)
+         * [LAYERS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
+            * `tables`
+               * [LAYERS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+               * [LAYERS_QUERY_EXTENT_INVALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)
+               * [LAYERS_QUERY_EXTENT_LIST_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_LIST_V3)
+            * `views`
+               * [VIEWS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)
+               * [VIEWS_QUERY_EXTENT_INVALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_INVALID_V3)
+               * [VIEWS_QUERY_EXTENT_LIST_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_LIST_V3)
    * [['How geopaparazzi checks for valid geometries'|Spatialite-validity-checks-geopaparazzi-specific]]
    * [['Spatialite test Databases used to check for valid geometries'|Spatialite-test-databases-geopaparazzi-specific]]
 
