@@ -26,6 +26,8 @@ This Page will contain a list of test Spatialite Databases used to
          * this contains a `SpatialView` and `SpatialTable`'s 
             * possibly the first `SpatialView` ever
                * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+            * there is no `VIRTUAL TABLE SpatialIndex` 
+               * which often occurs in pre-spatialite 3 Databases
    * spatialite test databases with known errors that may need correction
 <a name="20131217.aurina.sqlite"/>
       * `20131217.aurina.sqlite`
@@ -81,6 +83,10 @@ Results:
                * the show up in the `geometry_columns`
                   * but **not** in the `layer_statistics`
                      * this not shown in `LAYERS_QUERY_EXTENT_INVALID_V3`
+            * since the Database had no `VIRTUAL TABLE SpatialIndex`
+               * so after the creation of the `VIRTUAL TABLE SpatialIndex`
+                  * geopaparazzi preforms a `UpdateLayerStatistics()` for the whole Database
+                     * afterwhich the 2 tables show up in `layer_statistics`
  
       * [the VIEWS_QUERY_EXTENT_VALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)  
          * `toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;	103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T04:53:08.190Z`     
