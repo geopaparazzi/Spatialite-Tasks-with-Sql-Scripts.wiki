@@ -82,7 +82,7 @@ towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05
       * the file extension will **not** be recognized  (here I added `.sqlite`)
       * the included `rasters` **cannot** be read
       * the geometries can 
-         * railroads, railroad station, administration areas and towns
+         * railroads, railroad stations, administration areas and towns
 
  ![tables admin_areas and railways venice](images/geopaparazzi_testdb/20140419.ItalyRail_atlas_venice.png)
 
