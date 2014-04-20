@@ -28,6 +28,7 @@ This Page will contain a list of test Spatialite Databases used to
                * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
             * there is no `VIRTUAL TABLE SpatialIndex` 
                * which often occurs in pre-spatialite 3 Databases
+         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_spatialite_2-4.spatialview.sqlite)
    * spatialite test databases with known errors that may need correction
 <a name="20131217.aurina.sqlite"/>
       * `20131217.aurina.sqlite`
@@ -103,8 +104,16 @@ reg2008_s;Geometry;SpatialTable;ROWID;-1;6;2;32632;1;20;313360.9997,3933878.6099
 toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T05:28:31.361Z
 ```
 
-which is a **correct** result
+which is a **correct** result.
 
+The **table** `prov2008_s` shows up in geopaparazzi as:
+ ![table prov2008_s](images/geopaparazzi_testdb/20140419.spatialite_2-4.spatialview.prov2008_s.png)
+
+The **view** `toscana_meridionale` shows up in geopaparazzi as:
+ ![view toscana_meridionale](images/geopaparazzi_testdb/20140419.spatialite_2-4.spatialview.toscana_meridionale.png)
+
+
+---
 
 ---
 2014-04-18: Mark Johnson, Berlin Germany
