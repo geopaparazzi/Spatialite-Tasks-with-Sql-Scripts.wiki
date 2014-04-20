@@ -120,6 +120,7 @@ This will return 3 fields:
          * `y_max` 
       *  `date-time stamp` : not used by geopaparazzi
 
+<a name="valid-spatialite_40_ERROR"/>
 * This query will attempt to analyze what error has occurred 
    * **VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
@@ -189,6 +190,7 @@ This will return the same 3 fields above:
                * then the Table/View is **empty**
                   * thus need not be loaded into geopaparazzi
 
+<a name="valid-spatialite_40_LIST"/>
 * This query will attempt to return information that should never fail:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
@@ -252,7 +254,7 @@ ORDER BY
  vector_layers.table_name ASC, 
  vector_layers.geometry_column ASC;
 ```
-
+<a name="invalid-spatialite_40_ERROR"/>
 * This query will attempt to analyze what error has occurred 
    * **LAYER_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
@@ -309,6 +311,7 @@ ORDER BY
  vector_layers.geometry_column ASC;
 ```
 
+<a name="invalid-spatialite_40_LIST"/>
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will minimal information on a ***valid*** or ***invalid*** database
@@ -398,7 +401,7 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
-
+<a name="pre-spatialite_ERROR"/>
 * This query will attempt to analyze what error has occurred 
    * **LAYERS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
@@ -463,7 +466,7 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
-
+<a name="pre-spatialite_LIST"/>
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
@@ -499,6 +502,7 @@ ORDER BY
       * will now be used
 
 ---
+<a name="pre-spatialite_VIEW"/>
 * for pre-spatialite 4.0 Databases `views`
    * **Note**: `read_only` will be to `0` as default
 
@@ -548,7 +552,7 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
-
+<a name="pre-spatialite_VIEW_ERROR"/>
 * This query will attempt to analyze what error has occurred 
    * **VIEWS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
@@ -617,7 +621,7 @@ ORDER BY
  layer_statistics.table_name ASC,
  layer_statistics.geometry_column ASC;
 ```
-
+<a name="pre-spatialite_VIEW_LIST"/>
 This will return the first 2 fields above:
    * **VIEWS_QUERY_EXTENT_LIST_V3**
       * this query will minimal information on a ***valid*** or ***invalid*** database
