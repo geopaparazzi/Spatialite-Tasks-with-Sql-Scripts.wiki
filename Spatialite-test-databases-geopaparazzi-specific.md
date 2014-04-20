@@ -78,9 +78,11 @@ Results:
          * there are 2 other tables, that don't show up at all
             * `com2008_s`
             * `prov2008_s`
+               * the show up in the `geometry_columns`
  
       * [the VIEWS_QUERY_EXTENT_VALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)  
-         * `toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;	103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T04:53:08.190Z`         
+         * `toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;	103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T04:53:08.190Z`     
+            * as **valid**     
 
 
 ---
