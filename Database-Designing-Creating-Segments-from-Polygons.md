@@ -7,7 +7,7 @@ Creating LINESTRING segments from existing POLYGONS
 DROP TABLE IF EXISTS temp_geometries;
 CREATE TABLE temp_geometries AS
 SELECT
- (
+ ( -- read name of the first POLYGON
   SELECT admin.name 
   FROM berlin_admin AS admin 
   WHERE 
@@ -15,7 +15,7 @@ SELECT
    (polygon.id_admin=admin.id_admin) AND
    (polygon.valid_since BETWEEN admin.valid_since AND admin.valid_until)
  )||','||
- (
+ ( -- read name of the second POLYGON
   SELECT admin.name 
   FROM berlin_admin AS admin 
   WHERE 
@@ -23,14 +23,18 @@ SELECT
    (segments.id_admin=admin.id_admin) AND
    (segments.valid_since BETWEEN segments.valid_since AND admin.valid_until)
   )||' - '||
+ -- add the Date to this description
  polygon.valid_since AS name,'' AS comment,
- polygon.id_admin AS belongs_to_01,segments.id_admin AS belongs_to_02, 
+ -- the id of the first POLYGON
+ polygon.id_admin AS belongs_to_01,
+ -- the id of the second POLYGON
+ segments.id_admin AS belongs_to_02, 
  polygon.valid_since,
  polygon.valid_until,
  ST_LineMerge
- (
+ ( -- attempt to create 1 LINESTRING
   ST_Intersection
-  (
+  ( -- from the common portion of both POLYGONs
    (polygon.soldner_polygon),
    (segments.soldner_polygon)
   )
@@ -54,31 +58,38 @@ FROM
  berlin_geometries AS segments 
 WHERE 
 (
+ -- skip the POLYGON being splitted (would otherwise return itsself)
  (polygon.id_geometry <> segments.id_geometry) AND 
- (segments.admin_level = 10) AND 
- (segments.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
- (segments.soldner_polygon NOT NULL) AND
+ -- check for Date - only used POLYGONS valid for the timeframe
  (polygon.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
+ -- Ortsteil Geometries only
+ (segments.admin_level = 10) AND 
+ -- skip known Geometries not needed (City Overviews)
+ (segments.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
+ -- skip any non-existing POLYGONs
+ (segments.soldner_polygon NOT NULL) AND
  ST_Intersects
- (
+ ( -- create a segment as extraction where both POLYGONs meet
   (polygon.soldner_polygon),
   (segments.soldner_polygon)
  ) AND
  (
   ST_GeometryType
-  (
+  ( -- LINESTRING or MULTILINESTRINGs could be possible
    ST_Intersection
    (
     (polygon.soldner_polygon),
     (segments.soldner_polygon)
    )
+   -- avoid creating LINSTRINGs with 1 POINT - 
   ) <> 'POINT'
  )
 ) AND
 (
  (polygon.admin_level = 10) AND 
  (polygon.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
- (polygon.soldner_polygon NOT NULL));
+ (polygon.soldner_polygon NOT NULL)
+);
 ```
 ---
 
