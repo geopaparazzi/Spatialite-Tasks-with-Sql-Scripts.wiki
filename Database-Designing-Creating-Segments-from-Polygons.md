@@ -258,7 +258,9 @@ WHERE soldner_polygon IS NOT NULL;
 
 ---
 Now the fun will start, to figure out the best way to retrieve the missing segments
-* TODO
+* After a first look at the possible commands
+   * a combination of 
+      * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
 
 ---
 
