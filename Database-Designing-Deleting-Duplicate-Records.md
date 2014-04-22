@@ -1,5 +1,12 @@
+There are many solutions as to how to `delete` duplicate records
+* this, however, was the only one that worked for me in this situation
 
+**Note**:
+* with these types of commands, a `SELECT` version should always be used beforehand
+   * many commands may work, but the results are not always as expected
 
+* This `SELECT` collect a result of an area I know well
+   * and therefore can judge if it will bring the expected result
 
 ```sql
 SELECT ROWID,* 
