@@ -184,6 +184,9 @@ INSERT INTO berlin_geometries_segments
  );
 ---
 ```
+* This creates 262 records of the Stadtteile (until 1920) and Ortsteile (after 1920)
+  * with all `border` changes from
+     * 1237-10-12 to today
 
 ---
 
