@@ -190,6 +190,28 @@ INSERT INTO berlin_geometries_segments
 
 ---
 
+Now we will 'Collect' the stored segments and attempt to:
+* Merge them into 1 LINESTRING
+```sql
+UPDATE berlin_geometries_segments SET soldner_segments=
+(
+ SELECT CastToMultiLinestring(ST_LineMerge(ST_Collect(segments.soldner_segment))) 
+ FROM temp_geometries AS segments INNER JOIN 
+ berlin_geometries_segments AS geometries 
+ WHERE  
+ (
+  (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND 
+  (
+   (geometries.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
+   (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
+  )
+ )
+);
+```
+* from that LINESTRING attempt to create a POLYGON
+```sql
+UPDATE berlin_geometries_segments SET soldner_polygon=CastToMultiPolygon(ST_BuildArea(soldner_segments));
+```
 
 ---
 
