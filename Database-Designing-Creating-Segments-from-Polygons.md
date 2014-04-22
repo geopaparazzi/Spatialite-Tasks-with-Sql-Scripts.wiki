@@ -131,8 +131,8 @@ ST_Equals
 </ul>
 
 * [['After deleting the duplicate records'|Database-Designing-Deleting-Duplicate-Records]] there were 
-   * `565` records were left
-      * this was less than half 
+   * `565` records left
+      * this was less than half of the total, but never the less expected
          * since there where no records for the Ortsteile with a common border to the city limits
 
 ---
