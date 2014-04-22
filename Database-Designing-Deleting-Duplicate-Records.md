@@ -20,10 +20,14 @@ WHERE EXISTS
   temp_geometries AS temp_geometries_tmp_02
  WHERE 
  (
+  -- comaire if the geometries are the same (ST_Equals is NOT needed)
   (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
+  -- ignore duplicats from othe data areas, we must retain these
   (temp_geometries.valid_since = temp_geometries_tmp_02.valid_since) AND
+  -- check that the belongs_to logic is correct
   (temp_geometries.belongs_to_01=temp_geometries_tmp_02.belongs_to_02) OR
   (temp_geometries.belongs_to_02=temp_geometries_tmp_02.belongs_to_01) AND
+  -- will delete the higher number - will not work the other way around
   (temp_geometries.rowid > temp_geometries_tmp_02.rowid)
  )
  GROUP BY temp_geometries_tmp_02.soldner_segment
@@ -33,6 +37,8 @@ AND (temp_geometries.belongs_to_01||','||temp_geometries.belongs_to_02 LIKE '%'|
 
 **Amount of records beforehand**:
 * `1187` 
+
+* This will show the records that would be deleted:
 
 ```sql
 DELETE
@@ -45,10 +51,14 @@ WHERE EXISTS
   temp_geometries AS temp_geometries_tmp_02
  WHERE 
  (
+  -- comaire if the geometries are the same (ST_Equals is NOT needed)
   (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
+  -- ignore duplicats from othe data areas, we must retain these
   (temp_geometries.valid_since = temp_geometries_tmp_02.valid_since) AND
+  -- check that the belongs_to logic is correct
   (temp_geometries.belongs_to_01=temp_geometries_tmp_02.belongs_to_02) OR
   (temp_geometries.belongs_to_02=temp_geometries_tmp_02.belongs_to_01) AND
+  -- will delete the higher number - will not work the other way around
   (temp_geometries.rowid > temp_geometries_tmp_02.rowid)
  )
  GROUP BY temp_geometries_tmp_02.soldner_segment
