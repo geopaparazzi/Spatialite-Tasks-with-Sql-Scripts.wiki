@@ -1,7 +1,18 @@
 Creating LINESTRING segments from existing POLYGONS
 
 ---
+**Task**:
+* take all existing `Ortsteil` geometries from `berlin_geometries` 
+   * create a table of `LINESTRING`s of where the Ortsteile have a common Border
 
+**Known Problems**:
+* this logic will not work for Ortsteile that share a common Border with the city limites
+* the first script will create `2` records for each Ortsteil segment
+   * we must build a script to delete duplicate Records
+---
+
+`sql-script`:
+   * `source_sql/segments.build_geometries_ortsteil_segments.sql`
 
 ```sql
 DROP TABLE IF EXISTS temp_geometries;
