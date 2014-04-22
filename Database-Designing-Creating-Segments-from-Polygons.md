@@ -17,26 +17,7 @@ Creating LINESTRING segments from existing POLYGONS
    * `source_sql/segments.build_geometries_ortsteil_segments.sql`
 
 * create temporary table for the first phase of the task
-   * creates 1187 rows
-   * double entries
-      * **name**: `Tiergarten,Schöneberg - 1920-10-01`
-         * **ROWID**: `98`
-         * **belongs_to_01**: `1911000104`
-         * **belongs_to_02**: `1911000701`
-      * **name**: `Schöneberg,Tiergarten - 1920-10-01`
-         * **ROWID**: `614`
-         * **belongs_to_01**: `1911000701`
-         * **belongs_to_02**: `1911000104`
-      * `ST_Equals` returns `1`
 
-```sql
-SELECT 
-ST_Equals
-(
- (SELECT soldner_segment FROM temp_geometries WHERE ROWID=98),
- (SELECT soldner_segment FROM temp_geometries WHERE ROWID=614)
-);
-```
 
 ```sql
 DROP TABLE IF EXISTS temp_geometries;
@@ -126,6 +107,29 @@ WHERE
  (polygon.soldner_polygon NOT NULL)
 );
 ```
+
+   * creates 1187 rows
+   * double entries
+      * **name**: `Tiergarten,Schöneberg - 1920-10-01`
+         * **ROWID**: `98`
+         * **belongs_to_01**: `1911000104`
+         * **belongs_to_02**: `1911000701`
+      * **name**: `Schöneberg,Tiergarten - 1920-10-01`
+         * **ROWID**: `614`
+         * **belongs_to_01**: `1911000701`
+         * **belongs_to_02**: `1911000104`
+      * `ST_Equals` returns `1`
+<ur>
+```sql
+SELECT 
+ST_Equals
+(
+ (SELECT soldner_segment FROM temp_geometries WHERE ROWID=98),
+ (SELECT soldner_segment FROM temp_geometries WHERE ROWID=614)
+);
+```
+</ur>
+
 ---
 
 2014-04-22: Mark Johnson, Berlin Germany
