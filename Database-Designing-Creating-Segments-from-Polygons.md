@@ -9,6 +9,7 @@ Creating LINESTRING segments from existing POLYGONS
 * this logic will not work for Ortsteile that share a common Border with the city limites
 * the first script will create `2` records for each Ortsteil segment
    * we must build a script to delete duplicate Records
+
 ---
 
 `sql-script`:
