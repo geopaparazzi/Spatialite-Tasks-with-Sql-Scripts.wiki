@@ -1,6 +1,14 @@
 This Page will serve as a general Index Page for Database Designing Themes / Topics
 
 ---
+<a name="introduction"/>
+* `Introduction`:
+   * explanation about the `build_berlin_data` 
+      * which will be used for the sql samples
+
+<a name="themes"/>
+* `Themes`:
+   * [['Creating LINESTRING segments from existing POLYGONS'|Database-Designing-Creating-Segments-from-Polygons]]
 
 ---
 
