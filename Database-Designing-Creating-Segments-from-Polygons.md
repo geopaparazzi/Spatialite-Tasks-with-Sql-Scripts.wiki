@@ -205,7 +205,7 @@ UPDATE berlin_geometries_segments SET soldner_segments=
  FROM temp_geometries AS segments INNER JOIN 
  berlin_geometries_segments AS geometries 
  WHERE  
- ( -- skip geometries that we are not (yet) updateing
+ ( -- skip geometries that we are not (yet) updating
   (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND 
   ( -- check if segment has the same valid date as the intended geometry
    (geometries.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
