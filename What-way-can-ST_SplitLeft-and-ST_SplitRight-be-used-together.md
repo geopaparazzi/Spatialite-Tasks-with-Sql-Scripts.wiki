@@ -17,7 +17,7 @@ SELECT
  CASE 
   WHEN 
    (ST_Equals
-    (
+    ( -- check if the portions that we have are the SAME as the Left half
      ( -- split the given POLYGON, as LINESTRING) into a Left half
       ST_SplitLeft
       ( -- the geometry to split
@@ -32,11 +32,12 @@ SELECT
        )
       )
      ),
+     -- the portion of the segments that we have
      (SELECT soldner_segments FROM berlin_geometries_segments WHERE id_geometry=334)
     ) = 1
    ) 
    THEN 
-    -- split the given POLYGON, as LINESTRING) into a Right half
+    -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
     ST_SplitRight
     ( -- the geometry to split
      (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
@@ -50,6 +51,7 @@ SELECT
      )
     )
    ELSE 
+    -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
     ST_SplitLeft
     ( -- the geometry to split
      (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
