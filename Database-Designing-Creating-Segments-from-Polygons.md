@@ -262,6 +262,76 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
    * a combination of 
       * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
 
+* to recieve a list of what can be corrected:
+
+```sql
+SELECT
+ *,
+ CASE 
+  WHEN 
+   (ST_Equals
+    ( -- check if the portions that we have are the SAME as the Left half
+     ( -- split the given POLYGON, as LINESTRING) into a Left half
+      ST_SplitLeft
+      ( -- the geometry to split
+       (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=berlin_geometries_segments.id_geometry),
+       ( -- create a LINESTRING from 2 POINTs
+        MakeLine
+        (-- select the StartPoint from the LINESTRING that we have
+         (ST_StartPoint(soldner_segments)),
+         -- select the EndPoint from the LINESTRING that we have
+         (ST_EndPoint(soldner_segments))
+        )
+       )
+      )
+     ),
+     -- the portion of the segments that we have
+     (soldner_segments)
+    ) = 1
+    -- 0 = it is NOT the same - 1 = it is the same
+   ) 
+   THEN 
+    -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
+    ST_SplitRight
+    ( -- the geometry to split
+     (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=berlin_geometries_segments.id_geometry),
+     ( -- create a LINESTRING from 2 POINTs
+      MakeLine
+      (-- select the StartPoint from the LINESTRING that we have
+       (ST_StartPoint(soldner_segments)),
+       -- select the EndPoint from the LINESTRING that we have
+       (ST_EndPoint(soldner_segments))
+      )
+     )
+    )
+   ELSE 
+    -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
+    ST_SplitLeft
+    ( -- the geometry to split
+     (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=berlin_geometries_segments.id_geometry),
+     ( -- create a LINESTRING from 2 POINTs
+      MakeLine
+      (-- select the StartPoint from the LINESTRING that we have
+       (ST_StartPoint(soldner_segments)),
+       -- select the EndPoint from the LINESTRING that we have
+       (ST_EndPoint(soldner_segments))
+      )
+     )
+    )
+  END
+ AS result
+ FROM berlin_geometries_segments
+ WHERE 
+ (
+  (soldner_segments IS NOT NULL) AND
+  (soldner_polygon IS NULL)
+ );
+```
+Of the 159 possible geometries
+* 144 were returned
+   * 117 were correct
+   * 27 were not
+
 ---
 
 2014-04-22: Mark Johnson, Berlin Germany
