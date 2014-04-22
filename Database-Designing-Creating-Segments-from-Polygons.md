@@ -138,6 +138,7 @@ ST_Equals
 ---
 
 Now we will create a table to store the geometries:
+* `INSERT`ing records for the Ortsteile
 
 ```sql
 DROP TABLE IF EXISTS berlin_geometries_segments;
@@ -167,7 +168,25 @@ SELECT AddGeometryColumn('berlin_geometries_segments','soldner_ring',3068,'MULTI
 SELECT CreateSpatialIndex('berlin_geometries_segments','soldner_ring');
 SELECT AddGeometryColumn('berlin_geometries_segments','soldner_center',3068,'POINT','XY');
 SELECT CreateSpatialIndex('berlin_geometries_segments','soldner_center');
+---
+-- fill the table with basic values
+---
+INSERT INTO berlin_geometries_segments
+  (id_geometry,id_admin,name,admin_level,valid_since,valid_until,id_belongs_to,belongs_to)
+ SELECT
+  id_geometry,id_admin,name,admin_level,valid_since,valid_until,id_belongs_to,belongs_to
+ FROM berlin_geometries
+ WHERE 
+ (
+  (admin_level = 10) AND 
+  (id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
+  (soldner_polygon NOT NULL)
+ );
+---
 ```
+
+---
+
 
 ---
 
