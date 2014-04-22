@@ -223,6 +223,35 @@ UPDATE berlin_geometries_segments SET soldner_polygon =
  );
 ```
 
+--
+Of the 262 possible geometries
+* 103 were created
+* 159 were not, due to the city limit problem
+
+---
+First we will complete the other fields
+
+* the Exterior Ring of the Polygon
+```sql
+UPDATE berlin_geometries_segments SET soldner_ring=CastToMultiPolygon(ST_UnaryUnion(soldner_polygon)) WHERE soldner_polygon IS NOT NULL;
+```
+
+* the center of the Polygon
+```sql
+UPDATE berlin_geometries SET soldner_center=ST_Centroid(soldner_polygon);
+```
+
+* the Area of the Polygon
+```sql
+UPDATE berlin_geometries SET meters_area=ST_Area(soldner_polygon);
+```
+
+* the length of the Polygon
+```sql
+-- result in meters of ExteriorRing- the result of soldner_segments is longer (all lines)
+UPDATE berlin_geometries SET meters_length=ST_Perimeter(soldner_ring);
+```
+
 ---
 
 2014-04-22: Mark Johnson, Berlin Germany
