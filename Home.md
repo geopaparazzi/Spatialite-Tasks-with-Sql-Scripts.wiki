@@ -28,6 +28,9 @@ Most of these sample are based on experiences during an ongoing project
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
 
+<a name="database-designing"/>
+   * [['Index Page for Database Designing Issues'|Database-Designing-Index]]
+
 <a name="geopaparazzi-specific"/>
 * `geopaparazzi-specific`: 
    * [['Sql used to retrieve Spatialite Geometries'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific]]
