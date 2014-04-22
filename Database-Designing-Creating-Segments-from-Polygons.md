@@ -194,7 +194,7 @@ Now we will 'Collect' the stored segments and attempt to:
 * Merge them into 1 LINESTRING
 ```sql
 UPDATE berlin_geometries_segments SET soldner_segments=
-(
+( -- this is a Sub-Query, which acts as a loop
  SELECT CastToMultiLinestring
  ( -- we must store this as a MULTILINESTRING, even if it is a LINESTRING - since some really are MULTILINESTRING's
   ST_LineMerge
@@ -217,14 +217,11 @@ UPDATE berlin_geometries_segments SET soldner_segments=
 ```
 * from that LINESTRING attempt to create a POLYGON
 ```sql
-UPDATE 
- berlin_geometries_segments 
- SET 
-  soldner_polygon=
-  CastToMultiPolygon
-  ( -- we must store this as a MULTIPOLYGON, even if it is a POLYGON - since some really are MULTIPOLYGON's 
-   ST_BuildArea(soldner_segments)
-  );
+UPDATE berlin_geometries_segments SET soldner_polygon =
+ CastToMultiPolygon
+ ( -- we must store this as a MULTIPOLYGON, even if it is a POLYGON - since some really are MULTIPOLYGON's 
+  ST_BuildArea(soldner_segments)
+ );
 ```
 
 ---
