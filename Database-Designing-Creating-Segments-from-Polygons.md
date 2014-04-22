@@ -130,6 +130,11 @@ ST_Equals
 ```
 </ul>
 
+* [['After deleting the duplicate records'|Database-Designing-Deleting-Duplicate-Records]] there were 
+   * `565` records were left
+      * this was less than half 
+         * since there where no records for the Ortsteile with a common border to the city limits
+
 ---
 
 2014-04-22: Mark Johnson, Berlin Germany
