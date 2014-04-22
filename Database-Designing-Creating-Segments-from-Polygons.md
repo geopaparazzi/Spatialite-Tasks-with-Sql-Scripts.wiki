@@ -107,7 +107,6 @@ WHERE
  (polygon.soldner_polygon NOT NULL)
 );
 ```
-
    * creates 1187 rows
    * double entries
       * **name**: `Tiergarten,Schöneberg - 1920-10-01`
@@ -194,7 +193,7 @@ Now we will 'Collect' the stored segments and attempt to:
 * Merge them into 1 LINESTRING
 ```sql
 UPDATE berlin_geometries_segments SET soldner_segments=
-( -- this is a Sub-Query, which acts as a loop
+( -- this is a Sub-Query, which acts as a loop and will return 1 result per record
  SELECT CastToMultiLinestring
  ( -- we must store this as a MULTILINESTRING, even if it is a LINESTRING - since some really are MULTILINESTRING's
   ST_LineMerge
