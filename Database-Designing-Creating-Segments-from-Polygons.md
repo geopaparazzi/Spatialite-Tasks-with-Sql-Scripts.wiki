@@ -16,6 +16,18 @@ Creating LINESTRING segments from existing POLYGONS
 `sql-script`:
    * `source_sql/segments.build_geometries_ortsteil_segments.sql`
 
+* create temporary table for the first phase of the task
+   * creates 1187 rows
+   * double entries
+      * `Tiergarten,Schöneberg - 1920-10-01`
+         * `ROWID`: `98`
+         * `belongs_to_01`: `1911000104`
+         * `belongs_to_02`: `1911000701`
+      * `Schöneberg,Tiergarten - 1920-10-01`
+         * `ROWID`: `614`
+         * `belongs_to_01`: `1911000701`
+         * `belongs_to_02`: `1911000104`
+
 ```sql
 DROP TABLE IF EXISTS temp_geometries;
 CREATE TABLE temp_geometries AS
