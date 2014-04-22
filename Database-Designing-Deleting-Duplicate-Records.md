@@ -1,6 +1,6 @@
 There are many solutions as to how to `delete` duplicate records
 * this, however, was the only one that worked for me in this situation
-  [['Igor Tandetnik  --> You don't need a separate table at all. Try this: ' | http://sqlite.1065341.n5.nabble.com/Deleting-duplicate-records-td45658.html]]
+   *  [['Igor Tandetnik  --> You don't need a separate table at all. Try this: ' | http://sqlite.1065341.n5.nabble.com/Deleting-duplicate-records-td45658.html]]
 
 **Note**:
 * with these types of commands, a `SELECT` version should always be used beforehand
