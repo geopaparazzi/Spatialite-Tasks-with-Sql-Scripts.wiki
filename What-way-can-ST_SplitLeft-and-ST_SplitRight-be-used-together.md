@@ -18,16 +18,15 @@ SELECT
   WHEN 
    (ST_Equals
     (
-     (
+     ( -- split the given POLYGON, as LINESTRING) into a Left half
       ST_SplitLeft
-      (
+      ( -- the geometry to split
        (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
-       (
+       ( -- create a LINESTRING from 2 POINTs
         MakeLine
-        (
-         -- select a POINT from the first LINESTRING to connect to
+        (-- select the StartPoint from the LINESTRING that we have
          (SELECT ST_StartPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334),
-         -- select a POINT to the second LINESTRING to connect to
+         -- select the EndPoint from the LINESTRING that we have
          (SELECT ST_EndPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334)
         )
        )
@@ -37,29 +36,28 @@ SELECT
     ) = 1
    ) 
    THEN 
+    -- split the given POLYGON, as LINESTRING) into a Right half
     ST_SplitRight
-    (
+    ( -- the geometry to split
      (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
-     (
+     ( -- create a LINESTRING from 2 POINTs
       MakeLine
-      (
-       -- select a POINT from the first LINESTRING to connect to
+      (-- select the StartPoint from the LINESTRING that we have
        (SELECT ST_StartPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334),
-       -- select a POINT to the second LINESTRING to connect to
+       -- select the EndPoint from the LINESTRING that we have
        (SELECT ST_EndPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334)
       )
      )
     )
    ELSE 
     ST_SplitLeft
-    (
+    ( -- the geometry to split
      (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
-     (
+     ( -- create a LINESTRING from 2 POINTs
       MakeLine
-      (
-       -- select a POINT from the first LINESTRING to connect to
+      (-- select the StartPoint from the LINESTRING that we have
        (SELECT ST_StartPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334),
-       -- select a POINT to the second LINESTRING to connect to
+       -- select the EndPoint from the LINESTRING that we have
        (SELECT ST_EndPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334)
       )
      )
