@@ -9,6 +9,8 @@ This Page will serve as a general Index Page for Database Designing Themes / Top
 <a name="themes"/>
 * `Themes`:
    * [['Creating LINESTRING segments from existing POLYGONS'|Database-Designing-Creating-Segments-from-Polygons]]
+   * [['Deleting duplicate records'|Database-Designing-Deleting-Duplicate-Records]]
+
 
 ---
 
