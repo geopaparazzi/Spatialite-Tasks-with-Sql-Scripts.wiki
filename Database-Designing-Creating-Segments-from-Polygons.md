@@ -257,6 +257,10 @@ WHERE soldner_polygon IS NOT NULL;
 ```
 
 ---
+Now the fun will start, to figure out the best way to retrieve the missing segments
+* TODO
+
+---
 
 2014-04-22: Mark Johnson, Berlin Germany
 
