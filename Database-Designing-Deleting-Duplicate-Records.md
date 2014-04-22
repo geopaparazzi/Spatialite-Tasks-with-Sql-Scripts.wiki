@@ -42,6 +42,8 @@ AND (temp_geometries.belongs_to_01||','||temp_geometries.belongs_to_02 LIKE '%'|
 **Amount of records beforehand**:
 * `1187` 
 
+---
+
 This will delete the records:
 
 ```sql
