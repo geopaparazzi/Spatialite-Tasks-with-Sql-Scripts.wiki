@@ -6,7 +6,7 @@ There are many solutions as to how to `delete` duplicate records
 * with these types of commands, a `SELECT` version should always be used beforehand
    * many commands may work, but the results are not always as expected
 
-* This `SELECT` collect a result of an area I know well
+* This `SELECT` will collect a result of an area I know well
    * and therefore can judge if it will bring the expected result
 
 ```sql
@@ -38,7 +38,7 @@ AND (temp_geometries.belongs_to_01||','||temp_geometries.belongs_to_02 LIKE '%'|
 **Amount of records beforehand**:
 * `1187` 
 
-* This will show the records that would be deleted:
+This will delete the records:
 
 ```sql
 DELETE
