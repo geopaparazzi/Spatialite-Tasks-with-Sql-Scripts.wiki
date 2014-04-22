@@ -195,14 +195,21 @@ Now we will 'Collect' the stored segments and attempt to:
 ```sql
 UPDATE berlin_geometries_segments SET soldner_segments=
 (
- SELECT CastToMultiLinestring(ST_LineMerge(ST_Collect(segments.soldner_segment))) 
+ SELECT CastToMultiLinestring
+ ( -- we must store this as a MULTILINESTRING, even if it is a LINESTRING - since some really are MULTILINESTRING's
+  ST_LineMerge
+  ( -- Merge the Collected LINESTRING's into 1 LINESTRING where possible
+   ST_Collect(segments.soldner_segment)
+  )
+ ) 
  FROM temp_geometries AS segments INNER JOIN 
  berlin_geometries_segments AS geometries 
  WHERE  
- (
+ ( -- skip geometries that we are not (yet) updateing
   (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND 
-  (
+  ( -- check if segment has the same valid date as the intended geometry
    (geometries.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
+    -- check if this segment belongs to this geometry
    (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
   )
  )
@@ -210,7 +217,14 @@ UPDATE berlin_geometries_segments SET soldner_segments=
 ```
 * from that LINESTRING attempt to create a POLYGON
 ```sql
-UPDATE berlin_geometries_segments SET soldner_polygon=CastToMultiPolygon(ST_BuildArea(soldner_segments));
+UPDATE 
+ berlin_geometries_segments 
+ SET 
+  soldner_polygon=
+  CastToMultiPolygon
+  ( -- we must store this as a MULTIPOLYGON, even if it is a POLYGON - since some really are MULTIPOLYGON's 
+   ST_BuildArea(soldner_segments)
+  );
 ```
 
 ---
