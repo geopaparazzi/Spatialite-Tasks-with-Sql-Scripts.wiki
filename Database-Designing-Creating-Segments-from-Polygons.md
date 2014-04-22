@@ -119,7 +119,7 @@ WHERE
          * **belongs_to_01**: `1911000701`
          * **belongs_to_02**: `1911000104`
       * `ST_Equals` returns `1`
-<ur>
+<ul>
 ```sql
 SELECT 
 ST_Equals
@@ -128,7 +128,7 @@ ST_Equals
  (SELECT soldner_segment FROM temp_geometries WHERE ROWID=614)
 );
 ```
-</ur>
+</ul>
 
 ---
 
