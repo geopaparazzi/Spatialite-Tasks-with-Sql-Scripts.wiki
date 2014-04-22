@@ -35,6 +35,7 @@ SELECT
      -- the portion of the segments that we have
      (SELECT soldner_segments FROM berlin_geometries_segments WHERE id_geometry=334)
     ) = 1
+    -- 0 = it is NOT the same - 1 = it is the same
    ) 
    THEN 
     -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
