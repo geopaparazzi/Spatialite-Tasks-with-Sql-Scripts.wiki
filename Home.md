@@ -29,6 +29,7 @@ Most of these sample are based on experiences during an ongoing project
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
 
 <a name="database-designing"/>
+* `Database Designing Themes`:
    * [['Index Page for Database Designing Issues'|Database-Designing-Index]]
 
 <a name="geopaparazzi-specific"/>
