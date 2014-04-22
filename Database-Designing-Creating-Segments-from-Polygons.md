@@ -233,23 +233,27 @@ First we will complete the other fields
 
 * the Exterior Ring of the Polygon
 ```sql
-UPDATE berlin_geometries_segments SET soldner_ring=CastToMultiPolygon(ST_UnaryUnion(soldner_polygon)) WHERE soldner_polygon IS NOT NULL;
+UPDATE berlin_geometries_segments SET soldner_ring=CastToMultiPolygon(ST_UnaryUnion(soldner_polygon)) 
+WHERE soldner_polygon IS NOT NULL;
 ```
 
 * the center of the Polygon
 ```sql
-UPDATE berlin_geometries SET soldner_center=ST_Centroid(soldner_polygon);
+UPDATE berlin_geometries_segments SET soldner_center=ST_Centroid(soldner_polygon)
+WHERE soldner_polygon IS NOT NULL;
 ```
 
 * the Area of the Polygon
 ```sql
-UPDATE berlin_geometries SET meters_area=ST_Area(soldner_polygon);
+UPDATE berlin_geometries_segments SET meters_area=ST_Area(soldner_polygon)
+WHERE soldner_polygon IS NOT NULL;
 ```
 
 * the length of the Polygon
 ```sql
 -- result in meters of ExteriorRing- the result of soldner_segments is longer (all lines)
-UPDATE berlin_geometries SET meters_length=ST_Perimeter(soldner_ring);
+UPDATE berlin_geometries_segments SET meters_length=ST_Perimeter(soldner_ring)
+WHERE soldner_polygon IS NOT NULL;
 ```
 
 ---
