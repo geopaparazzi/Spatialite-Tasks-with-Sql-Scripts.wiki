@@ -3,7 +3,7 @@ How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segme
 ---
 
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators
-[LWGEOM features]]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14d]] 
+[LWGEOM features]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14d]] 
    * ST_Split( geom Geometry , blade Geometry ) : Geometry
       * will not be handled
          * for I do not understand the pratical use 
