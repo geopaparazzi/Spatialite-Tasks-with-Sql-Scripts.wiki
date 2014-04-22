@@ -137,6 +137,40 @@ ST_Equals
 
 ---
 
+Now we will create a table to store the geometries:
+
+```sql
+DROP TABLE IF EXISTS berlin_geometries_segments;
+CREATE TABLE berlin_geometries_segments 
+(
+ id_geometry INTEGER PRIMARY KEY,
+ id_admin INTEGER DEFAULT 0,
+ name TEXT,
+ admin_level TEXT  DEFAULT '10',
+ -- 4=stadt,9=bezirk/landgemeinden,10=ortsteil/stadtteil/gutsbezirke
+ valid_since DATE DEFAULT '0001-01-01',
+ valid_until DATE DEFAULT '3000-01-01',
+ meters_area DOUBLE  DEFAULT 0,
+ -- Area of ExteriorRing
+ meters_length DOUBLE  DEFAULT 0,
+ -- length of ExteriorRing
+ changed_type TEXT  DEFAULT '3',
+ -- 1=name,2=belongs,3=borders
+ id_belongs_to INTEGER DEFAULT 0,
+ belongs_to TEXT  DEFAULT ''
+);
+SELECT AddGeometryColumn('berlin_geometries_segments','soldner_segments',3068,'MULTILINESTRING','XY');
+SELECT CreateSpatialIndex('berlin_geometries_segments','soldner_segments');
+SELECT AddGeometryColumn('berlin_geometries_segments','soldner_polygon',3068,'MULTIPOLYGON','XY');
+SELECT CreateSpatialIndex('berlin_geometries_segments','soldner_polygon');
+SELECT AddGeometryColumn('berlin_geometries_segments','soldner_ring',3068,'MULTIPOLYGON','XY');
+SELECT CreateSpatialIndex('berlin_geometries_segments','soldner_ring');
+SELECT AddGeometryColumn('berlin_geometries_segments','soldner_center',3068,'POINT','XY');
+SELECT CreateSpatialIndex('berlin_geometries_segments','soldner_center');
+```
+
+---
+
 2014-04-22: Mark Johnson, Berlin Germany
 
 ---
