@@ -66,6 +66,7 @@ SELECT
      )
     )
   END
+ -- the portion that we do NOT will be returned
  AS result;
 ```
 
