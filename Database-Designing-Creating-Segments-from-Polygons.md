@@ -296,7 +296,7 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
    * a combination of 
       * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
 
-* to recieve a list of what can be corrected:
+* to receive a list of what can be corrected:
 
 ```sql
 SELECT
@@ -380,6 +380,6 @@ Of the 159 possible geometries
 
 ---
 
-2014-04-22: Mark Johnson, Berlin Germany
+2014-04-23: Mark Johnson, Berlin Germany
 
 ---
