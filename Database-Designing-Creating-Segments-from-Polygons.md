@@ -108,7 +108,8 @@ WHERE
  (polygon.admin_level = 10) AND 
  (polygon.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
  (polygon.soldner_polygon NOT NULL)
-);
+)
+ORDER BY polygon.id_geometry;
 ---
 -- delete duplicate records
 ---
@@ -182,7 +183,8 @@ DROP TABLE IF EXISTS temp_segments_error;
 CREATE TABLE temp_segments_error AS
  SELECT *
  FROM temp_segments
- WHERE comment= '' AND linestring_count <> 1;
+ WHERE comment= '' AND linestring_count <> 1
+ ORDER BY id_geometry;
 DELETE FROM temp_segments
  WHERE comment= '' AND linestring_count <> 1;
 ```
@@ -390,7 +392,8 @@ WHERE
  (polygon.ROWID=segments.ROWID) AND
  (polygon.soldner_segments IS NOT NULL) AND
  (polygon.soldner_polygon IS NULL)
-);
+)
+ORDER BY polygon.id_geometry;
 ---
 UPDATE temp_segments SET geometry_type=ST_GeometryType(soldner_segment) WHERE geometry_type IS NULL;
 UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
@@ -478,7 +481,8 @@ CREATE TABLE temp_segments_correct AS
  (
   (polygon.soldner_polygon IS NOT NULL) AND
   (segments.linestring_count = 1)
- );
+ )
+ ORDER BY segments.id_geometry;
 ---
 -- DELETE records stored in temp_segments_correct
 ---
@@ -497,6 +501,33 @@ WHERE ROWID IN
  )
 );
 ```
+
+We now have:
+* `berlin_geometries_segments`
+   * 262 records
+      * 183 records WHERE `soldner_polygon` IS NOT NULL
+      * 79 records WHERE `soldner_polygon` IS NULL
+* `temp_segments_correct`
+   * 461 records
+   * 163 DISTINCT `id_geometry`
+      * why is this not 183 ?
+
+```sql
+SELECT
+ * 
+FROM
+ berlin_geometries_segments 
+WHERE
+( 
+ (soldner_polygon IS NOT NULL) AMD
+ (id_geometry IN
+  (
+   SELECT DISTINCT id_geometry FROM temp_segments_correct
+  )
+ )
+);
+```
+
 ---
 
 2014-04-23: Mark Johnson, Berlin Germany
