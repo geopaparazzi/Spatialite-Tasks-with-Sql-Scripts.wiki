@@ -8,16 +8,16 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type GeomCollection`
 
 ---
 **Note**: 
-* Despite the title, `ST_NumGeometries` also works for 
+* Despite the title, `ST_NumGeometries` also works with a 
    * `LINESTRING` and `MULTILINESTRING` 
-   * possible for others
+      * possibly for others
 
 ---
 
 
 ```sql
 SELECT ST_NumGeometries(soldner_segment) FROM temp_geometries WHERE ROWID=439;
-
+-- store amount in field linestring_count
 UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
 ```
 
