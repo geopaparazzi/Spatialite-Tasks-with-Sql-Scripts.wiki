@@ -21,6 +21,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
   * as `LINESTRING` (the geometry to split)
      * ![ST_LineSplit_split_linestring](images/20140422.ST_LineSplit_split_linestring.png)
         * this will be used when using the ST_LineSplit functions
+           * that needs a `LINESTRING` or `MULTILINESTRING` I believe
+              * the documentation is not very clear on this
   * as `LINESTRING` (the geometry to use as the cutting LINESTRING)
      * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
         * the Start and EndPoint will be taken of this geometry will be taken
