@@ -23,6 +23,8 @@ Creating LINESTRING segments from existing POLYGONS
 DROP TABLE IF EXISTS temp_segments;
 CREATE TABLE temp_segments AS
 SELECT
+ -- so that we know where it comes from
+ polygon.id_geometry AS id_geometry,
  ( -- read name of the first POLYGON
   SELECT admin.name 
   FROM berlin_admin AS admin 
@@ -176,8 +178,8 @@ ST_Equals
          * so this data will be stored in a `error_geometry` 
 
 ```sql
-DROP TABLE IF EXISTS error_geometries;
-CREATE TABLE error_geometries AS
+DROP TABLE IF EXISTS temp_segments_error;
+CREATE TABLE temp_segments_error AS
  SELECT *
  FROM temp_segments
  WHERE comment= '' AND linestring_count <> 1;
@@ -293,6 +295,8 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
 ---
 -- INSERT INTO temp_segments 
  SELECT
+ -- so that we know where it comes from
+ polygon.id_geometry AS id_geometry,
  ( -- read name of the first POLYGON
   SELECT admin.name 
   FROM berlin_admin AS admin 
