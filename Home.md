@@ -17,11 +17,12 @@ Most of these sample are based on experiences during an ongoing project
    * [['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
    * [['ST_CollectionExtract'|ST_CollectionExtract]]
    * [['ST_Collect and ST_LineMerge'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
-   * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
-   * [['ST_Line_Substring'|ST_Line_Substring]]
    * [['ST_Intersects,ST_Intersection'|ST_Intersects,ST_Intersection]]
+   * [['ST_Line_Substring'|ST_Line_Substring]]
+   * [['ST_NumGeometries'|ST_NumGeometries]]
    * [['MakeLine (without 'ST_')'|MakeLine]]
    * [['ST_SetPoint'|ST_SetPoint]]
+   * [['ST_SplitLeft and ST_SplitRight'|ST_SplitLeft--Right]]
 
 <a name="themes"/>
 * `Themes`: 
@@ -61,7 +62,7 @@ Most of these sample are based on experiences during an ongoing project
 
 
 ---
-2014-04-20: Mark Johnson, Berlin Germany
+2014-04-23: Mark Johnson, Berlin Germany
 * moved to geopaparazzi
 
 ---
