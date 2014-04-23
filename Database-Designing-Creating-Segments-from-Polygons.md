@@ -263,6 +263,144 @@ Of the 262 possible geometries
 * 159 were not, due to the city limit problem
 
 ---
+Now the fun will start, to figure out the best way to retrieve the missing segments
+* After a first look at the possible commands
+   * a combination of 
+      * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
+
+* to receive a list of what can be corrected:
+
+```sql
+---
+-- INSERT into [attempt to resolve City Limits]
+---
+-- INSERT INTO temp_geometries 
+ SELECT
+ ( -- read name of the first POLYGON
+  SELECT admin.name 
+  FROM berlin_admin AS admin 
+  WHERE 
+   (admin.changed_type = 2) AND 
+   (polygon.id_admin=admin.id_admin) AND
+   (polygon.valid_since BETWEEN admin.valid_since AND admin.valid_until)
+ )||','||
+ ( -- read name of the second POLYGON
+  SELECT admin.name 
+  FROM berlin_admin AS admin 
+  WHERE 
+   (admin.changed_type = 2) AND 
+   -- hard code with Berlin-City Limits
+   ('1911000001'=admin.id_admin) AND
+   (segments.valid_since BETWEEN segments.valid_since AND admin.valid_until)
+  )||' - '||
+ -- add the Date to this description
+ polygon.valid_since AS name,'City Limits' AS comment,
+ -- the id of the first POLYGON
+ polygon.id_admin AS belongs_to_01,
+ -- hard code with Berlin-City Limits
+ '1911000001' AS belongs_to_02, 
+ polygon.valid_since,
+ polygon.valid_until,
+ (
+  SELECT
+   CASE 
+    WHEN 
+     (ST_Equals
+      ( -- check if the portions that we have are the SAME as the Left half
+       ( -- split the given POLYGON, as LINESTRING) into a Left half
+        ST_SplitLeft
+        ( -- the geometry to split [from the original table]
+         (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=polygon.id_geometry),
+         ( -- create a LINESTRING from 2 POINTs
+          MakeLine
+          (-- select the StartPoint from the LINESTRING that we have
+           (ST_StartPoint(polygon.soldner_segments)),
+           -- select the EndPoint from the LINESTRING that we have
+           (ST_EndPoint(polygon.soldner_segments))
+          )
+         )
+        )
+        ),
+       -- the portion of the segments that we have
+       (polygon.soldner_segments)
+      ) = 1
+      -- 0 = it is NOT the same - 1 = it is the same
+     ) 
+     THEN 
+      -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
+      ST_SplitRight
+      ( -- the geometry to split [from the original table]
+       (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=polygon.id_geometry),
+       ( -- create a LINESTRING from 2 POINTs
+        MakeLine
+        (-- select the StartPoint from the LINESTRING that we have
+         (ST_StartPoint(polygon.soldner_segments)),
+         -- select the EndPoint from the LINESTRING that we have
+         (ST_EndPoint(polygon.soldner_segments))
+        )
+       )
+      )
+     ELSE 
+      -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
+      ST_SplitLeft
+      ( -- the geometry to split [from the original table]
+       (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=polygon.id_geometry),
+       ( -- create a LINESTRING from 2 POINTs
+        MakeLine
+        (-- select the StartPoint from the LINESTRING that we have
+         (ST_StartPoint(polygon.soldner_segments)),
+         -- select the EndPoint from the LINESTRING that we have
+         (ST_EndPoint(polygon.soldner_segments))
+        )
+       )
+      )
+    END
+   AS result
+ ) AS soldner_segment,
+ -- will be done later
+ '' AS geometry_type,
+ 0 AS linestring_count
+FROM 
+ berlin_geometries_segments AS polygon
+ INNER JOIN 
+ berlin_geometries_segments AS segments 
+WHERE 
+(
+ (polygon.ROWID=segments.ROWID) AND
+ (polygon.soldner_segments IS NOT NULL) AND
+ (polygon.soldner_polygon IS NULL)
+);
+---
+UPDATE temp_geometries SET geometry_type=ST_GeometryType(soldner_segment) WHERE geometry_type IS NULL;
+UPDATE temp_geometries SET linestring_count=ST_NumGeometries(soldner_segment);
+UPDATE temp_geometries SET linestring_count=0 WHERE linestring_count IS NULL;
+---
+```
+Of the 159 possible geometries
+* 144 were returned
+   * 117 were correct
+   * 27 were not
+
+```sql
+UPDATE berlin_geometries_segments SET soldner_segments=
+(
+ SELECT CastToMultiLinestring(ST_LineMerge(ST_Collect(segments.soldner_segment))) 
+ FROM temp_geometries AS segments INNER JOIN 
+ berlin_geometries_segments AS geometries 
+ WHERE  
+ (
+  (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND 
+  (
+   (geometries.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
+   (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
+  )
+ )
+);
+---
+UPDATE berlin_geometries_segments SET soldner_polygon=CastToMultiPolygon(ST_BuildArea(soldner_segments));
+```
+
+---
 First we will complete the other fields
 
 * the Exterior Ring of the Polygon
@@ -290,93 +428,6 @@ UPDATE berlin_geometries_segments SET meters_length=ST_Perimeter(soldner_ring)
 WHERE soldner_polygon IS NOT NULL;
 ```
 
----
-Now the fun will start, to figure out the best way to retrieve the missing segments
-* After a first look at the possible commands
-   * a combination of 
-      * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
-
-* to receive a list of what can be corrected:
-
-```sql
-SELECT
- *,
- CASE 
-  WHEN 
-   (ST_Equals
-    ( -- check if the portions that we have are the SAME as the Left half
-     ( -- split the given POLYGON, as LINESTRING) into a Left half
-      ST_SplitLeft
-      ( -- the geometry to split
-       (
-        SELECT ST_LinesFromRings(soldner_ring) 
-        FROM berlin_geometries 
-        WHERE id_geometry=berlin_geometries_segments.id_geometry
-       ),
-       ( -- create a LINESTRING from 2 POINTs
-        MakeLine
-        (-- select the StartPoint from the LINESTRING that we have
-         (ST_StartPoint(soldner_segments)),
-         -- select the EndPoint from the LINESTRING that we have
-         (ST_EndPoint(soldner_segments))
-        )
-       )
-      )
-     ),
-     -- the portion of the segments that we have
-     (soldner_segments)
-    ) = 1
-    -- 0 = it is NOT the same - 1 = it is the same
-   ) 
-   THEN 
-    -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
-    ST_SplitRight
-    ( -- the geometry to split
-     (
-      SELECT ST_LinesFromRings(soldner_ring) 
-      FROM berlin_geometries 
-      WHERE id_geometry=berlin_geometries_segments.id_geometry
-     ),
-     ( -- create a LINESTRING from 2 POINTs
-      MakeLine
-      (-- select the StartPoint from the LINESTRING that we have
-       (ST_StartPoint(soldner_segments)),
-       -- select the EndPoint from the LINESTRING that we have
-       (ST_EndPoint(soldner_segments))
-      )
-     )
-    )
-   ELSE 
-    -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
-    ST_SplitLeft
-    ( -- the geometry to split
-     (
-      SELECT ST_LinesFromRings(soldner_ring) 
-      FROM berlin_geometries 
-      WHERE id_geometry=berlin_geometries_segments.id_geometry
-     ),
-     ( -- create a LINESTRING from 2 POINTs
-      MakeLine
-      (-- select the StartPoint from the LINESTRING that we have
-       (ST_StartPoint(soldner_segments)),
-       -- select the EndPoint from the LINESTRING that we have
-       (ST_EndPoint(soldner_segments))
-      )
-     )
-    )
-  END
- AS result
- FROM berlin_geometries_segments
- WHERE 
- (
-  (soldner_segments IS NOT NULL) AND
-  (soldner_polygon IS NULL)
- );
-```
-Of the 159 possible geometries
-* 144 were returned
-   * 117 were correct
-   * 27 were not
 
 ---
 
