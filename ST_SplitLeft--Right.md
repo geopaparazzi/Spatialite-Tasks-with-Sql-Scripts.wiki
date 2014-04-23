@@ -14,7 +14,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 * Source geometry (the geometry to split)
   * as `POLYGON`
      * ![ST_LineSplit_split_polygon](images/20140422.ST_LineSplit_split_polygon.png)
-        * this was chosen as a sample due to the complexity
+        * this was chosen as a sample due to the complexity of the geometry
            * this is an Ortsteil with
               * 4 Enklave  (InteriorRings) inside the 3rd Polygon
               * 5 Exklaven (Polygons) outside of the 3rd Polygon
@@ -26,9 +26,9 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
            * this is the **first** parameter
   * as `LINESTRING` (the geometry to use as the cutting LINESTRING)
      * this was created using [['ST_Intersection'|ST_Intersects,ST_Intersection]]
-        * taken from the neighbouring Ortsteile
+        * taken from the Polygons of the neighbouring Ortsteile
            * what we need is the portion of the `City Limits` 
-             * and thus has no neighbouring Ortsteile to use [['ST_Intersection'|ST_Intersects,ST_Intersection]] with
+             * and thus has **no** neighbouring Ortsteile to use [['ST_Intersection'|ST_Intersects,ST_Intersection]] with
      * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
         * the Start and EndPoint will be taken of this geometry will be taken
            * with `MakeLine` a LINESTRING will be created and used as the `blade` 
@@ -96,8 +96,11 @@ SELECT
  AS result;
 ```
 
-  * as `MULTILINESTRING` (the result of `ST_SplitLeft` in this case)
+  * the returned result as `MULTILINESTRING` (the result of `ST_SplitLeft` in this case)
      * ![ST_LineSplit_result](images/20140422.ST_LineSplit_result.png)
+        * 4 Enklave  are now extra, **closed**, `LINESTRING`s 
+        * 5 Exklaven are also **closed**, `LINESTRING`s 
+        * 1 `LINESTRING` of the former `POLYGON` 
 ---
 
 2014-04-22: Mark Johnson, Berlin Germany
