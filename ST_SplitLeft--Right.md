@@ -11,6 +11,11 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 
 ---
 
+* Source geometry
+  * as `POLYGON`
+     * ![ST_LineSplit_split_polygon](images/20140422.ST_LineSplit_split_polygon.png)
+  * as `LINESTRING`
+     * ![ST_LineSplit_split_linestring](images/20140422.ST_LineSplit_split_linestring.png)
 
 ```sql
 SELECT
