@@ -17,7 +17,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
         * this was chosen as a sample due to the complexity
            * this is an Ortsteil with
               * 4 Enklave  (InteriorRings) inside the 3rd Polygon
-              * 5 Exklaven (Polygons)
+              * 5 Exklaven (Polygons) outside of the 3rd Polygon
   * as `LINESTRING` (the geometry to split)
      * ![ST_LineSplit_split_linestring](images/20140422.ST_LineSplit_split_linestring.png)
         * this will be used when using the ST_LineSplit functions
