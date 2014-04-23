@@ -25,6 +25,9 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
               * the documentation is not very clear on this
            * this is the **first** parameter
   * as `LINESTRING` (the geometry to use as the cutting LINESTRING)
+     * this was created using [['ST_Intersection'|ST_Intersects,ST_Intersection]]
+        * taken from the neighbouring Ortsteile
+           * what we need is the portion of the `City Limits`   
      * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
         * the Start and EndPoint will be taken of this geometry will be taken
            * with `MakeLine` a LINESTRING will be created and used as the `blade` 
