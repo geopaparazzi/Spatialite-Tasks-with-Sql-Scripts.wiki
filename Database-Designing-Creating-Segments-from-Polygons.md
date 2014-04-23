@@ -449,7 +449,44 @@ UPDATE berlin_geometries_segments SET meters_length=ST_Perimeter(soldner_ring)
 WHERE soldner_polygon IS NOT NULL;
 ```
 
+---
+* Now we will start to store the segment records we believe to be correct
+   * conditions
+     * `berlin_geometries_segments` has a valid POLYGON
+     * `temp_segments` has a valid LINESTRING 
+        * MULTILINESTRING is to be considered, at this point, invalid
 
+```sql
+DROP TABLE IF EXISTS temp_segments_correct;
+CREATE TABLE temp_segments_correct AS
+ SELECT * 
+ FROM 
+  temp_segments AS segments
+  INNER JOIN berlin_geometries_segments AS polygon ON
+  segments.id_geometry=polygon.id_geometry
+ WHERE
+ (
+  (polygon.soldner_polygon IS NOT NULL) AND
+  (segments.linestring_count = 1)
+ );
+---
+-- DELETE records stored in temp_segments_correct
+---
+DELETE FROM temp_segments 
+WHERE ROWID IN
+(
+ SELECT segments.ROWID
+ FROM 
+  temp_segments AS segments
+  INNER JOIN berlin_geometries_segments AS polygon ON
+  segments.id_geometry=polygon.id_geometry
+ WHERE
+ (
+  (polygon.soldner_polygon IS NOT NULL) AND
+  (segments.linestring_count = 1)
+ )
+);
+```
 ---
 
 2014-04-23: Mark Johnson, Berlin Germany
