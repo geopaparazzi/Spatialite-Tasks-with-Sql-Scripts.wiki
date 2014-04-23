@@ -1,0 +1,28 @@
+How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
+
+---
+
+Original Documentation [[`spatialite 4.1.0 SQL functions on type GeomCollection`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p10]] 
+   * ST_GeometryN( geom GeomCollection , n Integer ) : Geometry
+   * ST_NumGeometries( geom GeomCollection ) : Integer
+
+---
+**Note**: 
+* Despite the title, `ST_NumGeometries` also works for 
+   * `LINESTRING` and `MULTILINESTRING` 
+   * possible for others
+
+---
+
+
+```sql
+SELECT ST_NumGeometries(soldner_segment) FROM temp_geometries WHERE ROWID=439;
+
+UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
+```
+
+---
+
+2014-04-23: Mark Johnson, Berlin Germany
+
+---
