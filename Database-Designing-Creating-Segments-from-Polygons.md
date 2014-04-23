@@ -67,7 +67,8 @@ SELECT
    )
   )
  )
- AS geometry_type
+ AS geometry_type,
+ 0 AS linestring_count
 FROM 
  berlin_geometries AS polygon
  INNER JOIN 
@@ -106,6 +107,37 @@ WHERE
  (polygon.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
  (polygon.soldner_polygon NOT NULL)
 );
+---
+-- delete duplicate records
+---
+DELETE
+FROM
+ temp_geometries
+WHERE EXISTS
+(
+ SELECT 1 
+ FROM
+  temp_geometries AS temp_geometries_tmp_02
+ WHERE 
+ (
+  -- compare if the geometries are the same (ST_Equals is NOT needed)
+  (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
+  -- ignore duplicates from other data areas, we must retain these
+  (temp_geometries.valid_since = temp_geometries_tmp_02.valid_since) AND
+  -- check that the belongs_to logic is correct
+  (temp_geometries.belongs_to_01=temp_geometries_tmp_02.belongs_to_02) OR
+  (temp_geometries.belongs_to_02=temp_geometries_tmp_02.belongs_to_01) AND
+  -- will delete the higher number - will not work the other way around
+  (temp_geometries.rowid > temp_geometries_tmp_02.rowid)
+ )
+ GROUP BY temp_geometries_tmp_02.soldner_segment
+);
+---
+-- best case scenario: each result should have 1 LINESTRING
+---
+UPDATE temp_geometries SET linestring_count=ST_NumGeometries(soldner_segment);
+UPDATE temp_geometries SET linestring_count=0 WHERE linestring_count IS NULL;
+---
 ```
    * creates 1187 rows
    * double entries
