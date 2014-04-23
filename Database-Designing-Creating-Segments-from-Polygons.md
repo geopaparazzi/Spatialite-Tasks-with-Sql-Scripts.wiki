@@ -20,8 +20,8 @@ Creating LINESTRING segments from existing POLYGONS
 
 
 ```sql
-DROP TABLE IF EXISTS temp_geometries;
-CREATE TABLE temp_geometries AS
+DROP TABLE IF EXISTS temp_segments;
+CREATE TABLE temp_segments AS
 SELECT
  ( -- read name of the first POLYGON
   SELECT admin.name 
@@ -112,31 +112,31 @@ WHERE
 ---
 DELETE
 FROM
- temp_geometries
+ temp_segments
 WHERE EXISTS
 (
  SELECT 1 
  FROM
-  temp_geometries AS temp_geometries_tmp_02
+  temp_segments AS temp_segments_tmp_02
  WHERE 
  (
   -- compare if the geometries are the same (ST_Equals is NOT needed)
-  (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
+  (temp_segments.soldner_segment = temp_segments_tmp_02.soldner_segment) AND
   -- ignore duplicates from other data areas, we must retain these
-  (temp_geometries.valid_since = temp_geometries_tmp_02.valid_since) AND
+  (temp_segments.valid_since = temp_segments_tmp_02.valid_since) AND
   -- check that the belongs_to logic is correct
-  (temp_geometries.belongs_to_01=temp_geometries_tmp_02.belongs_to_02) OR
-  (temp_geometries.belongs_to_02=temp_geometries_tmp_02.belongs_to_01) AND
+  (temp_segments.belongs_to_01=temp_segments_tmp_02.belongs_to_02) OR
+  (temp_segments.belongs_to_02=temp_segments_tmp_02.belongs_to_01) AND
   -- will delete the higher number - will not work the other way around
-  (temp_geometries.rowid > temp_geometries_tmp_02.rowid)
+  (temp_segments.rowid > temp_segments_tmp_02.rowid)
  )
- GROUP BY temp_geometries_tmp_02.soldner_segment
+ GROUP BY temp_segments_tmp_02.soldner_segment
 );
 ---
 -- best case scenario: each result should have 1 LINESTRING
 ---
-UPDATE temp_geometries SET linestring_count=ST_NumGeometries(soldner_segment);
-UPDATE temp_geometries SET linestring_count=0 WHERE linestring_count IS NULL;
+UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
+UPDATE temp_segments SET linestring_count=0 WHERE linestring_count IS NULL;
 ---
 ```
    * creates 1187 rows
@@ -155,8 +155,8 @@ UPDATE temp_geometries SET linestring_count=0 WHERE linestring_count IS NULL;
 SELECT 
 ST_Equals
 (
- (SELECT soldner_segment FROM temp_geometries WHERE ROWID=98),
- (SELECT soldner_segment FROM temp_geometries WHERE ROWID=614)
+ (SELECT soldner_segment FROM temp_segments WHERE ROWID=98),
+ (SELECT soldner_segment FROM temp_segments WHERE ROWID=614)
 );
 ```
 </ul>
@@ -167,6 +167,23 @@ ST_Equals
          * since there where no records for the Ortsteile with a common border to the city limits
    * 5 rows with `MULTILINESTRING`s
    * 6 rows with `NULL` 
+
+---
+* We will start preparing the results for the final table
+   * if the LINESTRING count of each result is `1` 
+      * we can assume that the result is **correct**
+      * otherwise we must look into the reason why
+         * so this data will be stored in a `error_geometry` 
+
+```sql
+DROP TABLE IF EXISTS error_geometries;
+CREATE TABLE error_geometries AS
+ SELECT *
+ FROM temp_segments
+ WHERE comment= '' AND linestring_count <> 1;
+DELETE FROM temp_segments
+ WHERE comment= '' AND linestring_count <> 1;
+```
 
 ---
 
@@ -235,7 +252,7 @@ UPDATE berlin_geometries_segments SET soldner_segments=
    ST_Collect(segments.soldner_segment)
   )
  ) 
- FROM temp_geometries AS segments INNER JOIN 
+ FROM temp_segments AS segments INNER JOIN 
  berlin_geometries_segments AS geometries 
  WHERE  
  ( -- skip geometries that we are not (yet) updating
@@ -274,7 +291,7 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
 ---
 -- INSERT into [attempt to resolve City Limits]
 ---
--- INSERT INTO temp_geometries 
+-- INSERT INTO temp_segments 
  SELECT
  ( -- read name of the first POLYGON
   SELECT admin.name 
@@ -371,9 +388,9 @@ WHERE
  (polygon.soldner_polygon IS NULL)
 );
 ---
-UPDATE temp_geometries SET geometry_type=ST_GeometryType(soldner_segment) WHERE geometry_type IS NULL;
-UPDATE temp_geometries SET linestring_count=ST_NumGeometries(soldner_segment);
-UPDATE temp_geometries SET linestring_count=0 WHERE linestring_count IS NULL;
+UPDATE temp_segments SET geometry_type=ST_GeometryType(soldner_segment) WHERE geometry_type IS NULL;
+UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
+UPDATE temp_segments SET linestring_count=0 WHERE linestring_count IS NULL;
 ---
 ```
 Of the 159 possible geometries
@@ -385,7 +402,7 @@ Of the 159 possible geometries
 UPDATE berlin_geometries_segments SET soldner_segments=
 (
  SELECT CastToMultiLinestring(ST_LineMerge(ST_Collect(segments.soldner_segment))) 
- FROM temp_geometries AS segments INNER JOIN 
+ FROM temp_segments AS segments INNER JOIN 
  berlin_geometries_segments AS geometries 
  WHERE  
  (
