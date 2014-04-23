@@ -30,8 +30,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
            * what we need is the portion of the `City Limits` 
              * and thus has **no** neighbouring Ortsteile to use [['ST_Intersection'|ST_Intersects,ST_Intersection]] with
      * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
-        * the Start and EndPoint will be taken of this geometry will be taken
-           * with `MakeLine` a LINESTRING will be created and used as the `blade` 
+        * the Start and EndPoint of this geometry will be taken
+           * and with `MakeLine` a **LINESTRING** will be created and used as the `blade` 
               * which is the needed as the **second** parameter
         * this geometry will be same as the result of
            * `ST_SplitLeft` or
