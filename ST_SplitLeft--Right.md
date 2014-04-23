@@ -23,10 +23,12 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
         * this will be used when using the ST_LineSplit functions
            * that needs a `LINESTRING` or `MULTILINESTRING` I believe
               * the documentation is not very clear on this
+           * this is the **first** parameter
   * as `LINESTRING` (the geometry to use as the cutting LINESTRING)
      * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
         * the Start and EndPoint will be taken of this geometry will be taken
            * with `MakeLine` a LINESTRING will be created and used as the `blade` 
+              * which is the needed **second** parameter
         * this geometry will be same as the result of
            * `ST_SplitLeft` or
            * `ST_SplitRight` 
