@@ -101,7 +101,8 @@ SELECT
         * 4 Enklave  are now extra, **closed**, `LINESTRING`s 
         * 5 Exklaven are also **closed**, `LINESTRING`s 
         * 1 `LINESTRING` of the former `POLYGON` 
-     * the 10 `LINESTRING`s (one seems to be double) plus the original cutting `LINESTRING`
+     * the 10 `LINESTRING`s plus the original cutting `LINESTRING`
+        * one `LINESTRING` seems to be double **or** not `Merge`d properly 
         * could be used to **rebuild** the original `MULTIPOLYGON`
      
 ---
