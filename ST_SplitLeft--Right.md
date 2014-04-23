@@ -11,11 +11,24 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 
 ---
 
-* Source geometry
+* Source geometry (the geometry to split)
   * as `POLYGON`
      * ![ST_LineSplit_split_polygon](images/20140422.ST_LineSplit_split_polygon.png)
-  * as `LINESTRING`
+        * this was chosen as a sample due to the complexity
+           * this is an Ortsteile
+              * x Enklave  (InternalRings)
+              * x Enklaven (Polygons)
+  * as `LINESTRING` (the geometry to split)
      * ![ST_LineSplit_split_linestring](images/20140422.ST_LineSplit_split_linestring.png)
+        * this will be used when using the ST_LineSplit functions
+  * as `LINESTRING` (the geometry to use as the cutting LINESTRING)
+     * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
+        * the Start and EndPoint will be taken of this geometry will be taken
+           * with `MakeLine` a LINESTRING will be created and used as the `blade` 
+        * this geometry will be same as the result of
+           * `ST_SplitLeft` or
+           * `ST_SplitRight` 
+              * which in this case it is
 
 ```sql
 SELECT
@@ -75,6 +88,8 @@ SELECT
  AS result;
 ```
 
+  * as `MULTILINESTRING` (the result of `ST_SplitLeft` in this case)
+     * ![ST_LineSplit_result](images/20140422.ST_LineSplit_result.png)
 ---
 
 2014-04-22: Mark Johnson, Berlin Germany
