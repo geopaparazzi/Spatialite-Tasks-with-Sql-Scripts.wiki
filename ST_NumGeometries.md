@@ -1,4 +1,4 @@
-How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
+Returns the count of possible Geometries inside the Geometry
 
 ---
 
