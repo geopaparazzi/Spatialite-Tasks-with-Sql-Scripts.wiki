@@ -102,11 +102,11 @@ SELECT
         * 5 Exklaven are also **closed**, `LINESTRING`s 
         * 1 `LINESTRING` of the former `POLYGON` 
      * the 10 `LINESTRING`s plus the original cutting `LINESTRING`
-        * one `LINESTRING` seems to be double **or** not `Merge`d properly 
         * could be used to **rebuild** the original `MULTIPOLYGON`
+           * one `LINESTRING` seems to be double **or** not `Merge`d properly 
      
 ---
 
-2014-04-22: Mark Johnson, Berlin Germany
+2014-04-23: Mark Johnson, Berlin Germany
 
 ---
