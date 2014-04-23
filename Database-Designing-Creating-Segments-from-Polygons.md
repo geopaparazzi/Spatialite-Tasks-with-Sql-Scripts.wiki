@@ -507,25 +507,46 @@ We now have:
    * 262 records
       * 183 records WHERE `soldner_polygon` IS NOT NULL
       * 79 records WHERE `soldner_polygon` IS NULL
+* `temp_segments_errors`
+   * 11 records
+      * 5 records WHERE `soldner_segment` IS NOT NULL (MULTILINESTRING)
+      * 6 records WHERE `soldner_segment` IS NULL
+* `temp_segments`
+   * 237 records
+      * 136 records WHERE `soldner_segment` IS NOT NULL (LINESTRING)
+      * 74 records WHERE `soldner_segment` IS NOT NULL (MULTILINESTRING)
+      * 27 records WHERE `soldner_segment` IS NULL
 * `temp_segments_correct`
    * 461 records
    * 163 DISTINCT `id_geometry`
       * why is this not 183 ?
+         * the following sql brings
+            * 13 records MULTILINESTRING in `temp_segments`
+            * 7 records ??
 
 ```sql
-SELECT
- * 
-FROM
- berlin_geometries_segments 
+SELECT * FROM temp_segments
 WHERE
-( 
- (soldner_polygon IS NOT NULL) AMD
- (id_geometry IN
-  (
-   SELECT DISTINCT id_geometry FROM temp_segments_correct
+(
+ id_geometry IN
+ (
+  SELECT
+   id_geometry
+  FROM
+   berlin_geometries_segments 
+  WHERE
+  ( -- returns 20 records
+   (soldner_polygon IS NOT NULL) AND
+   (id_geometry NOT IN
+    (
+     SELECT DISTINCT id_geometry FROM temp_segments_correct
+    )
+   )
   )
  )
 );
+-- returns 25 records with berlin_geometries_segments id_geometry IN
+-- returns 13 records with berlin_geometries_segments id_geometry NOT IN
 ```
 
 ---
