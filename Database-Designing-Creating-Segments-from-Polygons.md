@@ -459,7 +459,17 @@ WHERE soldner_polygon IS NOT NULL;
 ```sql
 DROP TABLE IF EXISTS temp_segments_correct;
 CREATE TABLE temp_segments_correct AS
- SELECT * 
+ SELECT 
+  segments.id_geometry,
+  segments.name,
+  segments.comment,
+  segments.belongs_to_01,
+  segments.belongs_to_02,
+  segments.valid_since,
+  segments.valid_until,
+  segments.soldner_segment,
+  segments.geometry_type,
+  segments.linestring_count 
  FROM 
   temp_segments AS segments
   INNER JOIN berlin_geometries_segments AS polygon ON
