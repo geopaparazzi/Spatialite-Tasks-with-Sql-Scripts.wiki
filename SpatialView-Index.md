@@ -10,6 +10,9 @@ This is a collection of `SpatialView` specific spatialite issues
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
 ---
+['What is a 'SpatialView' and what it is not] (SpatialView-Introduction)
+
+---
 
 * this is an image of a collection of historical Berlin Maps around 1910 with
    * District (Stadtteile) borders of 1912
