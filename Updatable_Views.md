@@ -134,7 +134,7 @@ END;
 Never having written a `trigger` before, I looked closely at the syntax
 * it seems very straight forward
    * the `INSERT` / `REPLACE` for the creation or replacement logic after `CREATE TRIGGER`
-   * `BEGIN` for the start of the sql-statement
+   * `BEGIN` for the start of the sql-statement to be used
       * a **valid** `INSERT`, `UPDATE` and `DELETE` commands
          * with `NEW.` and `OLD.` being used as needed
    * `END` for the end of the sql-statement
