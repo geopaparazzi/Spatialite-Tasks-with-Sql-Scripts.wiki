@@ -41,7 +41,7 @@ INSERT INTO views_geometry_columns
    * `'Geometry'` must be `'geometry'`
 * `read_only` is a **mandatory** parameter
    * `0` = writable ; `1` = read only
-      * **never** assume, that **only** by setting `0` that the `view` will be writable 
+      * **never** assume, that by **only** setting `0` that the `view` will be writable 
         * without the `triggers` added, it will remain `read only` 
 
 * `triggers` based on `RW Enabled Main Table` 
