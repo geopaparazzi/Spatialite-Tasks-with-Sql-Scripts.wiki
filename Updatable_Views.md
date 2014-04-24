@@ -20,7 +20,7 @@ This is a sql script based on the sample shown at : [[`spatialite - writable-vie
 ---
 * there are 3 main points that should be remembered
    * when using a `SpatialView` (or for that matter also a `SpatialTable`) with `geopaparazzi` 
-      * is that a `SpatialIndex` must be created for the geometry of the `table` it was created in
+      * a `SpatialIndex` must be created for the geometry of the `table` it was created in
          * this is **not** done automatically in `spatialite_gui` 
 
 ```sql
