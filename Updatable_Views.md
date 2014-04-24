@@ -136,7 +136,7 @@ END;
          * the `Toggle Editing` Menu dos **not** show
             * it looks as if QGIS **cannot** recognize that the views are writable 
    * the green area (Top/Right) are my Ortsteil Geometries
-      * the **right** Menu shows the Properties Menus for `show_view`
+      * the **right** Menu shows the Properties Menus for `Ortsteile`
          * the `Toggle Editing` Menu dos **can** show
 
  ![sample viewed in QGIS](images/spatialview/20140424.spatialview.01.png)
