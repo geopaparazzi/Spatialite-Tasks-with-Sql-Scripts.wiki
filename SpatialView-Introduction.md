@@ -23,7 +23,7 @@ Original Documentation [[`spatialite - switching-to-4.0`|https://www.gaia-gis.it
                * precondition for this is that `triggers` have been created
                   * otherwise you will receive a sqlite error:
                       * `cannot modify view_xxx because it is a view`
-               * this is done in the `spatialite_gui`
+               * this is done automatically in `spatialite_gui`
                   * when using the `Query/View Composer` 
             * `1` : view is read only
 
