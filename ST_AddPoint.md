@@ -1,6 +1,4 @@
-adding a POINT somewhere in a LINESTRING
-
-[--> 'List of Sql-Commands'] (Home#commands)
+[--> 'List of Sql-Commands'] (Home#commands)  adding a POINT somewhere in a LINESTRING
 
 Original Documentation [[`spatialite 4.1.0 LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p7]] 
    * ST_AddPoint( line LineString , point Point [ , position Integer ] ) : Linestring  
