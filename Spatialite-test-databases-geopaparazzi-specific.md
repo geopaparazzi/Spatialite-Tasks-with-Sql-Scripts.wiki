@@ -3,6 +3,15 @@ This Page will contain a list of test Spatialite Databases used to
 * check and test the version control
 * contains certain errors that may possible (where practical) be corrected 
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Themes'] (Home#themes) 
+
+[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+
+[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
+---
 ---
 <a name="test-spatialite_databases"/>
 * Spatialtite test databases (to be found in the `spatialite_versions` directory of this repository)
