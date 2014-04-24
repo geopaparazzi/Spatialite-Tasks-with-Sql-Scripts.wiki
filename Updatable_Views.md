@@ -25,6 +25,7 @@ This is a sql script based on the sample shown at : [[`spatialite - writable-vie
 SELECT DateTime('now'),'calling CreateSpatialIndex: needed for geopaparazzi';
 SELECT CreateSpatialIndex('store','geom');
 ```
+
    * an entry in the `views_geometry_columns` for the view must be created
       * `spatialite_gui` does this for you
 
@@ -35,6 +36,7 @@ INSERT INTO views_geometry_columns
  (view_name,view_geometry,view_rowid,f_table_name,f_geometry_column,read_only)
  VALUES ('store_view','geom','rowid','store','geom',0);
 ```
+
       * all fields **MUST** be `LOWERCASE` (please don't ask me why)
          * `'Geometry'` must be `'geometry'`
       * `read_only` is a **mandatory** parameter
@@ -43,6 +45,7 @@ INSERT INTO views_geometry_columns
               * without the `triggers` added, it will remain `read only` 
 
        * `triggers` based on `RW Enabled Main Table` 
+
 ```sql
 --
 SELECT DateTime('now'),'creating triggers for writable view: store_view';
@@ -79,6 +82,7 @@ END;
 ```
 
        * `triggers` based on `RW Enabled Table #2` 
+
 ```sql
 ---
 SELECT DateTime('now'),'creating triggers for writable view: store_view2';
