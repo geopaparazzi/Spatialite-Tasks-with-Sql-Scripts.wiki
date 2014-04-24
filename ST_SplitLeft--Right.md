@@ -1,5 +1,7 @@
 How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
 ---
 
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators (LWGEOM features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14d]] 
