@@ -135,6 +135,8 @@ Never having written a `trigger` before, I looked closely at the syntax
       * a **valid** `INSERT`, `UPDATE` and `DELETE` commands
          * with `NEW.` and `OLD.` being used as needed
    * `END` for the end of the sql-statement
+
+---
 * a nice `feature addition for spatialite` would be:
    * when an `INSERT` in the table `views_geometry_columns` is being done and
       * `read_only` = 0
