@@ -137,9 +137,10 @@ Never having written a `trigger` before, I looked closely at the syntax
       * with `NEW.` and `OLD.` being used as needed
    * and the `INSERT` / `REPLACE` for the creation or replacement logic
 * a nice `feature addition for spatialite` would be:
-   * when an `INSERT` in the table `views_geometry_columns` and
+   * when an `INSERT` in the table `views_geometry_columns` is being done and
       * `read_only` = 0
          * that the 3 triggers would be created **automatically**
+   * this would simplify sql-script creations
 
 ---
 
