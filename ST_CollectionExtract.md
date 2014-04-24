@@ -1,3 +1,6 @@
+
+[--> 'List of Sql-Commands'] (Home#commands) 
+
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
    * ST_CollectionExtract( geom Geometry , type Integer ) : Geometry
 
