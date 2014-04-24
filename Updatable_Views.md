@@ -53,29 +53,32 @@ SELECT DateTime('now'),'creating triggers for writable view: store_view';
 CREATE TRIGGER vw_ins_store_view 
  INSTEAD OF INSERT ON store_view
 BEGIN
-INSERT OR REPLACE INTO store 
- (st_id,st_name,st_contact,st_ip_addr,hq_id,geom)
- VALUES(NEW.st_id,NEW.st_name,NEW.st_contact,NEW.st_ip_addr,NEW.hq_id,NEW.geom);
+ -- the only table
+ INSERT OR REPLACE INTO store 
+  (st_id,st_name,st_contact,st_ip_addr,hq_id,geom)
+  VALUES(NEW.st_id,NEW.st_name,NEW.st_contact,NEW.st_ip_addr,NEW.hq_id,NEW.geom);
 END;
 -- update
 CREATE TRIGGER vw_upd_store_view 
  INSTEAD OF UPDATE OF 
  st_id,st_name,st_contact,st_ip_addr,hq_id,geom ON store_view
 BEGIN
-UPDATE store SET 
- st_id = NEW.st_id, 
- st_name = NEW.st_name, 
- st_contact = NEW.st_contact, 
- st_ip_addr = NEW.st_ip_addr, 
- hq_id = NEW.hq_id, 
- geom = NEW.geom
-WHERE ROWID = OLD.ROWID;
+ -- the only table
+ UPDATE store SET 
+  st_id = NEW.st_id, 
+  st_name = NEW.st_name, 
+  st_contact = NEW.st_contact, 
+  st_ip_addr = NEW.st_ip_addr, 
+  hq_id = NEW.hq_id, 
+  geom = NEW.geom
+ WHERE ROWID = OLD.ROWID;
 END;
 -- delete
 CREATE TRIGGER vw_del_store_view 
  INSTEAD OF DELETE ON 
  store_view
 BEGIN
+ -- the only table
  DELETE FROM store WHERE ROWID = OLD.ROWID;
 END;
 ---
