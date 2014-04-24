@@ -37,14 +37,14 @@ INSERT INTO views_geometry_columns
  VALUES ('store_view','geom','rowid','store','geom',0);
 ```
 
-      * all fields **MUST** be `LOWERCASE` (please don't ask me why)
-         * `'Geometry'` must be `'geometry'`
-      * `read_only` is a **mandatory** parameter
-         * `0` = writable ; `1` = read only
-            * **never** assume, that **only** by setting `0` that the `view` will be writable 
-              * without the `triggers` added, it will remain `read only` 
+* all fields **MUST** be `LOWERCASE` (please don't ask me why)
+   * `'Geometry'` must be `'geometry'`
+* `read_only` is a **mandatory** parameter
+   * `0` = writable ; `1` = read only
+      * **never** assume, that **only** by setting `0` that the `view` will be writable 
+        * without the `triggers` added, it will remain `read only` 
 
-       * `triggers` based on `RW Enabled Main Table` 
+* `triggers` based on `RW Enabled Main Table` 
 
 ```sql
 --
@@ -80,8 +80,7 @@ BEGIN
 END;
 ---
 ```
-
-       * `triggers` based on `RW Enabled Table #2` 
+* `triggers` based on `RW Enabled Table #2` 
 
 ```sql
 ---
