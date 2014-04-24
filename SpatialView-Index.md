@@ -1,4 +1,3 @@
-
 This is a collection of `SpatialView` specific spatialite issues
 * which will, very soon, be supported by `geopaparazzi`
 
@@ -12,8 +11,11 @@ This is a collection of `SpatialView` specific spatialite issues
 
 ---
 
+* this is an image of a collection of historical Berlin Maps around 1910 with
+   * District (Stadtteile) borders of 1912
+   * District (Ortsteile) borders of 1920 after the founding of `Greater Berlin` 1920-10-01
 
- ![view segments_umgebung_1912](images/20140421.SpatialViews.Berlin_1912_1920.png)
+ ![view segments_umgebung_1912,1920](images/20140421.SpatialViews.Berlin_1912_1920.png)
 
 ---
 
