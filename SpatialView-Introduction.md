@@ -29,7 +29,7 @@ Original Documentation [[`spatialite - switching-to-4.0`|https://www.gaia-gis.it
 
 Original Documentation [[`spatialite - writable-view`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view]] 
    * `Generating a sample dataset`
-      * [`here shown as a sql-script`] (Updatable_Views) 
+      * [`here an explanation how this must be done when don in a sql-script`] (Updatable_Views) 
 
 ---
 
