@@ -1,5 +1,8 @@
 adding a POINT somewhere in a LINESTRING
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+---
 Original Documentation [[`spatialite 4.1.0 SQL utility functions [non-standard] for geometric objects`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p0]] 
    * MakeLine( pt1 PointGeometry , pt2 PointGeometry ) : LinestringGeometry 
 
