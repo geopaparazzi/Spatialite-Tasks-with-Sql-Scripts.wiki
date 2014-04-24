@@ -1,3 +1,12 @@
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Themes'] (Home#themes) 
+
+[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+
+[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
+---
 The intention of the Page to to explain the methods / reasons 
 * for a valid geometry to be shown
 * for a invalid geometry not to be shown
