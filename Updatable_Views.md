@@ -81,7 +81,6 @@ BEGIN
  -- the only table
  DELETE FROM store WHERE ROWID = OLD.ROWID;
 END;
----
 ```
 * `triggers` based on `RW Enabled Table #2` 
 
@@ -127,7 +126,6 @@ CREATE TRIGGER vw_del_store_view2
 BEGIN
  DELETE FROM store WHERE ROWID = OLD.ROWID;
 END;
----
 ```
 ---
 Never having written a `trigger` before, I looked closely at the syntax
