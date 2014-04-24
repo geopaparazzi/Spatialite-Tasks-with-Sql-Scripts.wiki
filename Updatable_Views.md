@@ -26,8 +26,8 @@ SELECT DateTime('now'),'calling CreateSpatialIndex: needed for geopaparazzi';
 SELECT CreateSpatialIndex('store','geom');
 ```
 
-   * an entry in the `views_geometry_columns` for the view must be created
-      * `spatialite_gui` does this for you
+* an entry in the `views_geometry_columns` for the view must be created
+   * `spatialite_gui` does this for you
 
 ```sql
 ---
