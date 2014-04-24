@@ -4,11 +4,13 @@ How to create a writable `SpatialView` from a sql-script
 
 [--> 'List of Themes'] (Home#themes) 
 
-[--> 'List of SpatialView Themes'] (SpatialView-Index) 
-
 [--> 'List of Database-Designing'] (Database-Designing-Index) 
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
+[--> 'List of SpatialView Themes'] (SpatialView-Index) 
+
+[<-- 'SpatialView-Introduction'] (SpatialView-Introduction) 
 
 ---
 This is a sql script based on the sample shown at : [[`spatialite - writable-view`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view]]
