@@ -1,6 +1,14 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
 * if this a valid spatial database
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Themes'] (Home#themes) 
+
+[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+
+[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
 ---
 Note: when the term `view` is used : **only** spatial-views are meant by this
 * non-spatial-views are not supported
