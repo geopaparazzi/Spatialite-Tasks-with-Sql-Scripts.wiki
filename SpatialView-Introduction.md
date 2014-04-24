@@ -4,7 +4,7 @@ What is a `SpatialView` and what is **not**
 
 [--> 'List of Themes'] (Home#themes) 
 
-    [--> 'List of SpatialView Themes'] (SpatialView-Index) 
+[--> 'List of SpatialView Themes'] (SpatialView-Index) 
 
 [--> 'List of Database-Designing'] (Database-Designing-Index) 
 
