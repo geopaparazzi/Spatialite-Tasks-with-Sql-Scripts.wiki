@@ -1,5 +1,5 @@
 How to create a writable `SpatialView` from a sql-script
-* the full scrip is in the repository at
+* the full script is in the repository at
    * [['Updatable_Views.sql' | https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/blob/master/spatialite_versions/Updatable_Views.sql]]
 
 [--> 'List of Sql-Commands'] (Home#commands) 
@@ -19,6 +19,9 @@ This is a sql script based on the sample shown at :[[`spatialite - writable-view
 
 ```sql
 ```
+
+ ![sample viewd in QGIS](images/spatialview/20140424.spatialview.01.png)
+
 ---
 2014-04-24: Mark Johnson, Berlin Germany
 
