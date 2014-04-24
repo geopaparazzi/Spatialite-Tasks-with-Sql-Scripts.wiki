@@ -133,11 +133,11 @@ END;
 * here is an image showing `show_view` in QGIS
    * the red stars are the POINTS from `show_view`
       * the **left** Menu shows the Properties Menus for `show_view`
-         * the `Toggle Editing` Menu dos **not** show
+         * the `Toggle Editing` Menu does **not** show
             * it looks as if QGIS **cannot** recognize that the views are writable 
    * the green area (Top/Right) are my Ortsteil Geometries
       * the **right** Menu shows the Properties Menus for `Ortsteile`
-         * the `Toggle Editing` Menu dos **can** show
+         * the `Toggle Editing` Menu can be seen
 
  ![sample viewed in QGIS](images/spatialview/20140424.spatialview.01.png)
 
