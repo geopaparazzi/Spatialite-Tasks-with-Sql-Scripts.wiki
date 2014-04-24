@@ -1,5 +1,7 @@
 How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
 ---
 
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators (LWGEOM features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14d]] 
@@ -11,6 +13,32 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial 
 
 ---
 
+* Source geometry (the geometry to split)
+  * as `POLYGON`
+     * ![ST_LineSplit_split_polygon](images/20140422.ST_LineSplit_split_polygon.png)
+        * this was chosen as a sample due to the complexity of the geometry
+           * this is an Ortsteil with
+              * 4 Enklave  (InteriorRings) inside the 3rd Polygon
+              * 5 Exklaven (Polygons) outside of the 3rd Polygon
+  * as `LINESTRING` (the geometry to split)
+     * ![ST_LineSplit_split_linestring](images/20140422.ST_LineSplit_split_linestring.png)
+        * this will be used when using the ST_LineSplit functions
+           * that needs a `LINESTRING` or `MULTILINESTRING` I believe
+              * the documentation is not very clear on this
+           * this is the **first** parameter
+  * as `LINESTRING` (the geometry to use as the cutting LINESTRING)
+     * this was created using [['ST_Intersection'|ST_Intersects,ST_Intersection]]
+        * taken from the Polygons of the neighbouring Ortsteile
+           * what we need is the portion of the `City Limits` 
+             * and thus has **no** neighbouring Ortsteile to use [['ST_Intersection'|ST_Intersects,ST_Intersection]] with
+     * ![ST_LineSplit_compair](images/20140422.ST_LineSplit_compair.png)
+        * the Start and EndPoint of this geometry will be taken
+           * and with `MakeLine` a **LINESTRING** will be created and used as the `blade` 
+              * which is the needed as the **second** parameter
+        * this geometry will be same as the result of
+           * `ST_SplitLeft` or
+           * `ST_SplitRight` 
+              * which in this case it is
 
 ```sql
 SELECT
@@ -70,8 +98,17 @@ SELECT
  AS result;
 ```
 
+  * the returned result as `MULTILINESTRING` (the result of `ST_SplitLeft` in this case)
+     * ![ST_LineSplit_result](images/20140422.ST_LineSplit_result.png)
+        * 4 Enklave  are now extra, **closed**, `LINESTRING`s 
+        * 5 Exklaven are also **closed**, `LINESTRING`s 
+        * 1 `LINESTRING` of the former `POLYGON` 
+     * the 10 `LINESTRING`s plus the original cutting `LINESTRING`
+        * could be used to **rebuild** the original `MULTIPOLYGON`
+           * one `LINESTRING` seems to be double **or** not `Merge`d properly 
+     
 ---
 
-2014-04-22: Mark Johnson, Berlin Germany
+2014-04-23: Mark Johnson, Berlin Germany
 
 ---

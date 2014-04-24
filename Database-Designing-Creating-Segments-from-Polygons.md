@@ -1,5 +1,9 @@
 Creating LINESTRING segments from existing POLYGONS
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Database Designing'] (Database-Designing-Index#themes) 
+
 ---
 **Task**:
 * take all existing `Ortsteil` geometries from `berlin_geometries` 

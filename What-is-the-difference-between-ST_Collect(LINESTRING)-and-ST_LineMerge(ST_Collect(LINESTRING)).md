@@ -1,5 +1,10 @@
 What is the difference in the **usage** of `ST_Collect(LINESTRING)` and `ST_LineMerge(ST_Collect(LINESTRING))`
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Themes'] (Home#themes) 
+
+---
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators [GEOS advanced features]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
    * ST_Collect( geom Geometry ) : Geometry
    * ST_LineMerge( geom Geometry ) : Geometry

@@ -1,4 +1,10 @@
 What could be the cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?
+
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Themes'] (Home#themes) 
+
+---
 * to understand why the creation of a POLYGON from LINESTRINGs fail
    * it is important to fully understand what a valid POLYGON is considered to be
 

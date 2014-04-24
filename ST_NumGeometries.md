@@ -1,5 +1,7 @@
 Returns the count of possible Geometries inside the Geometry
 
+[--> 'List of Sql-Commands'] (Home#commands) 
+
 ---
 
 Original Documentation [[`spatialite 4.1.0 SQL functions on type GeomCollection`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p10]] 

@@ -24,16 +24,21 @@ Most of these sample are based on experiences during an ongoing project
    * [['ST_SetPoint'|ST_SetPoint]]
    * [['ST_SplitLeft and ST_SplitRight'|ST_SplitLeft--Right]]
 
+---
 <a name="themes"/>
 * `Themes`: 
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
+* `SpatialView Themes`:
+   * [['Index Page for SpatialView'|SpatialView-Index]]
 
+---
 <a name="database-designing"/>
 * `Database Designing Themes`:
    * [['Index Page for Database Designing Issues'|Database-Designing-Index]]
 
+---
 <a name="geopaparazzi-specific"/>
 * `geopaparazzi-specific`: 
    * [['Sql used to retrieve Spatialite Geometries'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific]]
