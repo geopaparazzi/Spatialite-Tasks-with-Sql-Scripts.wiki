@@ -133,9 +133,11 @@ END;
 ---
 Never having written a `trigger` before, I looked closely at the syntax
 * it seems very straight forward
-   * basically **valid** `INSERT`, `UPDATE` and `DELETE` commands
-      * with `NEW.` and `OLD.` being used as needed
-   * and the `INSERT` / `REPLACE` for the creation or replacement logic
+   * the `INSERT` / `REPLACE` for the creation or replacement logic after `CREATE TRIGGER`
+   * `BEGIN` for the start of the sql-statement
+      * a **valid** `INSERT`, `UPDATE` and `DELETE` commands
+         * with `NEW.` and `OLD.` being used as needed
+   * `END` for the end of the sql-statement
 * a nice `feature addition for spatialite` would be:
    * when an `INSERT` in the table `views_geometry_columns` is being done and
       * `read_only` = 0
