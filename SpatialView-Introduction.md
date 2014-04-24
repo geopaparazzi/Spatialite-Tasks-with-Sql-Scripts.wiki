@@ -31,6 +31,9 @@ Original Documentation [[`spatialite - writable-view`|https://www.gaia-gis.it/fo
    * `Generating a sample dataset`
       * [`here shown as a sql-script`] (Updatable_Views) 
 
+---
+
+TODO: what it is not.
 
 ---
 2014-04-24: Mark Johnson, Berlin Germany
