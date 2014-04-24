@@ -2,7 +2,7 @@ What could be the cause(es) of a ST_Collect(LINESTRING) not creating a valid POL
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
-[--> 'List of Themes'] (Home#commands#themes) 
+[--> 'List of Themes'] (Home#themes) 
 
 ---
 * to understand why the creation of a POLYGON from LINESTRINGs fail
