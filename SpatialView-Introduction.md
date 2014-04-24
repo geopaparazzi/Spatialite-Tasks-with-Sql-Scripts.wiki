@@ -20,7 +20,7 @@ Original Documentation [[`spatialite - switching-to-4.0`|https://www.gaia-gis.it
       * `read_only` support for Updatable Views
 
 Original Documentation [[`spatialite - writable-view`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view]] 
-   * Changes affecting the "views_geometry_columns" Metadata table
+   * Generating a sample dataset
 
 ---
 2014-04-24: Mark Johnson, Berlin Germany
