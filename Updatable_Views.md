@@ -32,7 +32,6 @@ SELECT CreateSpatialIndex('store','geom');
    * `spatialite_gui` does this for you
 
 ```sql
----
 SELECT DateTime('now'),'inserting view: to views_geometry_columns';
 INSERT INTO views_geometry_columns
  (view_name,view_geometry,view_rowid,f_table_name,f_geometry_column,read_only)
@@ -49,7 +48,6 @@ INSERT INTO views_geometry_columns
 * `triggers` based on `RW Enabled Main Table` 
 
 ```sql
---
 SELECT DateTime('now'),'creating triggers for writable view: store_view';
 -- insert
 CREATE TRIGGER vw_ins_store_view 
@@ -88,7 +86,6 @@ END;
 * `triggers` based on `RW Enabled Table #2` 
 
 ```sql
----
 SELECT DateTime('now'),'creating triggers for writable view: store_view2';
 -- insert
 CREATE TRIGGER vw_ins_store_view2
