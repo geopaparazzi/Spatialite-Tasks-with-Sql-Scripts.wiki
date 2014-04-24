@@ -90,9 +90,11 @@ CREATE TRIGGER vw_ins_store_view2
  INSTEAD OF INSERT ON 
  store_view2
 BEGIN
+ -- first table
  INSERT OR REPLACE INTO headquarter
   (hq_id,hq_name,hq_manager,hq_ip_addr)
   VALUES(NEW.hq_id,NEW.hq_name,NEW.hq_manager,NEW.hq_ip_addr);
+ -- second table
  INSERT INTO store 
   (st_id,st_name,st_contact,st_ip_addr,hq_id,geom)
   VALUES(NEW.st_id,NEW.st_name, NEW.st_contact,NEW.st_ip_addr,NEW.hq_id,NEW.geom);
@@ -102,11 +104,13 @@ CREATE TRIGGER vw_upd_store_view2
  INSTEAD OF UPDATE OF
  st_id,st_name,st_contact,st_ip_addr,hq_id,geom,hq_name,hq_manager,hq_ip_addr ON store_view2
 BEGIN
+ -- first table
  UPDATE headquarter SET    
   hq_name = NEW.hq_name,
   hq_manager = NEW.hq_manager,
   hq_ip_addr = NEW.hq_ip_addr 
  WHERE hq_id = NEW.hq_id;
+ -- second table
  UPDATE store SET 
   st_id = NEW.st_id,
   st_name = NEW.st_name,
