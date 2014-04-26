@@ -30,7 +30,7 @@ UPDATE berlin_strassen_abschnitte SET soldner_center=
  )
 );
 ```
-
+* the result can look like this:
       * ![center of LINESTRING](images/20140426.ST_Line_Substring.02.png)
 
 
