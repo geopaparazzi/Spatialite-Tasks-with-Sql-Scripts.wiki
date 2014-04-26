@@ -30,6 +30,7 @@ Most of these sample are based on experiences during an ongoing project
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
+   * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]]
 * `SpatialView Themes`:
    * [['Index Page for SpatialView'|SpatialView-Index]]
 
@@ -67,7 +68,6 @@ Most of these sample are based on experiences during an ongoing project
 
 
 ---
-2014-04-23: Mark Johnson, Berlin Germany
-* moved to geopaparazzi
+2014-04-26: Mark Johnson, Berlin Germany
 
 ---
