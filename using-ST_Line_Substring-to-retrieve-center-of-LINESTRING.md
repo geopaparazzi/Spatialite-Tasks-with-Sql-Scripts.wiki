@@ -6,6 +6,9 @@ create a LINESTRING from a portion of another LINESTRING
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators [GEOS advanced features]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
    * ST_Line_Substring( line Curve , start_fraction Double precision , end_fraction Double precision ) : Curve
 
+Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestring or Ring]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p6]] 
+   * ST_EndPoint( c Curve ) : Point
+   * ST_StartPoint( c Curve ) : Point
 
 ---
 
@@ -15,15 +18,18 @@ UPDATE berlin_strassen_abschnitte SET soldner_center=
  SanitizeGeometry
  (
   ST_EndPoint
-  (
+  ( -- return only the EndPoint of the created LINESTRING
    ST_Line_Substring
    (
     -- Parm 1: the LINESTRING to use
-    (SELECT soldner_segment FROM berlin_strassen_abschnitte AS work_strassen_abschnitte WHERE work_strassen_abschnitte.id_strasse = berlin_strassen_abschnitte.id_strasse),
+    ( -- the source LINESTRING to use
+     SELECT soldner_segment FROM berlin_strassen_abschnitte AS work_strassen_abschnitte 
+     WHERE work_strassen_abschnitte.id_strasse = berlin_strassen_abschnitte.id_strasse),
     -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-    --- starting at the first POINT of the LINESTRING 64
+    --- starting at the first POINT of the LINESTRING 
     0.0,
-    --- 50 % LINESTRING 64
+    -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    --- 50 % LINESTRING 
     0.5
    )
   )
