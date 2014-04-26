@@ -11,6 +11,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestri
    * ST_StartPoint( c Curve ) : Point
 
 ---
+Goal is to calculate the **true** center of a LINESTRING: 
 
 ```sql
 UPDATE berlin_strassen_abschnitte SET soldner_center=
