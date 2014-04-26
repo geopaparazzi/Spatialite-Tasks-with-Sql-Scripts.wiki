@@ -4,11 +4,13 @@ How to create a writable `SpatialView` from a sql-script
 
 [--> 'List of Themes'] (Home#themes) 
 
-[--> 'List of SpatialView Themes'] (SpatialView-Index) 
-
 [--> 'List of Database-Designing'] (Database-Designing-Index) 
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
+[--> 'List of SpatialView Themes'] (SpatialView-Index) 
+
+[<-- 'SpatialView-Introduction'] (SpatialView-Introduction) 
 
 ---
 This is a sql script based on the sample shown at : [[`spatialite - writable-view`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view]]
@@ -18,7 +20,7 @@ This is a sql script based on the sample shown at : [[`spatialite - writable-vie
 ---
 * there are 3 main points that should be remembered
    * when using a `SpatialView` (or for that matter also a `SpatialTable`) with `geopaparazzi` 
-      * is that a `SpatialIndex` must be created for the geometry of the `table` it was created in
+      * a `SpatialIndex` must be created for the geometry of the `table` it was created in
          * this is **not** done automatically in `spatialite_gui` 
 
 ```sql
@@ -30,7 +32,6 @@ SELECT CreateSpatialIndex('store','geom');
    * `spatialite_gui` does this for you
 
 ```sql
----
 SELECT DateTime('now'),'inserting view: to views_geometry_columns';
 INSERT INTO views_geometry_columns
  (view_name,view_geometry,view_rowid,f_table_name,f_geometry_column,read_only)
@@ -47,7 +48,6 @@ INSERT INTO views_geometry_columns
 * `triggers` based on `RW Enabled Main Table` 
 
 ```sql
---
 SELECT DateTime('now'),'creating triggers for writable view: store_view';
 -- insert
 CREATE TRIGGER vw_ins_store_view 
@@ -81,12 +81,10 @@ BEGIN
  -- the only table
  DELETE FROM store WHERE ROWID = OLD.ROWID;
 END;
----
 ```
 * `triggers` based on `RW Enabled Table #2` 
 
 ```sql
----
 SELECT DateTime('now'),'creating triggers for writable view: store_view2';
 -- insert
 CREATE TRIGGER vw_ins_store_view2
@@ -128,8 +126,33 @@ CREATE TRIGGER vw_del_store_view2
 BEGIN
  DELETE FROM store WHERE ROWID = OLD.ROWID;
 END;
----
 ```
+---
+Never having written a `trigger` before, I looked closely at the syntax
+* it seems very straight forward
+   * the `INSERT` / `REPLACE` for the creation or replacement logic after `CREATE TRIGGER`
+   * `BEGIN` for the start of the sql-statement to be used
+      * a **valid** `INSERT`, `UPDATE` and `DELETE` commands
+         * with `NEW.` and `OLD.` being used as needed
+   * `END` for the end of the sql-statement
+
+---
+* a nice `feature addition for spatialite` would be:
+   * when an `INSERT` in the table `views_geometry_columns` is being done and
+      * `read_only` = 0
+         * that the 3 triggers would be created **automatically**
+   * this would simplify sql-script creations
+
+---
+
+* here is an image showing `show_view` in QGIS
+   * the red stars are the POINTS from `show_view`
+      * the **left** Menu shows the Properties Menus for `show_view`
+         * the `Toggle Editing` Menu does **not** show
+            * it looks as if QGIS **cannot** recognize that the views are writable 
+   * the green area (Top/Right) are my Ortsteil Geometries
+      * the **right** Menu shows the Properties Menus for `Ortsteile`
+         * the `Toggle Editing` Menu can be seen
 
  ![sample viewed in QGIS](images/spatialview/20140424.spatialview.01.png)
 
