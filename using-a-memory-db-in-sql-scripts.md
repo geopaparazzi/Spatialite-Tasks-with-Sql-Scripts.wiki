@@ -138,8 +138,8 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
          * uses `\r\n` (Decimal 012,015)
             * also called CRLF
 * if when executing
-   * error about the world in general come out
-      * this this is mostly the cause
+   * error about the world in general comes out
+      * this is mostly the cause of the problem
 
 **Editors** that can `read/write` all formats
 * [['notepad++'|http://notepad-plus-plus.org/]] (Windows only)
