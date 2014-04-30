@@ -116,6 +116,9 @@ FROM db_memory.berlin_geometries
 WHERE soldner_linestring IS NOT NULL
 ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
 ---
+SELECT DateTime('now'),'Updating Statistics';
+SELECT UpdateLayerStatistics();
+---
 COMMIT;
 ---
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
