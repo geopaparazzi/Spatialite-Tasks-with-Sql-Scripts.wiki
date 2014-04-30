@@ -12,7 +12,7 @@ The goal of this script is:
 
 ```sql
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [begin] -with "BEGIN" and "COMMIT"';
-SELECT DateTime('now'),'sample(without'';''): when reading this scrip from another sql-script';
+SELECT DateTime('now'),'sample(without'';''): when reading this sql-script from another sql-script';
 SELECT DateTime('now'),'.read ../source_sql/import.insert_berlin_geometries.sql UTF8';
 SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
 ---
