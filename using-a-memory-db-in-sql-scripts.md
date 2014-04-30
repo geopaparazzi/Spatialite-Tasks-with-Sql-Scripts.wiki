@@ -138,7 +138,7 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
          * uses `\r\n` (0x0D,0x0A - Decimal 13,10)
             * also called CRLF
 * if when **executing**
-   * error about the world in general comes out
+   * errors about the world in general come out
       * this is mostly the cause of the problem
 
 **Editors** that can `read/write` all formats
