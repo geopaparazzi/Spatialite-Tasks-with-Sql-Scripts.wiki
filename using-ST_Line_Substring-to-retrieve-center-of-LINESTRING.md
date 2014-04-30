@@ -86,7 +86,7 @@ WHERE ST_NumGeometries(soldner_linestring) > 1;
       * the 2 MULTILINESTRINGs meet at the Top/Right (Nollendorfplatz)
          * the other MULTILINESTRING is of Motzstraße
             * this Street was split on the 1934-02-24
-            * this map is from 1931, 
+            * this map is from 1931, the geometries from 2013
                * that is why Motzstraße continues after Nollendorfplatz toward the Top/Right corner
       * the LINESTRING is on the Right side south of Nollendorfplatz (Nollendorfstraße)
          * in the original table they were 2 LINESTRINGs
