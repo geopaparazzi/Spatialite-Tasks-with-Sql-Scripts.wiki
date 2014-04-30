@@ -89,6 +89,10 @@ WHERE ST_NumGeometries(soldner_linestring) > 1;
             * this map is from 1931, 
                * that is why Motzstraße continues after Nollendorfplatz toward the Top/Right corner
       * the LINESTRING is on the Right side south of Nollendorfplatz (Nollendorfstraße)
+         * in the original table they were 2 LINESTRINGs
+            * with `ST_Collect` they **could* have became a MULTILINESTRING
+            * with `ST_LineMerge` they become 1 LINESTRING
+               * since the Start/End POINTs are the same
       * the yellow Stars are the calculated 'center' POINTs of the 3 geometries
       * ![center of MULILINESTRING](images/20140430.ST_Line_Substring.04.png)
 
