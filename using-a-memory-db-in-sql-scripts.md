@@ -118,7 +118,7 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 ```
 
 ---
-**`no such table` errors while using a `:memory:` database
+**`no such table`** errors while using a `:memory:` database
 * this error occurred under 2 different situations
    * `faulty` sql
       * instead of the vague sql-error report, `no such table` came
@@ -127,6 +127,15 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 
 ---
 
+**Windows Users**
+* to my knowledge, `sql-scripts` **must** be in the `unix` text-file format to run correctly
+   * the difference is mainly the `EOL` character
+      * `unix/Linux` 
+         * uses `\n` (Decimal 015)
+      * `/Mac OS X` 
+         * uses `\r` (Decimal 012)
+      * `dos/Windows` 
+         * uses `\r\n` (Decimal 012,015)
 
 ---
 2014-04-30: Mark Johnson, Berlin Germany
