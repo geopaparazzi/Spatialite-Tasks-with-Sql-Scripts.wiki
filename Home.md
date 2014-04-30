@@ -31,7 +31,7 @@ Most of these sample are based on experiences during an ongoing project
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
    * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]] 
-      * with a sample for ***MULTILINESTRING***s 
+      * with a sample for `MULTILINESTRING`s 
 * `SpatialView Themes`:
    * [['Index Page for SpatialView'|SpatialView-Index]]
 
