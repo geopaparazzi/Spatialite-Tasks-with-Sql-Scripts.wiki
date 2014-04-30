@@ -62,6 +62,7 @@ SELECT
 FROM db_import.berlin_plz_geometries
 WHERE soldner_linestring IS NOT NULL
 ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
+---
 SELECT DateTime('now'),'count after insert db_memory.plz: ',
  (SELECT count(id_geometry) FROM db_memory.berlin_geometries);
 ---
@@ -80,6 +81,7 @@ SELECT
 FROM db_import.berlin_geometries
 WHERE soldner_linestring IS NOT NULL
 ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
+---
 SELECT DateTime('now'),'count after insert db_memory.ortsteile: ',
  (SELECT count(id_geometry) FROM db_memory.berlin_geometries);
 ---
