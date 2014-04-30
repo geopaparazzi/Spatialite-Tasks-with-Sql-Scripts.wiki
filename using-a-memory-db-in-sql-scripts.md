@@ -65,7 +65,8 @@ SELECT
 FROM db_import.berlin_plz_geometries
 WHERE soldner_linestring IS NOT NULL
 ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
-SELECT DateTime('now'),'count after insert db_memory.plz: ',(SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+SELECT DateTime('now'),'count after insert db_memory.plz: ',
+ (SELECT count(id_geometry) FROM db_memory.berlin_geometries);
 ---
 SELECT DateTime('now'),'DETACH DATABASE: berlin_admin_plz.db';
 DETACH DATABASE db_import;
