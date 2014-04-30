@@ -13,8 +13,8 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestri
 
 ---
 Goal is to calculate the **true** center of a LINESTRING: 
-* and to make a calculated guess with a MULTILINESTRING
-* the result can look like this:
+* and to make a **calculated guess** with a MULTILINESTRING
+* the input can look like this:
       * ![LINESTRING and MULTILINESTRING samples](images/20140430.ST_Line_Substring.03.png)
 
 ```sql
