@@ -78,6 +78,10 @@ UPDATE berlin_strassen_abschnitte SET soldner_center=
 WHERE ST_NumGeometries(soldner_linestring) > 1;
 ```
 * the result can look like this:
+   * the yellow LINESTRINGs are the 3 LINESTRINGs shown above
+      * the 2 MULTILINESTRINGs meet at the Top/Right (Nollendorfplatz)
+      * the LINESTRING is on the Right side south of Nollendorfplatz (Nollendorfstraße)
+      * the yellow Starts are the calculated 'center' 
       * ![center of MULILINESTRING](images/20140430.ST_Line_Substring.04.png)
 
 ---
