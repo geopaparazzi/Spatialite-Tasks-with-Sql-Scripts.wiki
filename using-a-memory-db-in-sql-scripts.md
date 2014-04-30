@@ -1,0 +1,111 @@
+
+
+
+```sql
+SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
+SELECT DateTime('now'),'import.insert_berlin_geometries.sql [begin] -with "BEGIN" and "COMMIT"';
+SELECT DateTime('now'),'sample(without'';''): .read ../source_sql/import.insert_berlin_geometries.sql UTF8';
+---
+BEGIN;
+SELECT DateTime('now'),'CREATEing berlin_geometries TABLE';
+DROP TABLE IF EXISTS berlin_geometries;
+CREATE TABLE berlin_geometries
+(
+ id_geometry INTEGER PRIMARY KEY,
+ id_admin INTEGER DEFAULT 0,
+ name TEXT,
+ admin_level TEXT  DEFAULT '10',
+-- 3=postleitzahl,4=stadt,9=bezirk/landgemeinden,10=ortsteil/stadtteil/gutsbezirke,11=streets,12=house
+ valid_since DATE DEFAULT '0001-01-01',
+ valid_until DATE DEFAULT '3000-01-01',
+ meters_area DOUBLE  DEFAULT 0,
+ -- Area of ExteriorRing
+ meters_length DOUBLE  DEFAULT 0,
+ -- length of ExteriorRing
+ changed_type TEXT  DEFAULT '3',
+ -- 1=name,2=belongs,3=borders,4=house_numbers
+ id_belongs_to INTEGER DEFAULT 0,
+ belongs_to TEXT  DEFAULT ''
+);
+SELECT AddGeometryColumn('berlin_geometries','soldner_linestring',3068,'MULTILINESTRING','XY');
+SELECT CreateSpatialIndex('berlin_geometries','soldner_linestring');
+SELECT AddGeometryColumn('berlin_geometries','soldner_polygon',3068,'MULTIPOLYGON','XY');
+SELECT CreateSpatialIndex('berlin_geometries','soldner_polygon');
+SELECT AddGeometryColumn('berlin_geometries','soldner_ring',3068,'MULTIPOLYGON','XY');
+SELECT CreateSpatialIndex('berlin_geometries','soldner_ring');
+SELECT AddGeometryColumn('berlin_geometries','soldner_center',3068,'POINT','XY');
+SELECT CreateSpatialIndex('berlin_geometries','soldner_center');
+COMMIT;
+SELECT DateTime('now'),'ATTACH DATABASE '':memory:'' AS db_memory';
+-- 'no such table' when a SELECT is done - do o COMMIT when creating Table - due this beforhand rosolves the problem
+ATTACH DATABASE ':memory:' AS db_memory;
+-- do not use a 'COMMIT while ':memory:' is activ - will cause a 'table not found' error
+--- also sql-syntac errors will be reported as a 'table not found' error
+SELECT DateTime('now'),'creating berlin_geometries in memory';
+SELECT DateTime('now'),'ATTACH DATABASE: berlin_admin_plz.db';
+ATTACH DATABASE "../source_db/berlin_admin_plz.db" AS db_import;
+-- ATTACH DATABASE "/media/gb_1500/maps/geo_tiff/berlin_maps_db/build_berlin_data/source_db/berlin_admin_plz.db" AS db_import;
+CREATE TABLE db_memory.berlin_geometries AS
+SELECT
+ id_geometry,id_admin,name,admin_level,
+ valid_since,valid_until,
+ meters_area,meters_length,
+ changed_type,id_belongs_to,belongs_to,
+ soldner_linestring,soldner_polygon,soldner_ring,soldner_center
+FROM db_import.berlin_plz_geometries
+WHERE soldner_linestring IS NOT NULL
+ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
+SELECT DateTime('now'),'count after insert db_memory.plz: ',(SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+---
+SELECT DateTime('now'),'DETACH DATABASE: berlin_admin_plz.db';
+DETACH DATABASE db_import;
+ATTACH DATABASE "../source_db/berlin_segments.db" AS db_import;
+-- -- ATTACH DATABASE "/media/gb_1500/maps/geo_tiff/berlin_maps_db/build_berlin_data/source_db/berlin_segments.db" AS db_import;
+SELECT DateTime('now'),'ATTACH DATABASE: berlin_segments.db';
+---
+INSERT INTO db_memory.berlin_geometries
+SELECT
+ id_geometry,id_admin,name,admin_level,
+ valid_since,valid_until,
+ meters_area,meters_length,
+ changed_type,id_belongs_to,belongs_to,
+ soldner_linestring,soldner_polygon,soldner_ring,soldner_center
+FROM db_import.berlin_geometries
+WHERE soldner_linestring IS NOT NULL
+ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
+SELECT DateTime('now'),'count after insert db_memory.ortsteile: ',(SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+---
+SELECT DateTime('now'),'DETACH DATABASE: berlin_segments.db';
+DETACH DATABASE db_import;
+
+SELECT DateTime('now'),'INSERTing berlin_geometries from memory';
+SELECT DateTime('now'),'count before inserting from db_memory: ',(SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+BEGIN;
+INSERT INTO berlin_geometries
+(
+ id_admin,name,admin_level,
+ valid_since,valid_until,
+ meters_area,meters_length,
+ changed_type,id_belongs_to,belongs_to,
+ soldner_linestring,soldner_polygon,soldner_ring,soldner_center
+)
+SELECT
+ id_admin,name,admin_level,
+ valid_since,valid_until,
+ meters_area,meters_length,
+ changed_type,id_belongs_to,belongs_to,
+ soldner_linestring,soldner_polygon,soldner_ring,soldner_center
+FROM db_memory.berlin_geometries
+WHERE soldner_linestring IS NOT NULL
+ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
+---
+COMMIT;
+---
+SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
+---
+```
+
+---
+2014-04-30: Mark Johnson, Berlin Germany
+
+---
