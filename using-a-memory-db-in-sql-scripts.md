@@ -1,4 +1,4 @@
-The goal of this script is:
+The goal of this script is a new or existing database:
 
 * from one or more tables, also from different, `development` databases, into 
    * a `production` database
@@ -8,7 +8,7 @@ The goal of this script is:
 * the new table will be created in a `memory` database
    * and filled from different sources
 * the final table will be filled
-   * with the result sorted
+   * with the result sorted as needed
 
 ```sql
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [begin] -with "BEGIN" and "COMMIT"';
