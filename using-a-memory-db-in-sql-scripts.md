@@ -70,7 +70,6 @@ SELECT DateTime('now'),'count after insert db_memory.plz: ',(SELECT count(id_geo
 SELECT DateTime('now'),'DETACH DATABASE: berlin_admin_plz.db';
 DETACH DATABASE db_import;
 ATTACH DATABASE "../source_db/berlin_segments.db" AS db_import;
--- -- ATTACH DATABASE "/media/gb_1500/maps/geo_tiff/berlin_maps_db/build_berlin_data/source_db/berlin_segments.db" AS db_import;
 SELECT DateTime('now'),'ATTACH DATABASE: berlin_segments.db';
 ---
 INSERT INTO db_memory.berlin_geometries
@@ -83,13 +82,15 @@ SELECT
 FROM db_import.berlin_geometries
 WHERE soldner_linestring IS NOT NULL
 ORDER BY id_admin,valid_since,valid_until,Cast(changed_type AS INT);
-SELECT DateTime('now'),'count after insert db_memory.ortsteile: ',(SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+SELECT DateTime('now'),'count after insert db_memory.ortsteile: ',
+ (SELECT count(id_geometry) FROM db_memory.berlin_geometries);
 ---
 SELECT DateTime('now'),'DETACH DATABASE: berlin_segments.db';
 DETACH DATABASE db_import;
-
+--
 SELECT DateTime('now'),'INSERTing berlin_geometries from memory';
-SELECT DateTime('now'),'count before inserting from db_memory: ',(SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+SELECT DateTime('now'),'count before inserting from db_memory: ',
+ (SELECT count(id_geometry) FROM db_memory.berlin_geometries);
 BEGIN;
 INSERT INTO berlin_geometries
 (
