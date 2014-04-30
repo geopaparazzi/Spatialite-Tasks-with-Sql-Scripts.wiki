@@ -1,4 +1,5 @@
-The goal of this script is
+The goal of this script is:
+
 * from one or more tables, also from different, `development` databases, into
    * a `production` database
 
