@@ -48,6 +48,7 @@ SELECT CreateSpatialIndex('berlin_geometries','soldner_ring');
 SELECT AddGeometryColumn('berlin_geometries','soldner_center',3068,'POINT','XY');
 SELECT CreateSpatialIndex('berlin_geometries','soldner_center');
 COMMIT;
+---
 SELECT DateTime('now'),'ATTACH DATABASE '':memory:'' AS db_memory';
 ATTACH DATABASE ':memory:' AS db_memory;
 -- do not use a 'COMMIT;' while ':memory:' is active - will cause a 'no such table' error
@@ -55,6 +56,7 @@ ATTACH DATABASE ':memory:' AS db_memory;
 SELECT DateTime('now'),'creating berlin_geometries in memory';
 SELECT DateTime('now'),'ATTACH DATABASE: berlin_admin_plz.db';
 ATTACH DATABASE "../source_db/berlin_admin_plz.db" AS db_import;
+---
 CREATE TABLE db_memory.berlin_geometries AS
 SELECT
  id_geometry,id_admin,name,admin_level,
