@@ -1,4 +1,5 @@
 create a POINT at the center of a LINESTRING
+* and, with a bit of cheating, the same with a MULTILINESTRING
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
@@ -12,6 +13,9 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestri
 
 ---
 Goal is to calculate the **true** center of a LINESTRING: 
+* and to make a calculated guess with a MULTILINESTRING
+* the result can look like this:
+      * ![LINESTRING and MULTILINESTRING samples](images/20140430.ST_Line_Substring.03.png)
 
 ```sql
 UPDATE berlin_strassen_abschnitte SET soldner_center=
@@ -35,7 +39,8 @@ UPDATE berlin_strassen_abschnitte SET soldner_center=
    )
   )
  )
-);
+)
+WHERE ST_NumGeometries(soldner_linestring) = 1;
 ```
 * the result can look like this:
       * ![center of LINESTRING](images/20140426.ST_Line_Substring.02.png)
