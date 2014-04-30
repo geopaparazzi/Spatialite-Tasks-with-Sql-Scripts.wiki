@@ -147,7 +147,6 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
       * that can
          * `read` and `save` 
             * all 3 formats
-
 * for `unix` users
     * `gedit`
        * can save a non-unix text-file into the other formats
