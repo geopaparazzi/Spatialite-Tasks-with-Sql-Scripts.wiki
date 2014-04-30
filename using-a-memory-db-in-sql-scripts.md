@@ -91,6 +91,7 @@ DETACH DATABASE db_import;
 SELECT DateTime('now'),'INSERTing berlin_geometries from memory';
 SELECT DateTime('now'),'count before inserting from db_memory: ',
  (SELECT count(id_geometry) FROM db_memory.berlin_geometries);
+---
 BEGIN;
 INSERT INTO berlin_geometries
 (
