@@ -1,8 +1,7 @@
 The goal of this script is:
 
 * from one or more tables, also from different, `development` databases, into 
-   * a `production` database 
-
+   * a `production` database
 * `spatialite berlin_geometries.db < ../source_sql/import.insert_berlin_geometries.sql`
    * if berlin_geometries.db does not exist
       * it will be created
