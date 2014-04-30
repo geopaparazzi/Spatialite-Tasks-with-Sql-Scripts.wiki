@@ -11,9 +11,10 @@ The goal of this script is:
    * with the result sorted
 
 ```sql
-SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [begin] -with "BEGIN" and "COMMIT"';
-SELECT DateTime('now'),'sample(without'';''): .read ../source_sql/import.insert_berlin_geometries.sql UTF8';
+SELECT DateTime('now'),'sample(without'';''): when reading this scrip from another sql-script';
+SELECT DateTime('now'),'.read ../source_sql/import.insert_berlin_geometries.sql UTF8';
+SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
 ---
 BEGIN;
 SELECT DateTime('now'),'CREATEing berlin_geometries TABLE';
