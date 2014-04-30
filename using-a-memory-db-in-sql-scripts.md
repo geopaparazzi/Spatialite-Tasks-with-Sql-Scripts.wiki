@@ -149,7 +149,7 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
    * errors about the world in general come out
       * this is mostly the cause of the problem
 
-**Editors** that can `read/write` all formats
+**Editors** that can `read/write` all 3 formats
 * [['notepad++'|http://notepad-plus-plus.org/]] (Windows only)
    * is a good, **free**, editor
       * that can
