@@ -81,7 +81,7 @@ WHERE ST_NumGeometries(soldner_linestring) > 1;
    * the yellow LINESTRINGs are the 3 LINESTRINGs shown above
       * the 2 MULTILINESTRINGs meet at the Top/Right (Nollendorfplatz)
       * the LINESTRING is on the Right side south of Nollendorfplatz (Nollendorfstraße)
-      * the yellow Starts are the calculated 'center' 
+      * the yellow Stars are the calculated 'center' POINTs of the 3 geometries
       * ![center of MULILINESTRING](images/20140430.ST_Line_Substring.04.png)
 
 ---
