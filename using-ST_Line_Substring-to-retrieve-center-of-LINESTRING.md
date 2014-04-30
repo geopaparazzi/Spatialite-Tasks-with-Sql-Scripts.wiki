@@ -19,7 +19,7 @@ Goal is to calculate the **true** center of a LINESTRING:
 
 * first a true LINESTRING
    * with use of `WHERE ST_NumGeometries(soldner_linestring) = 1` 
-      * this table is in the original form supplied by the City of Berlin
+      * this table is in the original form supplied by the City of Berlin in 2013
          * the are line segments (abschnitte) that end/continue at each street intersection
 ```sql
 UPDATE berlin_strassen_abschnitte SET soldner_center=
