@@ -145,6 +145,7 @@ Never having written a `trigger` before, I looked closely at the syntax
 
 ---
 
+<a name="show_view_qgis"/>
 * here is an image showing `show_view` in QGIS
    * the red stars are the POINTS from `show_view`
       * the **left** Menu shows the Properties Menus for `show_view`
