@@ -1,11 +1,11 @@
 The goal of this script is
-* from one or more tables, also from different, `development` databases, into 
+* from one or more tables, also from different, `development` databases, into
    * a `production` database
 
 * `spatialite berlin_geometries.db < ../source_sql/import.insert_berlin_geometries.sql`
    * if berlin_geometries.db does not exist
       * it will be created
-      * otherwise used 
+      * otherwise used
 
 * the new table will be created in a `memory` database
    * and filled from different sourced
