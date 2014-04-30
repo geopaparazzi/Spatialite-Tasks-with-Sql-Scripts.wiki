@@ -1,4 +1,5 @@
 create a POINT at the center of a LINESTRING
+* and, with a bit of cheating, the same with a MULTILINESTRING
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
@@ -12,7 +13,12 @@ Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestri
 
 ---
 Goal is to calculate the **true** center of a LINESTRING: 
+* and to make a **calculated guess** with a MULTILINESTRING
+* the input can look like this:
+      * ![LINESTRING and MULTILINESTRING samples](images/20140430.ST_Line_Substring.03.png)
 
+* first a true LINESTRING
+   * with use of `WHERE ST_NumGeometries(soldner_linestring) = 1` 
 ```sql
 UPDATE berlin_strassen_abschnitte SET soldner_center=
 (
@@ -35,13 +41,46 @@ UPDATE berlin_strassen_abschnitte SET soldner_center=
    )
   )
  )
-);
+)
+WHERE ST_NumGeometries(soldner_linestring) = 1;
 ```
 * the result can look like this:
       * ![center of LINESTRING](images/20140426.ST_Line_Substring.02.png)
 
+---
+
+* second with MULTILINESTRING
+   * with use of `WHERE ST_NumGeometries(soldner_linestring) > 1` 
+```sql
+UPDATE berlin_strassen_abschnitte SET soldner_center=
+(
+ SanitizeGeometry
+ (
+  ST_EndPoint
+  ( -- return only the EndPoint of the created LINESTRING
+   ST_Line_Substring
+   (
+    -- Parm 1: the MULTILINESTRING to use
+    ( -- the source MULTILINESTRING to use    
+     SELECT MakeLine(ST_DissolvePoints(soldner_linestring),1) 
+     FROM berlin_streets_geometries AS work_streets_geometries
+     WHERE work_streets_geometries.id_admin = berlin_streets_geometries.id_admin),
+    -- Parm 2: the start position of the created LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    --- starting at the first POINT of the created LINESTRING 
+    0.0,
+    -- Parm 3: the end position of the created LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    --- 50 % LINESTRING 
+    0.5
+   )
+  )
+ )
+)
+WHERE ST_NumGeometries(soldner_linestring) > 1;
+```
+* the result can look like this:
+      * ![center of MULILINESTRING](images/20140430.ST_Line_Substring.04.png)
 
 ---
-2014-04-26: Mark Johnson, Berlin Germany
+2014-04-30: Mark Johnson, Berlin Germany
 
 ---
