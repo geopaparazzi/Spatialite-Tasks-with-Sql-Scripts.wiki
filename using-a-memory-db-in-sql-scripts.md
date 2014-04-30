@@ -118,7 +118,8 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 **`no such table`** errors while using a `:memory:` database
 * this error occurred under 2 different situations
    * `faulty` sql
-      * instead of the vague sql-error report, `no such table` came
+      * instead of the vague sql-error report
+         * a `no such table` error came
    * a `SELECT * FROM db_memory.berlin_geometries`  after a `COMMIT;` 
       * a `no such table` error came
 
@@ -139,6 +140,17 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 * if when executing
    * error about the world in general come out
       * this this is mostly the cause
+
+* [['notepad++'|http://notepad-plus-plus.org/]] (Windows only)
+   * is a good, **free**, editor
+      * that can
+         * `read` and
+         * `save` 
+      * all 3 formats
+
+* for `unix` users
+    * `gedit`
+       * can save a non-unix text-file into the other formats
 
 ---
 2014-04-30: Mark Johnson, Berlin Germany
