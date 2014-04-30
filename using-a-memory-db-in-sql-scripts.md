@@ -1,5 +1,7 @@
 
 
+* `spatialite berlin_geometries.db < ../source_sql/import.insert_berlin_geometries.sql`
+
 ```sql
 SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [begin] -with "BEGIN" and "COMMIT"';
