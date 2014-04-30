@@ -129,15 +129,15 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 * to my knowledge, `sql-scripts` **must** be in the `unix` text-file format to run correctly
    * the difference is mainly the `EOL` character
       * `Mac OS X`
-         * uses `\r` (0x0A - Decimal 10)
+         * uses `\r` (0x0D - Decimal 13)
             * also known as CR = Carriage Return
       * `unix/Linux`
-         * uses `\n` (0x0D - Decimal 013)
+         * uses `\n` (0x0A - Decimal 10)
             * also called LF = Line Feed
       * `dos/Windows`
-         * uses `\r\n` (Decimal 012,015)
+         * uses `\r\n` (0x0D,0x0A - Decimal 13,10)
             * also called CRLF
-* if when executing
+* if when **executing**
    * error about the world in general comes out
       * this is mostly the cause of the problem
 
