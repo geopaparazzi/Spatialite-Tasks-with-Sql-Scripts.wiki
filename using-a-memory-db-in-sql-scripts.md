@@ -144,9 +144,8 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 * [['notepad++'|http://notepad-plus-plus.org/]] (Windows only)
    * is a good, **free**, editor
       * that can
-         * `read` and
-         * `save` 
-      * all 3 formats
+         * `read` and `save` 
+            * all 3 formats
 
 * for `unix` users
     * `gedit`
