@@ -96,7 +96,7 @@ WHERE ST_NumGeometries(soldner_linestring) > 1;
                * since the Start/End POINTs are the same
                * if the `EndPoint` of the first LINESTRING is the same as the `EndPoint` of the second
                   * then the second LINESTRING will be read from **EndPoint** to **StartPoint**
-                     * and this merged
+                     * and thus **merged**
       * the yellow Stars are the calculated 'center' POINTs of the 3 geometries
       * ![center of MULILINESTRING](images/20140430.ST_Line_Substring.04.png)
 
