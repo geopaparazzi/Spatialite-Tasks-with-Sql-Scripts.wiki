@@ -19,6 +19,8 @@ Goal is to calculate the **true** center of a LINESTRING:
 
 * first a true LINESTRING
    * with use of `WHERE ST_NumGeometries(soldner_linestring) = 1` 
+      * this table is in the original form supplied by the City of Berlin
+         * the are line segments (abschnitte) that end/continue at each street intersection
 ```sql
 UPDATE berlin_strassen_abschnitte SET soldner_center=
 (
@@ -51,8 +53,10 @@ WHERE ST_NumGeometries(soldner_linestring) = 1;
 
 * second with MULTILINESTRING
    * with use of `WHERE ST_NumGeometries(soldner_linestring) > 1` 
+      * this table has been created with `ST_LineMerge`
+         * `CastToMultiLinestring(ST_LineMerge(ST_Collect(berlin_strassen_abschnitte.soldner_segment)))`
 ```sql
-UPDATE berlin_strassen_abschnitte SET soldner_center=
+UPDATE berlin_streets_geometries SET soldner_center=
 (
  SanitizeGeometry
  (
