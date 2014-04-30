@@ -62,13 +62,13 @@ UPDATE berlin_strassen_abschnitte SET soldner_center=
    (
     -- Parm 1: the MULTILINESTRING to use
     ( -- the source MULTILINESTRING to use    
-    (SELECT MakeLine(ST_DissolvePoints(soldner_linestring),1) 
+     SELECT MakeLine(ST_DissolvePoints(soldner_linestring),1) 
      FROM berlin_streets_geometries AS work_streets_geometries
-     WHERE work_streets_geometries.id_admin = berlin_streets_geometries.id_admin),,
-    -- Parm 2: the start position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
-    --- starting at the first POINT of the LINESTRING 
+     WHERE work_streets_geometries.id_admin = berlin_streets_geometries.id_admin),
+    -- Parm 2: the start position of the created LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    --- starting at the first POINT of the created LINESTRING 
     0.0,
-    -- Parm 3: the end position of the LINESTRING to use as a cutting POINT (0.0 to 1.0)
+    -- Parm 3: the end position of the created LINESTRING to use as a cutting POINT (0.0 to 1.0)
     --- 50 % LINESTRING 
     0.5
    )
