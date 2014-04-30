@@ -1,4 +1,4 @@
-create a LINESTRING from a portion of another LINESTRING
+create a POINT at the center of a LINESTRING
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
