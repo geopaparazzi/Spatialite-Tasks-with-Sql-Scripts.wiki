@@ -1,6 +1,17 @@
-
+The goal of this script is
+* from one or more tables, also from different, `development` databases, into 
+   * a `production` database
 
 * `spatialite berlin_geometries.db < ../source_sql/import.insert_berlin_geometries.sql`
+   * if berlin_geometries.db does not exist
+      * it will be created
+      * otherwise used 
+
+* the new table will be created in a `memory` database
+   * and filled from different sourced
+
+* the final table will be filled
+   * with the result sorted
 
 ```sql
 SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
@@ -103,6 +114,17 @@ COMMIT;
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 ---
 ```
+
+---
+**`no such table` errors while using a `:memory:` database
+* this error occurred under 2 different situations
+   * `faulty` sql
+      * instead of the vague sql-error report, `no such table` came
+   * a `SELECT * FROM db_memory.berlin_geometries`  after a `COMMIT;` 
+      * a `no such table` error came
+
+---
+
 
 ---
 2014-04-30: Mark Johnson, Berlin Germany
