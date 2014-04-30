@@ -150,6 +150,7 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
 * for `unix` users
     * `gedit`
        * can save a non-unix text-file into the other formats
+          * use the `save as` function
 
 ---
 2014-04-30: Mark Johnson, Berlin Germany
