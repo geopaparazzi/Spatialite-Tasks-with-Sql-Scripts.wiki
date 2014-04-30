@@ -1,6 +1,5 @@
 
 
-
 ```sql
 SELECT DateTime('now'),'-I-> ignore: *** charset ERROR *** cannot convert from ''UTF8;'' to ''UTF-8''';
 SELECT DateTime('now'),'import.insert_berlin_geometries.sql [begin] -with "BEGIN" and "COMMIT"';
@@ -37,14 +36,12 @@ SELECT AddGeometryColumn('berlin_geometries','soldner_center',3068,'POINT','XY')
 SELECT CreateSpatialIndex('berlin_geometries','soldner_center');
 COMMIT;
 SELECT DateTime('now'),'ATTACH DATABASE '':memory:'' AS db_memory';
--- 'no such table' when a SELECT is done - do o COMMIT when creating Table - due this beforhand rosolves the problem
 ATTACH DATABASE ':memory:' AS db_memory;
--- do not use a 'COMMIT while ':memory:' is activ - will cause a 'table not found' error
---- also sql-syntac errors will be reported as a 'table not found' error
+-- do not use a 'COMMIT;' while ':memory:' is active - will cause a 'no such table' error
+--- also sql-syntax errors will be reported as a 'no such table' error
 SELECT DateTime('now'),'creating berlin_geometries in memory';
 SELECT DateTime('now'),'ATTACH DATABASE: berlin_admin_plz.db';
 ATTACH DATABASE "../source_db/berlin_admin_plz.db" AS db_import;
--- ATTACH DATABASE "/media/gb_1500/maps/geo_tiff/berlin_maps_db/build_berlin_data/source_db/berlin_admin_plz.db" AS db_import;
 CREATE TABLE db_memory.berlin_geometries AS
 SELECT
  id_geometry,id_admin,name,admin_level,
