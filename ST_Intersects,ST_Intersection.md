@@ -105,7 +105,7 @@ SELECT
  AS geometry_count;
 ```
 * one sample I have found using this is:
-   * the above command returned a **MULTILINESTRING** with 2 LINESTRINGS
+   * the above command returned a **MULTILINESTRING** with 3 LINESTRINGs
       * there was 1 hole, even if VERY small
 
 ```
