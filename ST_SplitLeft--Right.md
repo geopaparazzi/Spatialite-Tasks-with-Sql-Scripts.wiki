@@ -57,12 +57,12 @@ SELECT
         MakeLine
         (-- select the StartPoint from the LINESTRING that we have
          (
-          SELECT ST_StartPoint(soldner_segments) 
+          SELECT ST_StartPoint(soldner_linestring)
           FROM berlin_geometries_segments WHERE id_geometry=334
          ),
          -- select the EndPoint from the LINESTRING that we have
          (
-          SELECT ST_EndPoint(soldner_segments) 
+          SELECT ST_EndPoint(soldner_linestring)
           FROM berlin_geometries_segments WHERE id_geometry=334
          )
         )
@@ -71,8 +71,8 @@ SELECT
      ),
      -- the portion of the segments that we have
      (
-      SELECT soldner_segments 
-      FROM berlin_geometries_segments WHERE id_geometry=334
+      SELECT soldner_linestring 
+      FROM geometries_segments_import WHERE id_geometry=334
      )
     ) = 1
     -- 0 = it is NOT the same - 1 = it is the same
@@ -90,12 +90,12 @@ SELECT
       MakeLine
       (-- select the StartPoint from the LINESTRING that we have
        (
-        SELECT ST_StartPoint(soldner_segments) 
+        SELECT ST_StartPoint(soldner_linestring)
         FROM berlin_geometries_segments WHERE id_geometry=334
        ),
        -- select the EndPoint from the LINESTRING that we have
        (
-        SELECT ST_EndPoint(soldner_segments) 
+        SELECT ST_EndPoint(soldner_linestring)
         FROM berlin_geometries_segments WHERE id_geometry=334
        )
       )
@@ -114,12 +114,12 @@ SELECT
       MakeLine
       (-- select the StartPoint from the LINESTRING that we have
        (
-        SELECT ST_StartPoint(soldner_segments) 
+        SELECT ST_StartPoint(soldner_linestring)
         FROM berlin_geometries_segments WHERE id_geometry=334
        ),
        -- select the EndPoint from the LINESTRING that we have
        (
-        SELECT ST_EndPoint(soldner_segments) 
+        SELECT ST_EndPoint(soldner_linestring)
         FROM berlin_geometries_segments WHERE id_geometry=334
        )
       )
