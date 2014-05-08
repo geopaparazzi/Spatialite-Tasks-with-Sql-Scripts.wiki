@@ -36,7 +36,8 @@ DROP TRIGGER IF EXISTS t_generate_series;
 CREATE TEMP TRIGGER t_generate_series
  BEFORE INSERT ON db_memory.target
  WHEN
-  NEW.num_geometries > (SELECT generate_series.startrange FROM db_memory.generate_series)
+  NEW.num_geometries > 
+   (SELECT generate_series.startrange FROM db_memory.generate_series)
   BEGIN
    INSERT INTO target VALUES(NEW.num_geometries-1);
   END;
