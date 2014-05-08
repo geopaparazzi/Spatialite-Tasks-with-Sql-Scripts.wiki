@@ -10,6 +10,7 @@ Creating LINESTRING segments from existing POLYGONS
 SELECT DateTime('now'),'ATTACH DATABASE '':memory:'' AS db_memory';
 ATTACH DATABASE ':memory:' AS db_memory;
 PRAGMA db_memory.recursive_triggers = on;
+DROP TABLE IF EXISTS db_memory.generate_series;
 CREATE TABLE db_memory.generate_series 
 (
  startrange INTEGER NOT NULL, 
