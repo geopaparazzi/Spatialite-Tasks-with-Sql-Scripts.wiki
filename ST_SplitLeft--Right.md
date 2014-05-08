@@ -49,19 +49,31 @@ SELECT
      ( -- split the given POLYGON, as LINESTRING) into a Left half
       ST_SplitLeft
       ( -- the geometry to split
-       (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
+       (
+        SELECT ST_LinesFromRings(soldner_ring) 
+        FROM berlin_geometries WHERE id_geometry=334
+       ),
        ( -- create a LINESTRING from 2 POINTs
         MakeLine
         (-- select the StartPoint from the LINESTRING that we have
-         (SELECT ST_StartPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334),
+         (
+          SELECT ST_StartPoint(soldner_segments) 
+          FROM berlin_geometries_segments WHERE id_geometry=334
+         ),
          -- select the EndPoint from the LINESTRING that we have
-         (SELECT ST_EndPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334)
+         (
+          SELECT ST_EndPoint(soldner_segments) 
+          FROM berlin_geometries_segments WHERE id_geometry=334
+         )
         )
        )
       )
      ),
      -- the portion of the segments that we have
-     (SELECT soldner_segments FROM berlin_geometries_segments WHERE id_geometry=334)
+     (
+      SELECT soldner_segments 
+      FROM berlin_geometries_segments WHERE id_geometry=334
+     )
     ) = 1
     -- 0 = it is NOT the same - 1 = it is the same
    ) 
@@ -69,13 +81,22 @@ SELECT
     -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
     ST_SplitRight
     ( -- the geometry to split
-     (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
+     (
+      SELECT ST_LinesFromRings(soldner_ring) 
+      FROM berlin_geometries WHERE id_geometry=334
+     ),
      ( -- create a LINESTRING from 2 POINTs
       MakeLine
       (-- select the StartPoint from the LINESTRING that we have
-       (SELECT ST_StartPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334),
+       (
+        SELECT ST_StartPoint(soldner_segments) 
+        FROM berlin_geometries_segments WHERE id_geometry=334
+       ),
        -- select the EndPoint from the LINESTRING that we have
-       (SELECT ST_EndPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334)
+       (
+        SELECT ST_EndPoint(soldner_segments) 
+        FROM berlin_geometries_segments WHERE id_geometry=334
+       )
       )
      )
     )
@@ -83,13 +104,22 @@ SELECT
     -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
     ST_SplitLeft
     ( -- the geometry to split
-     (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=334),
+     (
+      SELECT ST_LinesFromRings(soldner_ring) 
+      FROM berlin_geometries WHERE id_geometry=334
+     ),
      ( -- create a LINESTRING from 2 POINTs
       MakeLine
       (-- select the StartPoint from the LINESTRING that we have
-       (SELECT ST_StartPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334),
+       (
+        SELECT ST_StartPoint(soldner_segments) 
+        FROM berlin_geometries_segments WHERE id_geometry=334
+       ),
        -- select the EndPoint from the LINESTRING that we have
-       (SELECT ST_EndPoint(soldner_segments) FROM berlin_geometries_segments WHERE id_geometry=334)
+       (
+        SELECT ST_EndPoint(soldner_segments) 
+        FROM berlin_geometries_segments WHERE id_geometry=334
+       )
       )
      )
     )
@@ -109,6 +139,6 @@ SELECT
      
 ---
 
-2014-04-23: Mark Johnson, Berlin Germany
+2014-05-08: Mark Johnson, Berlin Germany
 
 ---
