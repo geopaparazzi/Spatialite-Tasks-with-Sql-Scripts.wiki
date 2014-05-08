@@ -17,8 +17,11 @@ CREATE TABLE db_memory.generate_series
 );
 INSERT INTO db_memory.generate_series VALUES(1,10);
 SELECT * FROM db_memory.generate_series;
-DROP TRIGGER t_generate_series;
-CREATE TABLE db_memory.target (i INTEGER NOT NULL);
+DROP TRIGGER IF EXISTS t_generate_series;
+CREATE TABLE db_memory.target 
+(
+ i INTEGER NOT NULL
+);
 CREATE TEMP TRIGGER t_generate_series
  BEFORE INSERT ON db_memory.target
  WHEN
