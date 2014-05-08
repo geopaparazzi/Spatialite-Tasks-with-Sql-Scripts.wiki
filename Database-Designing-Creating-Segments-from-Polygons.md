@@ -12,7 +12,7 @@ Creating LINESTRING segments from existing POLYGONS
 **Known Problems**:
 * this logic will not work for Ortsteile that share a common Border with the city limits
 * the first script will create `2` records for each Ortsteil segment
-   * we must build a script to [delete duplicate Records (Database-Designing-Deleting-Duplicate-Records)
+   * we must build a script to [delete duplicate Records] (Database-Designing-Deleting-Duplicate-Records)
 * we must create a script to complete the Ortsteile that share a common border with the city limits
 
 ---
