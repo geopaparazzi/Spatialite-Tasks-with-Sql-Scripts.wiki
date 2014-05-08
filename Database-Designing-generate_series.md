@@ -19,8 +19,11 @@ CREATE TABLE db_memory.generate_series
 INSERT INTO db_memory.generate_series VALUES(1,10);
 SELECT * FROM db_memory.generate_series;
 ```
+Shows:
+```
 startrange     endrange
 1              10
+```
 
 ```sql
 
