@@ -26,7 +26,8 @@ CREATE TEMP TRIGGER t_generate_series
   BEGIN
    INSERT INTO target VALUES(NEW.i-1);
   END;
-INSERT INTO db_memory.target VALUES((SELECT generate_series.startrange FROM db_memory.generate_series));
+INSERT INTO db_memory.target 
+ VALUES((SELECT generate_series.startrange FROM db_memory.generate_series));
 SELECT * FROM db_memory.target;
 ```
 
