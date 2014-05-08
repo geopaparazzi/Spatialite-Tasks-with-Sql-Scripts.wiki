@@ -291,7 +291,7 @@ Of the 262 possible geometries
 Now the fun will start, to figure out the best way to retrieve the missing segments
 * After a first look at the possible commands
    * a combination of 
-      * [['ST_SplitLeft and ST_SplitRight'|What-way-can-ST_SplitLeft-and-ST_SplitRight-be-used-together]]
+      * [['ST_SplitLeft and ST_SplitRight'|ST_SplitLeft--Right]]
 
 * to receive a list of what can be corrected:
 
