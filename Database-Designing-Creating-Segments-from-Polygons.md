@@ -337,7 +337,10 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
        ( -- split the given POLYGON, as LINESTRING) into a Left half
         ST_SplitLeft
         ( -- the geometry to split [from the original table]
-         (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=polygon.id_geometry),
+         (
+          SELECT ST_LinesFromRings(soldner_ring) 
+          FROM berlin_geometries WHERE id_geometry=polygon.id_geometry
+         ),
          ( -- create a LINESTRING from 2 POINTs
           MakeLine
           (-- select the StartPoint from the LINESTRING that we have
@@ -354,10 +357,14 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
       -- 0 = it is NOT the same - 1 = it is the same
      ) 
      THEN 
-      -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
+      -- split the given POLYGON, as LINESTRING into a Right half, 
+      ---that is what we want - that which is missing
       ST_SplitRight
       ( -- the geometry to split [from the original table]
-       (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=polygon.id_geometry),
+       (
+        SELECT ST_LinesFromRings(soldner_ring) 
+        FROM berlin_geometries WHERE id_geometry=polygon.id_geometry
+       ),
        ( -- create a LINESTRING from 2 POINTs
         MakeLine
         (-- select the StartPoint from the LINESTRING that we have
@@ -368,10 +375,14 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
        )
       )
      ELSE 
-      -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
+      -- split the given POLYGON, as LINESTRING into a Left half, 
+      --- that is what we want - that which is missing
       ST_SplitLeft
       ( -- the geometry to split [from the original table]
-       (SELECT ST_LinesFromRings(soldner_ring) FROM berlin_geometries WHERE id_geometry=polygon.id_geometry),
+       (
+        SELECT ST_LinesFromRings(soldner_ring) 
+        FROM berlin_geometries WHERE id_geometry=polygon.id_geometry
+       ),
        ( -- create a LINESTRING from 2 POINTs
         MakeLine
         (-- select the StartPoint from the LINESTRING that we have
@@ -399,7 +410,8 @@ WHERE
 )
 ORDER BY polygon.id_geometry;
 ---
-UPDATE temp_segments SET geometry_type=ST_GeometryType(soldner_segment) WHERE geometry_type IS NULL;
+UPDATE temp_segments SET geometry_type=ST_GeometryType(soldner_segment) 
+WHERE geometry_type IS NULL;
 UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
 UPDATE temp_segments SET linestring_count=0 WHERE linestring_count IS NULL;
 ---
@@ -412,7 +424,13 @@ Of the 159 possible geometries
 ```sql
 UPDATE berlin_geometries_segments SET soldner_segments=
 (
- SELECT CastToMultiLinestring(ST_LineMerge(ST_Collect(segments.soldner_segment))) 
+ SELECT CastToMultiLinestring
+ (
+  ST_LineMerge
+  (
+   ST_Collect(segments.soldner_segment)
+  )
+ ) 
  FROM temp_segments AS segments INNER JOIN 
  berlin_geometries_segments AS geometries 
  WHERE  
@@ -425,7 +443,8 @@ UPDATE berlin_geometries_segments SET soldner_segments=
  )
 );
 ---
-UPDATE berlin_geometries_segments SET soldner_polygon=CastToMultiPolygon(ST_BuildArea(soldner_segments));
+UPDATE berlin_geometries_segments SET soldner_polygon=
+ CastToMultiPolygon(ST_BuildArea(soldner_segments));
 ```
 
 ---
@@ -433,7 +452,8 @@ First we will complete the other fields
 
 * the Exterior Ring of the Polygon
 ```sql
-UPDATE berlin_geometries_segments SET soldner_ring=CastToMultiPolygon(ST_UnaryUnion(soldner_polygon)) 
+UPDATE berlin_geometries_segments SET soldner_ring=
+ CastToMultiPolygon(ST_UnaryUnion(soldner_polygon)) 
 WHERE soldner_polygon IS NOT NULL;
 ```
 
@@ -555,6 +575,6 @@ WHERE
 
 ---
 
-2014-04-23: Mark Johnson, Berlin Germany
+2014-05-08: Mark Johnson, Berlin Germany
 
 ---
