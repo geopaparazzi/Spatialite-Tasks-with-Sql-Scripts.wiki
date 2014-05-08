@@ -78,7 +78,8 @@ SELECT
     -- 0 = it is NOT the same - 1 = it is the same
    ) 
    THEN 
-    -- split the given POLYGON, as LINESTRING into a Right half, that is what we want - that which is missing
+    -- split the given POLYGON, as LINESTRING into a Right half, 
+    ---that is what we want - that which is missing
     ST_SplitRight
     ( -- the geometry to split
      (
@@ -101,7 +102,8 @@ SELECT
      )
     )
    ELSE 
-    -- split the given POLYGON, as LINESTRING into a Left half, that is what we want - that which is missing
+    -- split the given POLYGON, as LINESTRING into a Left half, 
+    ---that is what we want - that which is missing
     ST_SplitLeft
     ( -- the geometry to split
      (
