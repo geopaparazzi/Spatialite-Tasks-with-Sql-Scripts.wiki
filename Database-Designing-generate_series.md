@@ -1,0 +1,33 @@
+Creating LINESTRING segments from existing POLYGONS
+
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Database Designing'] (Database-Designing-Index#themes) 
+
+---
+
+```sql
+SELECT DateTime('now'),'ATTACH DATABASE '':memory:'' AS db_memory';
+ATTACH DATABASE ':memory:' AS db_memory;
+PRAGMA db_memory.recursive_triggers = on;
+CREATE TABLE db_memory.generate_series (startrange INTEGER NOT NULL, endrange INTEGER NOT NULL);
+INSERT INTO db_memory.generate_series VALUES(1,10);
+SELECT * FROM db_memory.generate_series;
+DROP TRIGGER t_generate_series;
+CREATE TABLE db_memory.target (i INTEGER NOT NULL);
+CREATE TEMP TRIGGER t_generate_series
+ BEFORE INSERT ON db_memory.target
+ WHEN
+  NEW.i > (SELECT generate_series.endrange FROM db_memory.generate_series)
+  BEGIN
+   INSERT INTO target VALUES(NEW.i-1);
+  END;
+INSERT INTO db_memory.target VALUES((SELECT generate_series.startrange FROM db_memory.generate_series));
+SELECT * FROM db_memory.target;
+```
+
+---
+
+2014-05-08: Mark Johnson, Berlin Germany
+
+---
