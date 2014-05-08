@@ -45,6 +45,16 @@ INSERT INTO db_memory.target
 SELECT * FROM db_memory.target;
 ```
 
+Shows:
+```
+i     
+1 
+2
+...
+9
+10
+```
+
 ---
 
 2014-05-08: Mark Johnson, Berlin Germany
