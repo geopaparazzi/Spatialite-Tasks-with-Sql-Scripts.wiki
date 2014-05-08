@@ -111,7 +111,7 @@ SELECT
 36767.2092860448 22049.49130925448,
 // 615 Hellersdorf (Gründung von Groß Berlin - 1920-10-01) [4478 instead of 448]
 36767.20928604478 22049.49130925448, 
-
+// !! an extremely small hole, but still a hole !!
 ```
 
 ---
