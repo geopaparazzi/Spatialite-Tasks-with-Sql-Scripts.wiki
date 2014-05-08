@@ -1,4 +1,4 @@
-Attempt to emulate PostgreSQL's generate_series with Sqlite
+Attempt to **emulate** PostgreSQL's `generate_series` with Sqlite
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
