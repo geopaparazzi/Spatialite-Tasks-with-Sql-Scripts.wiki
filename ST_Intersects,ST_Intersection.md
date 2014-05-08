@@ -10,6 +10,7 @@ Original Documentation [[`spatialite 4.1.0 SQL functions that test spatial relat
 Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14]] 
    * ST_Intersection( geom1 Geometry , geom2 Geometry ) : Geometry
 
+<a name="point"/>
 ```sql
 SELECT 
 ST_Intersects
@@ -57,6 +58,61 @@ SRID=3068;POINT(31738.21701518122 27871.02492615875)
 It is important that a ***POINT*** is received.
 * if a `GEOMETRYCOLLECTION` is received, where a single POINT has been found
    * then [['ST_CollectionExtract'|ST_CollectionExtract]] can be used
+
+
+---
+<a name="linestring"/>
+In this second sample, it is important that a ***LINESTRING*** is received.
+* if a `MULTILINESTRING` is returned
+   * then there may be `holes` between the two geometries
+
+```sql
+SELECT
+ (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=608) AS first_geometry,
+ (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=615) AS second_geometry,
+ ST_LineMerge
+ ( -- attempt to create 1 LINESTRING
+  ST_Intersection
+  ( -- from the common portion of both POLYGONs
+   (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=608),
+   (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=615)
+  )
+ )
+ AS geometry_intersection,
+ ST_GeometryType
+ (
+  ST_LineMerge
+  ( -- attempt to create 1 LINESTRING
+   ST_Intersection
+   ( -- from the common portion of both POLYGONs
+    (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=608),
+    (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=615)
+   )
+  )
+ )
+ AS geometry_type,
+ ST_NumGeometries
+ (
+  ST_LineMerge
+  ( -- attempt to create 1 LINESTRING
+   ST_Intersection
+   ( -- from the common portion of both POLYGONs
+    (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=608),
+    (SELECT soldner_polygon FROM berlin_geometries WHERE id_geometry=615)
+   )
+  )
+ )
+ AS geometry_count;
+```
+* one sample I have found using this is:
+
+```
+// 608	 Biesdorf (Gebietsreform - 1938-04-01)  
+36767.2092860448 22049.49130925448,
+// 615 Hellersdorf (Gründung von Groß Berlin - 1920-10-01) [4478 instead of 448]
+36767.20928604478 22049.49130925448, 
+
+```
 
 ---
 2014-04-14: Mark Johnson, Berlin Germany
