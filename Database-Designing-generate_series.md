@@ -1,10 +1,12 @@
 Attempt to emulate PostgreSQL's generate_series with Sqlite
-* based on a message from Doug Currie, last answer from 2011-09-10
-   * [sqlite-loop-statements] (http://stackoverflow.com/questions/7370761/sqlite-loop-statements)
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
 [--> 'List of Database Designing'] (Database-Designing-Index#themes) 
+
+---
+* based on a message from Doug Currie, last answer from 2011-09-10
+   * [sqlite-loop-statements] (http://stackoverflow.com/questions/7370761/sqlite-loop-statements)
 
 ---
 
