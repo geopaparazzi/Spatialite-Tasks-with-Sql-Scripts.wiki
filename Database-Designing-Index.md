@@ -12,6 +12,7 @@ This Page will serve as a general Index Page for Database Designing Themes / Top
 * `Themes`:
    * [['Creating LINESTRING segments from existing POLYGONS'|Database-Designing-Creating-Segments-from-Polygons]]
    * [['Deleting duplicate records'|Database-Designing-Deleting-Duplicate-Records]]
+   * [['generate_series'|Database-Designing-generate_series]]
 
 
 ---
