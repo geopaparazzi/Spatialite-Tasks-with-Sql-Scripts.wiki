@@ -1,6 +1,6 @@
 Creating LINESTRING segments from existing POLYGONS
-* based on a message from Doug Currie, answer # 3
-  [sqlite-loop-statements] (http://stackoverflow.com/questions/7370761/sqlite-loop-statements)
+* based on a message from Doug Currie, last answer from 2011-09-10
+   * [sqlite-loop-statements] (http://stackoverflow.com/questions/7370761/sqlite-loop-statements)
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
