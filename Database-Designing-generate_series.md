@@ -30,15 +30,15 @@ startrange     endrange
 DROP TABLE IF EXISTS db_memory.target;
 CREATE TABLE db_memory.target 
 (
- i INTEGER NOT NULL
+ num_geometries INTEGER NOT NULL
 );
 DROP TRIGGER IF EXISTS t_generate_series;
 CREATE TEMP TRIGGER t_generate_series
  BEFORE INSERT ON db_memory.target
  WHEN
-  NEW.i > (SELECT generate_series.startrange FROM db_memory.generate_series)
+  NEW.num_geometries > (SELECT generate_series.startrange FROM db_memory.generate_series)
   BEGIN
-   INSERT INTO target VALUES(NEW.i-1);
+   INSERT INTO target VALUES(NEW.num_geometries-1);
   END;
 INSERT INTO db_memory.target 
  VALUES((SELECT generate_series.endrange FROM db_memory.generate_series));
@@ -47,7 +47,7 @@ SELECT * FROM db_memory.target;
 
 Shows:
 ```
-i     
+num_geometries     
 1 
 2
 ...
