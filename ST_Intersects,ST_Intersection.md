@@ -105,6 +105,8 @@ SELECT
  AS geometry_count;
 ```
 * one sample I have found using this is:
+   * the above command returned a **MULTILINESTRING** with 2 LINESTRINGS
+      * there was 1 hole, even if VERY small
 
 ```
 // 608	 Biesdorf (Gebietsreform - 1938-04-01)  
@@ -115,6 +117,6 @@ SELECT
 ```
 
 ---
-2014-04-14: Mark Johnson, Berlin Germany
+2014-05-08: Mark Johnson, Berlin Germany
 
 ---
