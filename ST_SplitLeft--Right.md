@@ -72,7 +72,7 @@ SELECT
      -- the portion of the segments that we have
      (
       SELECT soldner_linestring 
-      FROM geometries_segments_import WHERE id_geometry=334
+      FROM berlin_geometries_segments WHERE id_geometry=334
      )
     ) = 1
     -- 0 = it is NOT the same - 1 = it is the same
