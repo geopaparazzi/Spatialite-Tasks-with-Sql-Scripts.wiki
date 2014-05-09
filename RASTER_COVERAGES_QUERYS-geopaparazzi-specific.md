@@ -60,7 +60,7 @@ ORDER BY
 * all queries shown here return this format
 * each field uses `;` as a delimiter
 * this is the same format as used for [--> 'Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific)
-   * even if many of the fields are for information only
+   * the `parsing logic` will be the same, even if many of the fields are only informational
 
 This will return 3 fields:
 * `vector_key`
