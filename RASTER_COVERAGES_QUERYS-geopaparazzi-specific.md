@@ -35,7 +35,7 @@ There a 3 categories:
 
 ```sql
 SELECT 
- sample_type,pixel_type,num_bands,quality,
+ sample_type,num_bands,quality,
  tile_height,vert_resolution
 FROM raster_coverages;
 ```
@@ -46,7 +46,7 @@ SELECT DISTINCT
  pixel_type||';'||
  tile_width||';'||srid||';'||
  REPLACE(abstract,';','-')||';' AS vector_data,
- vector_layers_statistics.row_count||';'||
+ num_bands||';'||
  extent_minx||','||extent_miny||','||
  extent_maxx||','||extent_maxy||';'|| 
  strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
