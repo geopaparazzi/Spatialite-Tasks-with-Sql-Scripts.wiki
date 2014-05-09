@@ -1,5 +1,9 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
-* if this database has valid geopackage based on Revion 9
+* if this database has valid geopackage based on Revision 9
+
+**Note:**
+* there is only a `minimal` support of GeoPackage files
+   * due to the lack of extensive samples - or - otherwise the usage of this format
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
@@ -26,7 +30,7 @@ There are 3 categories:
 ---
 
 <a name="valid-geopackage_R9"/>
-* for spatialite 4.2 with a valid `geopackage_contents` table
+* for GeoPackage R9 with a valid `geopackage_contents` table
 <a name="GEOPACKAGE_QUERY_EXTENT_VALID_R9"/>
    * **GEOPACKAGE_QUERY_EXTENT_VALID_R9**
       * this query will only return ***valid*** records
@@ -114,15 +118,6 @@ This will return 3 fields:
 * This query will attempt to analyze what error has occurred 
    * **GEOPACKAGE_QUERY_EXTENT_INVALID_R9**
       * this query will only return ***invalid*** records
-         * this can happen under the following conditions
-
-```sql
-SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid',
-        'UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);
-```
-
-* but no: `SELECT RL2_LoadRaster(...)` was executed
-   * `no imagie, no validitie ...`
 
 --
 This will return the same 3 fields above:
