@@ -33,7 +33,7 @@ There are 3 categories:
 
 ```sql
 SELECT DISTINCT
- table_name||';'||REPLACE(identifier,';','-')||';'||
+ table_name||';'||
  CASE 
   WHEN data_type = 'features' THEN 'shape' 
   WHEN data_type = 'tiles' THEN 'tile_data' 
@@ -57,43 +57,21 @@ SELECT DISTINCT
   WHEN srid = '2' THEN '3857' 
   ELSE srid
   END||';'|| 
- srid||';'||
  REPLACE(identifier,';','-')||';' AS vector_data,
- CASE 
-  WHEN last_change IS NULL 
-   THEN 'last_change' 
-   ELSE last_change
-  END||';'|| 
- CASE 
-  WHEN max_x IS NULL 
-   THEN 'max_x' 
-   ELSE max_x
-  END||','|| 
- CASE 
-  WHEN min_y IS NULL 
-   THEN 'min_y' 
-   ELSE min_y 
-  END||','|| 
- CASE 
-  WHEN min_x IS NULL 
-   THEN 'min_x' 
-   ELSE min_x
-  END||','|| 
- CASE 
-  WHEN max_y IS NULL 
-   THEN 'max_y' 
-   ELSE max_y 
-  END||';'|| 
-  last_change AS vector_extent 
- AS vector_extent 
+ '-1'||';'||
+ min_x||';'||
+ min_y||';'||
+ max_x||';'||
+ max_y||';'||
+ last_change AS vector_extent 
 FROM 
  raster_coverages 
 WHERE 
- (last_change IS NULL) OR 
- (min_x IS NULL) OR 
- (min_y IS NULL) OR 
- (max_x IS NULL) OR
- (max_y IS NULL)  
+ (last_change IS NOT NULL) AND
+ (min_x IS NOT NULL) AND
+ (min_y IS NOT NULL) AND
+ (max_x IS NOT NULL) AND
+ (max_y IS NOT NULL)  
 ORDER BY 
  table_name ASC, 
  identifier ASC;
@@ -183,9 +161,9 @@ SELECT DISTINCT
  REPLACE(identifier,';','-')||';' AS vector_data,
  '-1'||';'||
  CASE 
-  WHEN max_x IS NULL 
-   THEN 'max_x' 
-   ELSE max_x
+  WHEN min_x IS NULL 
+   THEN 'min_x' 
+   ELSE min_x
   END||','|| 
  CASE 
   WHEN min_y IS NULL 
@@ -193,9 +171,9 @@ SELECT DISTINCT
    ELSE min_y 
   END||','|| 
  CASE 
-  WHEN min_x IS NULL 
-   THEN 'min_x' 
-   ELSE min_x
+  WHEN max_x IS NULL 
+   THEN 'max_x' 
+   ELSE max_x
   END||','|| 
  CASE 
   WHEN max_y IS NULL 
