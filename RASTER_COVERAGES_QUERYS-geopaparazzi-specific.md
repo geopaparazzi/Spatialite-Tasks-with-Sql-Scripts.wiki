@@ -11,6 +11,7 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 
 [--> 'List of Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific) 
 
+[--> 'List of GeoPackage R9 Layers-Querys'] (GEOPACKAGE_QUERY--geopaparazzi-specific) 
 
 ---
 
