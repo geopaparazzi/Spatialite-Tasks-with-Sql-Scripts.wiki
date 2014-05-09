@@ -54,14 +54,14 @@ SELECT DISTINCT
   WHEN data_type = 'tiles' THEN '-1' 
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
- '-1'||';'||
- '-1'||';'||
+ REPLACE(identifier,';','-')||
+ REPLACE(description,';','-')||
  CASE 
   WHEN srid = '1' THEN '4326' 
   WHEN srid = '2' THEN '3857' 
   ELSE srid
-  END||';'|| 
- REPLACE(identifier,';','-')||';' AS vector_data,
+  END||';'||
+ '-1'||';' AS vector_data,
  '-1'||';'||
  min_x||';'||
  min_y||';'||
@@ -93,10 +93,17 @@ This will return 3 fields:
    * `lakemead_clipped;shape;GeoPackage_features;ROWID;-1`
    * `o18229_tif_tiles;tile_data;GeoPackage_tiles;ROWID;-1`
    * `observations;location;GeoPackage_featuresWithRasters;ROWID;picture`
-      * `coverage_name` 
-      * `title` 
-         * any `;` will be replaced with `-`
-      * `table-type` : only `RasterLite2`
+      * `table_name` 
+      * `geometry_field` 
+         * for  `features` and `featuresWithRasters`
+            * the (hopefully) default name of the geometry-field
+         * for  `tiles`
+            * the (hopefully) default name of the tiles-field
+      * `data_type` 
+         * `features` will be replaced with `GeoPackage_features`
+         * `tiles` will be replaced with `GeoPackage_tiles`
+         * `featuresWithRasters` will be replaced with `GeoPackage_featuresWithRasters`
+      * `identifier` : only `RasterLite2`
       * `compression` : as information only - not needed for geopaparazzi
       * `horz_resolution` : as information only - not needed for geopaparazzi
 * `vector_data`
@@ -154,7 +161,8 @@ SELECT DISTINCT
   WHEN data_type = 'tiles' THEN '-1' 
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
- '-1'||';'||
+ REPLACE(identifier,';','-')||
+ REPLACE(description,';','-')||
  '-1'||';'||
  CASE 
   WHEN srid = '1' THEN '4326' 
@@ -162,7 +170,7 @@ SELECT DISTINCT
   ELSE srid
   END||';'|| 
  srid||';'||
- REPLACE(identifier,';','-')||';' AS vector_data,
+ '-1'||';' AS vector_data,
  '-1'||';'||
  CASE 
   WHEN min_x IS NULL 
