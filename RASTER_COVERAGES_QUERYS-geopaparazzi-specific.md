@@ -1,5 +1,5 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
-* if this a valid spatial rasterlite2 database
+* if this database has valid rasterlite2 raster-layers
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
@@ -8,6 +8,9 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 [--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
+[--> 'List of Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific) 
+
 
 ---
 
@@ -58,6 +61,8 @@ ORDER BY
 **Note:** 
 * all queries shown here return this format
 * each field uses `;` as a delimiter
+* this is the same format as used for [--> 'Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific)
+   * even if many of the fields are for information only
 
 This will return 3 fields:
 * `vector_key`
