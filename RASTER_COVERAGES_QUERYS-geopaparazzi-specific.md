@@ -89,6 +89,10 @@ This will return 3 fields:
 * This query will attempt to analyze what error has occurred 
    * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
       * this query will only return ***invalid*** records
+         * this can happen under the following conditions
+            * `SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid','UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);`
+               * but no: `SELECT RL2_LoadRaster(...)` was excuted
+
 --
 This will return the same 3 fields above:
 * only those fields have no ***valid*** value
