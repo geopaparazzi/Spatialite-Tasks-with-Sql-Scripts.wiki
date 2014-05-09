@@ -155,7 +155,7 @@ This will return the same 3 fields above:
 
 ```sql
 SELECT DISTINCT
- table_name||';'||REPLACE(identifier,';','-')||';'||
+ table_name||';'||
  CASE 
   WHEN data_type = 'features' THEN 'shape' 
   WHEN data_type = 'tiles' THEN 'tile_data' 
