@@ -11,7 +11,7 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 
 ---
 
-There a 3 categories:
+There are 3 categories:
 
 * return only `valid` results
    * if ***invalid*** an empty result will be returned
@@ -20,7 +20,6 @@ There a 3 categories:
 * return `minimal` results
    * if ***valid*** or ***invalid*** the same results will be returned
 
----
 ---
 
 <a name="valid-rasterlite2_42"/>
@@ -31,14 +30,6 @@ There a 3 categories:
          * **Note**: `spatial_index_enabled` **must** be `1`
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 
-
-
-```sql
-SELECT 
- sample_type,num_bands,quality,
- tile_height,vert_resolution
-FROM raster_coverages;
-```
 ```sql
 SELECT DISTINCT
  coverage_name||';'||REPLACE(title,';','-')||';'||
@@ -59,9 +50,108 @@ WHERE
  (extent_maxx IS NOT NULL) AND 
  (extent_maxy IS NOT NULL) 
 ORDER BY  
- coverage_name, 
+ coverage_name ASC, 
  title ASC;
 ```
+
+<a name="vector_key_data_extent"/>
+**Note:** 
+* all queries shown here return this format
+* each field uses `;` as a delimiter
+
+This will return 3 fields:
+* `vector_key`
+   * `berlin_postgrenzen.1890;Berlin Straube Postgrenzen;RasterLite2;LOSSY_WEBP;1.13008623862252`
+      * `coverage_name` 
+      * `title` 
+         * any `;` will be replaced with `-`
+      * `table-type` : only `RasterLite2`
+      * `compression` : as information only - not needed for geopaparazzi
+      * `horz_resolution` : as information only - not needed for geopaparazzi
+* `vector_data`
+   * `RGB;512;3068;1890 - 1:17777;;`
+      * `pixel_type` : not needed for geopaparazzi
+      * `coordinate dimension` : 2 = XY
+      *  `srid` : the srid of the Raster (here `Soldner Berlin`)
+      * `abstract` 
+         * any `;` will be replaced with `-`
+* `vector_extent`
+   * `3;17903.0354299312,17211.5335278146,29889.8601630003,26582.2086184726;2014-05-09T03:28:27.067Z`
+      *  `num_bands` : not needed for geopaparazzi
+      *  `bounds` : separated with a  `,`
+         * `x_min` 
+         * `y_min` 
+         * `x_max` 
+         * `y_max` 
+      *  `date-time stamp` : not used by geopaparazzi
+
+<a name="RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42"/>
+* This query will attempt to analyze what error has occurred 
+   * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
+      * this query will only return ***invalid*** records
+--
+This will return the same 3 fields above:
+* only those fields have no ***valid*** value
+   * will return the `field-name` 
+      * in this way we can attempt to decide if a recovery is possible 
+         * if the `bounds` are not `NULL` and
+            * the `row count` is `NULL` or `0` 
+               * then the Table/View is **empty**
+                  * thus need not be loaded into geopaparazzi
+
+```sql
+SELECT DISTINCT
+ coverage_name||';'||REPLACE(title,';','-')||';'||
+ 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
+ pixel_type||';'||
+ tile_width||';'||srid||';'||
+ REPLACE(abstract,';','-')||';' AS vector_data,
+ CASE 
+  WHEN statistics IS NULL 
+   THEN 'statistics' 
+   ELSE pixel_type
+  END||';'|| 
+ CASE 
+  WHEN extent_minx IS NULL 
+   THEN 'extent_minx' 
+   ELSE extent_minx
+  END||','|| 
+ CASE 
+  WHEN extent_miny IS NULL 
+   THEN 'extent_miny' 
+   ELSE extent_miny
+  END||','|| 
+ CASE 
+  WHEN extent_maxx IS NULL 
+   THEN 'extent_maxx' 
+   ELSE extent_maxx 
+  END||','|| 
+ CASE 
+  WHEN extent_maxy IS NULL 
+   THEN 'extent_maxy' 
+   ELSE extent_maxy 
+  END||';'|| 
+  strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+ AS vector_extent 
+FROM 
+ raster_coverages 
+WHERE 
+ (statistics IS NULL) OR 
+ (extent_minx IS NULL) OR 
+ (extent_miny IS NULL) OR 
+ (extent_maxx IS NULL) OR
+ (extent_maxy IS NULL)  
+ORDER BY 
+ coverage_name ASC, 
+ title ASC;
+```
+
+--
+
+<a name="RASTER_COVERAGES_QUERY_EXTENT_LIST_V42"/>
+* This query will attempt to return information that should never fail:
+   * **RASTER_COVERAGES_QUERY_EXTENT_LIST_V42**
+      * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 
 ---
 
