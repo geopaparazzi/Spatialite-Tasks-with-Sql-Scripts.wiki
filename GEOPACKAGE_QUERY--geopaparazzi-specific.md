@@ -103,9 +103,16 @@ This will return 3 fields:
          * `features` will be replaced with `GeoPackage_features`
          * `tiles` will be replaced with `GeoPackage_tiles`
          * `featuresWithRasters` will be replaced with `GeoPackage_featuresWithRasters`
-      * `identifier` : only `RasterLite2`
-      * `compression` : as information only - not needed for geopaparazzi
-      * `horz_resolution` : as information only - not needed for geopaparazzi
+      * `identifier` : 
+         * any `;` will be replaced with `-`
+      * `description` : 
+         * any `;` will be replaced with `-`
+      * `Primary-Key`: always **ROWID**
+      * `picture`: 
+         * for  `featuresWithRasters`
+            * the (hopefully) default name of the tiles-field
+         * for  `features` and `featuresWithRasters`
+            * `nothing` : not used
 * `vector_data`
    * `-1;-1;4326;lakemead_clipped;`
    * `-1;-1;3857;o18229.tif;`
