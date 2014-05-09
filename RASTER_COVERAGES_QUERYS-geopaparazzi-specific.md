@@ -90,8 +90,13 @@ This will return 3 fields:
    * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
       * this query will only return ***invalid*** records
          * this can happen under the following conditions
-            * `SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid','UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);`
-               * but no: `SELECT RL2_LoadRaster(...)` was excuted
+
+```sql
+SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid',
+        'UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);
+```
+         * but no: `SELECT RL2_LoadRaster(...)` was executed
+            * **no imagie, no validitie ... **
 
 --
 This will return the same 3 fields above:
@@ -156,6 +161,25 @@ ORDER BY
 * This query will attempt to return information that should never fail:
    * **RASTER_COVERAGES_QUERY_EXTENT_LIST_V42**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
+
+```sql
+SELECT DISTINCT
+ coverage_name||';'||REPLACE(title,';','-')||';'||
+ 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
+ pixel_type||';'||
+ tile_width||';'||srid||';'||
+ REPLACE(abstract,';','-')||';' AS vector_data
+FROM  
+ raster_coverages 
+ORDER BY  
+ coverage_name ASC, 
+ title ASC;
+```
+
+This will return the first 2 fields above:
+* this query may not be needed since
+   * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
+      * will now be used
 
 ---
 
