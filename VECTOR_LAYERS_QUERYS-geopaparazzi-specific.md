@@ -9,6 +9,8 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
+[--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
+
 ---
 Note: when the term `view` is used : **only** spatial-views are meant by this
 * non-spatial-views are not supported
@@ -709,6 +711,6 @@ These sql queries are build as `static` strings in `DaoSpatialite`
 
 ---
 
-2014-04-19: Mark Johnson, Berlin Germany
+2014-05-09: Mark Johnson, Berlin Germany
 
 ---
