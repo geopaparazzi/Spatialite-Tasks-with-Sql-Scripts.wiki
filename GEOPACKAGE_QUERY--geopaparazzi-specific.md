@@ -181,11 +181,7 @@ SELECT DISTINCT
   END||';'|| 
  srid||';'||
  REPLACE(identifier,';','-')||';' AS vector_data,
- CASE 
-  WHEN last_change IS NULL 
-   THEN 'last_change' 
-   ELSE last_change
-  END||';'|| 
+ '-1'||';'||
  CASE 
   WHEN max_x IS NULL 
    THEN 'max_x' 
@@ -206,7 +202,11 @@ SELECT DISTINCT
    THEN 'max_y' 
    ELSE max_y 
   END||';'|| 
-  last_change AS vector_extent 
+ CASE 
+  WHEN last_change IS NULL 
+   THEN 'last_change' 
+   ELSE last_change
+  END
  AS vector_extent 
 FROM 
  raster_coverages 
