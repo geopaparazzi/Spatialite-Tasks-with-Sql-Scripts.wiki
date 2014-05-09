@@ -97,7 +97,7 @@ SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid',
 ```
 
 * but no: `SELECT RL2_LoadRaster(...)` was executed
-   * **no imagie, no validitie ... **
+   * ***no imagie, no validitie ... ***
 
 --
 This will return the same 3 fields above:
@@ -181,6 +181,6 @@ This will return the first 2 fields above:
 
 ---
 
-2014-05-08: Mark Johnson, Berlin Germany
+2014-05-09: Mark Johnson, Berlin Germany
 
 ---
