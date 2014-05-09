@@ -95,18 +95,16 @@ This will return 3 fields:
 SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid',
         'UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);
 ```
-         * but no: `SELECT RL2_LoadRaster(...)` was executed
-            * **no imagie, no validitie ... **
+
+* but no: `SELECT RL2_LoadRaster(...)` was executed
+   * **no imagie, no validitie ... **
 
 --
 This will return the same 3 fields above:
 * only those fields have no ***valid*** value
    * will return the `field-name` 
-      * in this way we can attempt to decide if a recovery is possible 
-         * if the `bounds` are not `NULL` and
-            * the `row count` is `NULL` or `0` 
-               * then the Table/View is **empty**
-                  * thus need not be loaded into geopaparazzi
+      * in this way we can attempt why it is invalid
+      * thus need not be loaded into geopaparazzi
 
 ```sql
 SELECT DISTINCT
