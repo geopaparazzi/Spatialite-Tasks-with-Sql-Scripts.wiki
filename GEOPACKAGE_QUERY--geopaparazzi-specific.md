@@ -33,26 +33,70 @@ There are 3 categories:
 
 ```sql
 SELECT DISTINCT
- coverage_name||';'||REPLACE(title,';','-')||';'||
- 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
- pixel_type||';'||
- tile_width||';'||srid||';'||
- REPLACE(abstract,';','-')||';' AS vector_data,
- num_bands||';'||
- extent_minx||','||extent_miny||','||
- extent_maxx||','||extent_maxy||';'|| 
- strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
-FROM  
+ table_name||';'||REPLACE(identifier,';','-')||';'||
+ CASE 
+  WHEN data_type = 'features' THEN 'shape' 
+  WHEN data_type = 'tiles' THEN 'tile_data' 
+  WHEN data_type = 'featuresWithRasters' THEN 'location' 
+  END||';'|| 
+ CASE 
+  WHEN data_type = 'features' THEN 'GeoPackage_features' 
+  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
+  WHEN data_type = 'featuresWithRasters' THEN 'GeoPackage_featuresWithRasters' 
+  END||';'|| 
+ 'ROWID'||';'||
+ CASE 
+  WHEN data_type = 'features' THEN '-1' 
+  WHEN data_type = 'tiles' THEN '-1' 
+  WHEN data_type = 'featuresWithRasters' THEN 'picture' 
+  END||' AS vector_key,'
+ '-1'||';'||
+ '-1'||';'||
+ CASE 
+  WHEN srid = '1' THEN '4326' 
+  WHEN srid = '2' THEN '3857' 
+  ELSE srid
+  END||';'|| 
+ srid||';'||
+ REPLACE(identifier,';','-')||';' AS vector_data,
+ CASE 
+  WHEN last_change IS NULL 
+   THEN 'last_change' 
+   ELSE last_change
+  END||';'|| 
+ CASE 
+  WHEN max_x IS NULL 
+   THEN 'max_x' 
+   ELSE max_x
+  END||','|| 
+ CASE 
+  WHEN min_y IS NULL 
+   THEN 'min_y' 
+   ELSE min_y 
+  END||','|| 
+ CASE 
+  WHEN min_x IS NULL 
+   THEN 'min_x' 
+   ELSE min_x
+  END||','|| 
+ CASE 
+  WHEN max_y IS NULL 
+   THEN 'max_y' 
+   ELSE max_y 
+  END||';'|| 
+  last_change AS vector_extent 
+ AS vector_extent 
+FROM 
  raster_coverages 
 WHERE 
- (statistics  IS NOT NULL) AND 
- (extent_minx IS NOT NULL) AND 
- (extent_miny IS NOT NULL) AND 
- (extent_maxx IS NOT NULL) AND 
- (extent_maxy IS NOT NULL) 
-ORDER BY  
- coverage_name ASC, 
- title ASC;
+ (last_change IS NULL) OR 
+ (min_x IS NULL) OR 
+ (min_y IS NULL) OR 
+ (max_x IS NULL) OR
+ (max_y IS NULL)  
+ORDER BY 
+ table_name ASC, 
+ identifier ASC;
 ```
 
 <a name="vector_key_data_extent"/>
@@ -88,9 +132,9 @@ This will return 3 fields:
          * `y_max` 
       *  `date-time stamp` : not used by geopaparazzi
 
-<a name="RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42"/>
+<a name="GEOPACKAGE_QUERY_EXTENT_INVALID_R9"/>
 * This query will attempt to analyze what error has occurred 
-   * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
+   * **GEOPACKAGE_QUERY_EXTENT_INVALID_R9**
       * this query will only return ***invalid*** records
          * this can happen under the following conditions
 
@@ -111,56 +155,77 @@ This will return the same 3 fields above:
 
 ```sql
 SELECT DISTINCT
- coverage_name||';'||REPLACE(title,';','-')||';'||
- 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
- pixel_type||';'||
- tile_width||';'||srid||';'||
- REPLACE(abstract,';','-')||';' AS vector_data,
+ table_name||';'||REPLACE(identifier,';','-')||';'||
  CASE 
-  WHEN statistics IS NULL 
-   THEN 'statistics' 
-   ELSE pixel_type
+  WHEN data_type = 'features' THEN 'shape' 
+  WHEN data_type = 'tiles' THEN 'tile_data' 
+  WHEN data_type = 'featuresWithRasters' THEN 'location' 
   END||';'|| 
  CASE 
-  WHEN extent_minx IS NULL 
-   THEN 'extent_minx' 
-   ELSE extent_minx
-  END||','|| 
- CASE 
-  WHEN extent_miny IS NULL 
-   THEN 'extent_miny' 
-   ELSE extent_miny
-  END||','|| 
- CASE 
-  WHEN extent_maxx IS NULL 
-   THEN 'extent_maxx' 
-   ELSE extent_maxx 
-  END||','|| 
- CASE 
-  WHEN extent_maxy IS NULL 
-   THEN 'extent_maxy' 
-   ELSE extent_maxy 
+  WHEN data_type = 'features' THEN 'GeoPackage_features' 
+  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
+  WHEN data_type = 'featuresWithRasters' THEN 'GeoPackage_featuresWithRasters' 
   END||';'|| 
-  strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
+ 'ROWID'||';'||
+ CASE 
+  WHEN data_type = 'features' THEN '-1' 
+  WHEN data_type = 'tiles' THEN '-1' 
+  WHEN data_type = 'featuresWithRasters' THEN 'picture' 
+  END||' AS vector_key,'
+ '-1'||';'||
+ '-1'||';'||
+ CASE 
+  WHEN srid = '1' THEN '4326' 
+  WHEN srid = '2' THEN '3857' 
+  ELSE srid
+  END||';'|| 
+ srid||';'||
+ REPLACE(identifier,';','-')||';' AS vector_data,
+ CASE 
+  WHEN last_change IS NULL 
+   THEN 'last_change' 
+   ELSE last_change
+  END||';'|| 
+ CASE 
+  WHEN max_x IS NULL 
+   THEN 'max_x' 
+   ELSE max_x
+  END||','|| 
+ CASE 
+  WHEN min_y IS NULL 
+   THEN 'min_y' 
+   ELSE min_y 
+  END||','|| 
+ CASE 
+  WHEN min_x IS NULL 
+   THEN 'min_x' 
+   ELSE min_x
+  END||','|| 
+ CASE 
+  WHEN max_y IS NULL 
+   THEN 'max_y' 
+   ELSE max_y 
+  END||';'|| 
+  last_change AS vector_extent 
  AS vector_extent 
 FROM 
  raster_coverages 
 WHERE 
- (statistics IS NULL) OR 
- (extent_minx IS NULL) OR 
- (extent_miny IS NULL) OR 
- (extent_maxx IS NULL) OR
- (extent_maxy IS NULL)  
+ (last_change IS NULL) OR 
+ (min_x IS NULL) OR 
+ (min_y IS NULL) OR 
+ (max_x IS NULL) OR
+ (max_y IS NULL)  
 ORDER BY 
- coverage_name ASC, 
- title ASC;
+ table_name ASC, 
+ identifier ASC;
 ```
 
 --
 
-<a name="RASTER_COVERAGES_QUERY_EXTENT_LIST_V42"/>
+<a name="GEOPACKAGE_QUERY_EXTENT_LIST_R9"/>
 * This query will attempt to return information that should never fail:
-   * **RASTER_COVERAGES_QUERY_EXTENT_LIST_V42**
+   * **GEOPACKAGE_QUERY_EXTENT_LIST_R9**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 
 ```sql
