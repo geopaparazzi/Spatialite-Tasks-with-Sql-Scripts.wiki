@@ -30,8 +30,6 @@ There are 3 categories:
 <a name="RASTER_COVERAGES_QUERY_EXTENT_VALID_V42"/>
    * **RASTER_COVERAGES_QUERY_EXTENT_VALID_V42**
       * this query will only return ***valid*** records
-         * **Note**: `spatial_index_enabled` **must** be `1`
-            * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 
 ```sql
 SELECT DISTINCT
