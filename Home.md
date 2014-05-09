@@ -70,8 +70,14 @@ Most of these sample are based on experiences during an ongoing project
    * [['How geopaparazzi checks for valid geometries'|Spatialite-validity-checks-geopaparazzi-specific]]
    * [['Spatialite test Databases used to check for valid geometries'|Spatialite-test-databases-geopaparazzi-specific]]
 
+--
+         * [for spatialite 4.2 with a `valid raster_coverages` table] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#valid-rasterlite2_42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_VALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_VALID_V42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
+
 
 ---
-2014-05-07: Mark Johnson, Berlin Germany
+2014-05-09: Mark Johnson, Berlin Germany
 
 ---
