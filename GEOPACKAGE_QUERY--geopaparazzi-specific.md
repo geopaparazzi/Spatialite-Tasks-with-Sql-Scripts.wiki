@@ -20,6 +20,7 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 
 [--> 'List of Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific) 
 
+[--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
 
 ---
 
