@@ -90,7 +90,9 @@ ORDER BY
 
 This will return 3 fields:
 * `vector_key`
-   * `berlin_postgrenzen.1890;Berlin Straube Postgrenzen;RasterLite2;LOSSY_WEBP;1.13008623862252`
+   * `lakemead_clipped;shape;GeoPackage_features;ROWID;-1`
+   * `o18229_tif_tiles;tile_data;GeoPackage_tiles;ROWID;-1`
+   * `observations;location;GeoPackage_featuresWithRasters;ROWID;picture`
       * `coverage_name` 
       * `title` 
          * any `;` will be replaced with `-`
@@ -98,15 +100,22 @@ This will return 3 fields:
       * `compression` : as information only - not needed for geopaparazzi
       * `horz_resolution` : as information only - not needed for geopaparazzi
 * `vector_data`
-   * `RGB;512;3068;1890 - 1:17777;;`
-      * `pixel_type` : not needed for geopaparazzi
-      * `coordinate dimension` : 2 = XY
-      *  `srid` : the srid of the Raster (here `Soldner Berlin`)
-      * `abstract` 
-         * any `;` will be replaced with `-`
+   * `-1;-1;4326;lakemead_clipped;`
+   * `-1;-1;3857;o18229.tif;`
+   * `-1;-1;3857;observations;`
+      *  `nothing` : not used
+      *  `nothing` : not used
+      *  `srid` : the set srid 
+         * if `1` was used: will set as `4326`
+         * if `2` was used: will set as `3857`
+      * `geometry_field` 
+         * for  `features` and `featuresWithRasters`
+            * the (hopefully) default name of the geometry-field
+         * for  `tiles`
+            * the (hopefully) default name of the tiles-field
 * `vector_extent`
-   * `3;17903.0354299312,17211.5335278146,29889.8601630003,26582.2086184726;2014-05-09T03:28:27.067Z`
-      *  `num_bands` : not needed for geopaparazzi
+   * `-1;-114.739703991949;36.0133552500798;-114.7260476107;36.0226841914896;2013-01-18T17:37:23.000Z`
+      *  `nothing` : not used
       *  `bounds` : separated with a  `,`
          * `x_min` 
          * `y_min` 
