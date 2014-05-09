@@ -4,6 +4,11 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 **Note:**
 * there is only a `minimal` support of GeoPackage files
    * due to the lack of extensive samples - or - otherwise the usage of this format
+* this has been tested with the only GeoPackage files R9 that I have seen
+  * `Luciad_GeoPackage.gpkg`
+  * `Sample_Geopackage_Haiti.gpkg`
+
+--
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
