@@ -26,7 +26,7 @@ There are 3 categories:
 ---
 
 <a name="valid-rasterlite2_42"/>
-* for spatialite 4.2 with a `valid raster_coverages` table
+* for spatialite 4.2 with a valid `raster_coverages` table
 <a name="RASTER_COVERAGES_QUERY_EXTENT_VALID_V42"/>
    * **RASTER_COVERAGES_QUERY_EXTENT_VALID_V42**
       * this query will only return ***valid*** records
@@ -72,7 +72,7 @@ This will return 3 fields:
       * `compression` : as information only - not needed for geopaparazzi
       * `horz_resolution` : as information only - not needed for geopaparazzi
 * `vector_data`
-   * `RGB;512;3068;1890 - 1:17777;;`
+   * `RGB;512;3068;1890 - 1:17777;`
       * `pixel_type` : not needed for geopaparazzi
       * `coordinate dimension` : 2 = XY
       *  `srid` : the srid of the Raster (here `Soldner Berlin`)
