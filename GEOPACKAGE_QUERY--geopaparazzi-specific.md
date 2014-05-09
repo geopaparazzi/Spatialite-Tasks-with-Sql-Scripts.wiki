@@ -49,7 +49,7 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN '-1' 
   WHEN data_type = 'tiles' THEN '-1' 
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
-  END||' AS vector_key,'
+  END AS vector_key,
  '-1'||';'||
  '-1'||';'||
  CASE 
@@ -65,7 +65,7 @@ SELECT DISTINCT
  max_y||';'||
  last_change AS vector_extent 
 FROM 
- raster_coverages 
+ geopackage_contents
 WHERE 
  (last_change IS NOT NULL) AND
  (min_x IS NOT NULL) AND
@@ -149,7 +149,7 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN '-1' 
   WHEN data_type = 'tiles' THEN '-1' 
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
-  END||' AS vector_key,'
+  END AS vector_key,
  '-1'||';'||
  '-1'||';'||
  CASE 
@@ -187,7 +187,7 @@ SELECT DISTINCT
   END
  AS vector_extent 
 FROM 
- raster_coverages 
+ geopackage_contents
 WHERE 
  (last_change IS NULL) OR 
  (min_x IS NULL) OR 
