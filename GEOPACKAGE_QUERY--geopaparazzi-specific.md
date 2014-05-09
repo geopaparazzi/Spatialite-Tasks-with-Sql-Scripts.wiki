@@ -208,16 +208,28 @@ ORDER BY
 
 ```sql
 SELECT DISTINCT
- coverage_name||';'||REPLACE(title,';','-')||';'||
- 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
- pixel_type||';'||
- tile_width||';'||srid||';'||
- REPLACE(abstract,';','-')||';' AS vector_data
-FROM  
- raster_coverages 
-ORDER BY  
- coverage_name ASC, 
- title ASC;
+ table_name||';'||
+ CASE 
+  WHEN data_type = 'features' THEN 'shape' 
+  WHEN data_type = 'tiles' THEN 'tile_data' 
+  WHEN data_type = 'featuresWithRasters' THEN 'location' 
+  END||';'|| 
+ CASE 
+  WHEN data_type = 'features' THEN 'GeoPackage_features' 
+  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
+  WHEN data_type = 'featuresWithRasters' THEN 'GeoPackage_featuresWithRasters' 
+  END||';'|| 
+ 'ROWID'||';'||
+ CASE 
+  WHEN data_type = 'features' THEN '-1' 
+  WHEN data_type = 'tiles' THEN '-1' 
+  WHEN data_type = 'featuresWithRasters' THEN 'picture' 
+  END AS vector_key
+FROM 
+ geopackage_contents
+ORDER BY 
+ table_name ASC, 
+ identifier ASC;
 ```
 
 This will return the first 2 fields above:
