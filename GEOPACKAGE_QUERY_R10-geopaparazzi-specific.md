@@ -198,8 +198,14 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
+ REPLACE(description,';','-')||';'||
+ REPLACE(identifier,';','-')||';' AS vector_key,
  CASE 
-  WHEN data_type = 'features' THEN 'ROWID' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT geometry_type_name FROM gpkg_geometry_columns
+   WHERE table_name = ''||table_name||''
+  ) 
   WHEN data_type = 'tiles' THEN 
   (
    SELECT min(zoom_level) FROM gpkg_tile_matrix 
@@ -207,23 +213,23 @@ SELECT DISTINCT
   ) 
   END||';'||
  CASE 
-  WHEN data_type = 'features' THEN '-1' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT z||','||m FROM gpkg_geometry_columns
+   WHERE table_name = ''||table_name||''
+  )
   WHEN data_type = 'tiles' THEN 
   (
    SELECT max(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   )
-  END AS vector_key,
- REPLACE(identifier,';','-')||';'||
- REPLACE(description,';','-')||';'||
- '-1'||';'||
+  END||';'||
  CASE 
   WHEN srs_id = '1' THEN '4326' 
   WHEN srs_id = '2' THEN '3857' 
   ELSE srs_id
-  END||';'|| 
- srs_id||';'||
- REPLACE(identifier,';','-')||';' AS vector_data,
+  END||';'||
+ '0'||';' AS vector_data,
  '-1'||';'||
  CASE 
   WHEN min_x IS NULL 
@@ -261,7 +267,7 @@ WHERE
  (max_y IS NULL)  
 ORDER BY 
  table_name ASC, 
- identifier ASC;
+ identifier ASC
 ```
 
 --
@@ -286,22 +292,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
- CASE 
-  WHEN data_type = 'features' THEN 'ROWID' 
-  WHEN data_type = 'tiles' THEN 
-  (
-   SELECT min(zoom_level) FROM gpkg_tile_matrix 
-   WHERE table_name = ''||table_name||''
-  ) 
-  END||';'||
- CASE 
-  WHEN data_type = 'features' THEN '-1' 
-  WHEN data_type = 'tiles' THEN 
-  (
-   SELECT max(zoom_level) FROM gpkg_tile_matrix 
-   WHERE table_name = ''||table_name||''
-  )
-  END AS vector_key
+ REPLACE(description,';','-')||';'||
+ REPLACE(identifier,';','-')||';' AS vector_key
 FROM 
  gpkg_contents
 ORDER BY 
