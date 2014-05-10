@@ -183,8 +183,8 @@ ORDER BY
 
 This will return 3 fields:
 * `vector_key`
-   * `fromosm_tiles;tile_data;GeoPackage_tiles;0;10`
-   * `geonames;shape;GeoPackage_features;ROWID;-1`
+   * `fromosm_tiles;tile_data;GeoPackage_tiles;OSM Tiles;© OpenStreetMap contributors, See http://www.openstreetmap.org/copyright;`
+   * `geonames;geometry;GeoPackage_features;Geonames;Data from http://www.geonames.org/, under Creative Commons Attribution 3.0 License;`
 
       * `table_name` 
       * `geometry_field` 
@@ -200,8 +200,8 @@ This will return 3 fields:
       * `description` : 
          * any `;` will be replaced with `-`
 * `vector_data`
-   * `0;© OpenStreetMap contributors, See http://www.openstreetmap.org/copyright;3857;OSM Tiles;`
-   * `ROWID;Data from http://www.geonames.org/, under Creative Commons Attribution 3.0 License;4326;Geonames;`
+   * `0;10;3857;0;`
+   * `1;2;4326;0;`
 
       * `geometry_type`: 
          * for  features`
@@ -210,12 +210,15 @@ This will return 3 fields:
             * the **min** Zoom-level
       * `coordinate dimension`: 
          * for  `features`
-            * z and m values
+            * value as use with `spatialite`
          * for  `tiles`
             * the **max** Zoom-level
       *  `srid` : the set srid 
          * if `1` was used: will set as `4326`
          * if `2` was used: will set as `3857`
+         * otherwise given `srid`
+      * `SpatialIndex`
+         * always `0`
 
 * `vector_extent`
    * `-1;-20037508.3428;-20037471.2051;20037508.3428;20037471.2051;2013-12-25T06:18:35.000Z`
