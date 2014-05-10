@@ -5,10 +5,10 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 * there is only a `minimal` support of GeoPackage files
    * due to the lack of extensive samples - or - otherwise the usage of this format
 * this has been tested with the only GeoPackage files R10 that I have seen
-  * `20140101.world_Haiti.gpkg`
-  * `haiti-vectors-split.gpkg`
-  * `geonames_belgium.gpkg`
-  * `simple_sewer_features.gpkg`
+  * `20140101.world_Haiti.gpkg`    [the only sample with tiles and geometries]
+  * `haiti-vectors-split.gpkg`     [only geometries]
+  * `geonames_belgium.gpkg`        [only geometries]
+  * `simple_sewer_features.gpkg`   [only geometries]
 
 --
 
