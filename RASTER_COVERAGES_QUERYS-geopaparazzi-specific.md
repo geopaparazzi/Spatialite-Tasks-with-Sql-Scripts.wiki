@@ -34,11 +34,16 @@ There are 3 categories:
 
 ```sql
 SELECT DISTINCT
- coverage_name||';'||REPLACE(title,';','-')||';'||
- 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
+ coverage_name||';'||
+ compression||';'||
+ 'RasterLite2'||';'||
+ REPLACE(title,';','-')||';'||
+ REPLACE(abstract,';','-')||';' AS vector_key,
  pixel_type||';'||
- tile_width||';'||srid||';'||
- REPLACE(abstract,';','-')||';' AS vector_data,
+ tile_width||';'||
+ srid||';'||
+ horz_resolution 
+AS vector_data,
  num_bands||';'||
  extent_minx||','||extent_miny||','||
  extent_maxx||','||extent_maxy||';'|| 
@@ -65,20 +70,21 @@ ORDER BY
 
 This will return 3 fields:
 * `vector_key`
-   * `berlin_postgrenzen.1890;Berlin Straube Postgrenzen;RasterLite2;LOSSY_WEBP;1.13008623862252`
+   * `berlin_postgrenzen.1890;LOSSY_WEBP;RasterLite2;Berlin Straube Postgrenzen;1890 - 1:17777;`
       * `coverage_name` 
+      * `compression` : as information only - not needed for geopaparazzi
+      * `table-type` : only `RasterLite2`
       * `title` 
          * any `;` will be replaced with `-`
-      * `table-type` : only `RasterLite2`
-      * `compression` : as information only - not needed for geopaparazzi
-      * `horz_resolution` : as information only - not needed for geopaparazzi
-* `vector_data`
-   * `RGB;512;3068;1890 - 1:17777;`
-      * `pixel_type` : not needed for geopaparazzi
-      * `coordinate dimension` : 2 = XY
-      *  `srid` : the srid of the Raster (here `Soldner Berlin`)
       * `abstract` 
          * any `;` will be replaced with `-`
+* `vector_data`
+   * `RGB;512;3068;1.13008623862252`
+      * `pixel_type` : not needed for geopaparazzi
+      * `tile_size` 
+      * `srid` : the srid of the Raster (here `Soldner Berlin`)
+      * `horz_resolution` : as information only - not needed for geopaparazzi
+
 * `vector_extent`
    * `3;17903.0354299312,17211.5335278146,29889.8601630003,26582.2086184726;2014-05-09T03:28:27.067Z`
       *  `num_bands` : not needed for geopaparazzi
@@ -112,11 +118,16 @@ This will return the same 3 fields above:
 
 ```sql
 SELECT DISTINCT
- coverage_name||';'||REPLACE(title,';','-')||';'||
- 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
+ coverage_name||';'||
+ compression||';'||
+ 'RasterLite2'||';'||
+ REPLACE(title,';','-')||';'||
+ REPLACE(abstract,';','-')||';' AS vector_key,
  pixel_type||';'||
- tile_width||';'||srid||';'||
- REPLACE(abstract,';','-')||';' AS vector_data,
+ tile_width||';'||
+ srid||';'||
+ horz_resolution 
+AS vector_data,
  CASE 
   WHEN statistics IS NULL 
    THEN 'statistics' 
@@ -166,11 +177,16 @@ ORDER BY
 
 ```sql
 SELECT DISTINCT
- coverage_name||';'||REPLACE(title,';','-')||';'||
- 'RasterLite2'||';'||compression||';'||horz_resolution AS vector_key,
+ coverage_name||';'||
+ compression||';'||
+ 'RasterLite2'||';'||
+ REPLACE(title,';','-')||';'||
+ REPLACE(abstract,';','-')||';' AS vector_key,
  pixel_type||';'||
- tile_width||';'||srid||';'||
- REPLACE(abstract,';','-')||';' AS vector_data
+ tile_width||';'||
+ srid||';'||
+ horz_resolution 
+AS vector_data
 FROM  
  raster_coverages 
 ORDER BY  
