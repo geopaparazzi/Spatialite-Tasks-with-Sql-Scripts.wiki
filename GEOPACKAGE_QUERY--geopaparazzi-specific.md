@@ -109,7 +109,7 @@ ORDER BY
 This will return 3 fields:
 * `vector_key`
    * `lakemead_clipped;shape;GeoPackage_features;ROWID;-1`
-   * `o18229_tif_tiles;tile_data;GeoPackage_tiles;ROWID;-1`
+   * `o18229_tif_tiles;tile_data;GeoPackage_tiles;0;4`
    * `observations;location;GeoPackage_featuresWithRasters;ROWID;picture`
       * `table_name` 
       * `geometry_field` 
@@ -125,9 +125,13 @@ This will return 3 fields:
          * any `;` will be replaced with `-`
       * `description` : 
          * any `;` will be replaced with `-`
-      * `Primary-Key`: always **ROWID**
+      * `Primary-Key`: 
+         * for  `tiles`
+            * the max Zoom-level
+         * for  `features` and `featuresWithRasters`
+            * `ROWUD` : not used
       * `picture`: 
-         * for  `featuresWithRasters`
+         * for  `tiles`
             * the (hopefully) default name of the tiles-field
          * for  `features` and `featuresWithRasters`
             * `nothing` : not used
