@@ -55,14 +55,16 @@ There are 3 categories:
 SELECT DISTINCT
  table_name||';'||
  CASE 
-  WHEN data_type = 'features' THEN 'shape' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT column_name FROM gpkg_geometry_columns 
+   WHERE table_name = ''||table_name||''
+  )
   WHEN data_type = 'tiles' THEN 'tile_data' 
-  WHEN data_type = 'featuresWithRasters' THEN 'location' 
   END||';'|| 
  CASE 
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
-  WHEN data_type = 'featuresWithRasters' THEN 'GeoPackage_featuresWithRasters' 
   END||';'|| 
  CASE 
   WHEN data_type = 'features' THEN 'ROWID' 
@@ -71,7 +73,6 @@ SELECT DISTINCT
    SELECT min(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   ) 
-  WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN '-1' 
@@ -80,7 +81,6 @@ SELECT DISTINCT
    SELECT max(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   )
-  WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
  CASE 
   WHEN data_type = 'features' THEN 'ROWID' 
@@ -89,7 +89,6 @@ SELECT DISTINCT
    SELECT min(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   ) 
-  WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
  REPLACE(description,';','-')||';'||
  CASE 
@@ -131,23 +130,20 @@ This will return 3 fields:
 
       * `table_name` 
       * `geometry_field` 
-         * for  `features` and `featuresWithRasters`
-            * the (hopefully) default name of the geometry-field `shape`
-         * for  `tiles`
-            * the (hopefully) default name of the tiles-field `location`
+         * for  `features`
+            * the name of the geometry-field returned from 
+         * for `tiles`
+            * always `tile_data` 
       * `data_type` 
          * `features` will be replaced with `GeoPackage_features`
          * `tiles` will be replaced with `GeoPackage_tiles`
-         * `featuresWithRasters` will be replaced with `GeoPackage_featuresWithRasters`
 
       * `Primary-Key`: 
          * for  `tiles`
             * the **max** Zoom-level
-         * for  `features` and `featuresWithRasters`
+         * for  `features` 
             * `ROWID` : not used
       * `picture`: 
-         * for  `featuresWithRasters`
-            * the (hopefully) default name of the tiles-field `picture`
          * for  `features` and `tiles`
             * `-1` : not used
 * `vector_data`
@@ -155,7 +151,7 @@ This will return 3 fields:
    * `ROWID;Data from http://www.geonames.org/, under Creative Commons Attribution 3.0 License;4326;Geonames;`
 
       * `geometry_type`: 
-         * for  features` and `featuresWithRasters`
+         * for  features`
             * the geometry_type
          * for  ``tiles`
             * `-1` : not used
@@ -193,14 +189,16 @@ This will return the same 3 fields above:
 SELECT DISTINCT
  table_name||';'||
  CASE 
-  WHEN data_type = 'features' THEN 'shape' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT column_name FROM gpkg_geometry_columns 
+   WHERE table_name = ''||table_name||''
+  )
   WHEN data_type = 'tiles' THEN 'tile_data' 
-  WHEN data_type = 'featuresWithRasters' THEN 'location' 
   END||';'|| 
  CASE 
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
-  WHEN data_type = 'featuresWithRasters' THEN 'GeoPackage_featuresWithRasters' 
   END||';'|| 
  CASE 
   WHEN data_type = 'features' THEN 'ROWID' 
@@ -209,7 +207,6 @@ SELECT DISTINCT
    SELECT min(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   ) 
-  WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN '-1' 
@@ -218,7 +215,6 @@ SELECT DISTINCT
    SELECT max(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   )
-  WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
  REPLACE(identifier,';','-')||';'||
  REPLACE(description,';','-')||';'||
@@ -281,14 +277,16 @@ ORDER BY
 SELECT DISTINCT
  table_name||';'||
  CASE 
-  WHEN data_type = 'features' THEN 'shape' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT column_name FROM gpkg_geometry_columns 
+   WHERE table_name = ''||table_name||''
+  )
   WHEN data_type = 'tiles' THEN 'tile_data' 
-  WHEN data_type = 'featuresWithRasters' THEN 'location' 
   END||';'|| 
  CASE 
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
-  WHEN data_type = 'featuresWithRasters' THEN 'GeoPackage_featuresWithRasters' 
   END||';'|| 
  CASE 
   WHEN data_type = 'features' THEN 'ROWID' 
@@ -297,7 +295,6 @@ SELECT DISTINCT
    SELECT min(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   ) 
-  WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN '-1' 
@@ -306,7 +303,6 @@ SELECT DISTINCT
    SELECT max(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   )
-  WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key
 FROM 
  gpkg_contents
@@ -317,7 +313,7 @@ ORDER BY
 
 This will return the first 2 fields above:
 * this query may not be needed since
-   * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
+   * **GEOPACKAGE_QUERY_EXTENT_INVALID_R10**
       * will now be used
 
 ---
