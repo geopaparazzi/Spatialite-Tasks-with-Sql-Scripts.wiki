@@ -4,9 +4,11 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 **Note:**
 * there is only a `minimal` support of GeoPackage files
    * due to the lack of extensive samples - or - otherwise the usage of this format
-* this has been tested with the only GeoPackage files R9 that I have seen
-  * `Luciad_GeoPackage.gpkg`
-  * `Sample_Geopackage_Haiti.gpkg`
+* this has been tested with the only GeoPackage files R10 that I have seen
+  * `20140101.world_Haiti.gpkg`
+  * `haiti-vectors-split.gpkg`
+  * `geonames_belgium.gpkg`
+  * `simple_sewer_features.gpkg`
 
 --
 
@@ -116,9 +118,9 @@ ORDER BY
 
 This will return 3 fields:
 * `vector_key`
-   * `lakemead_clipped;shape;GeoPackage_features;ROWID;-1`
-   * `o18229_tif_tiles;tile_data;GeoPackage_tiles;0;4`
-   * `observations;location;GeoPackage_featuresWithRasters;ROWID;picture`
+   * `fromosm_tiles;tile_data;GeoPackage_tiles;0;10`
+   * `geonames;shape;GeoPackage_features;ROWID;-1`
+
       * `table_name` 
       * `geometry_field` 
          * for  `features` and `featuresWithRasters`
@@ -141,9 +143,9 @@ This will return 3 fields:
          * for  `features` and `tiles`
             * `-1` : not used
 * `vector_data`
-   * `lakemead_clipped;Lake Mead (Clipped);4326;-1;`
-   * `o18229.tif;Hoover Dam Aerial;3857;-1;`
-   * `observations;Observations;3857;-1;`
+   * `0;© OpenStreetMap contributors, See http://www.openstreetmap.org/copyright;3857;OSM Tiles;`
+   * `ROWID;Data from http://www.geonames.org/, under Creative Commons Attribution 3.0 License;4326;Geonames;`
+
       * `geometry_type`: 
          * for  features` and `featuresWithRasters`
             * the geometry_type
@@ -157,7 +159,8 @@ This will return 3 fields:
       * `identifier` : 
          * any `;` will be replaced with `-`
 * `vector_extent`
-   * `-1;-114.739703991949;36.0133552500798;-114.7260476107;36.0226841914896;2013-01-18T17:37:23.000Z`
+   * `-1;-20037508.3428;-20037471.2051;20037508.3428;20037471.2051;2013-12-25T06:18:35.000Z`
+   * `-1;-75.5;18.0;-71.06667;20.08333;2013-12-24T16:32:14.000000Z`
       *  `nothing` : not used
       *  `bounds` : separated with a  `,`
          * `x_min` 
