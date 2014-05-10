@@ -11,7 +11,7 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 
 [--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
 
-[--> 'List of GeoPackage R9 Layers-Querys'] (GEOPACKAGE_QUERY--geopaparazzi-specific)
+[--> 'List of GeoPackage R10 Layers-Querys'] (GEOPACKAGE_QUERY_R10--geopaparazzi-specific)
 
 ---
 Note: when the term `view` is used : **only** spatial-views are meant by this
