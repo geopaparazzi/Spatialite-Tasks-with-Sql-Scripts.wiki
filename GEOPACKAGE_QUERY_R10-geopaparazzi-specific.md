@@ -83,8 +83,23 @@ SELECT DISTINCT
  CASE 
   WHEN data_type = 'features' THEN 
   (
-   SELECT z||','||m FROM gpkg_geometry_columns
-   WHERE table_name = ''||table_name||''
+   CASE 
+    WHEN 
+    (
+     SELECT z||','||m FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = '0,0' THEN '2'
+    WHEN 
+    (
+     SELECT z||','||m FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = '1,0' THEN '3'
+    WHEN 
+    (
+     SELECT z||','||m FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = '1,1' THEN '4'
+   END
   )
   WHEN data_type = 'tiles' THEN 
   (
@@ -215,8 +230,23 @@ SELECT DISTINCT
  CASE 
   WHEN data_type = 'features' THEN 
   (
-   SELECT z||','||m FROM gpkg_geometry_columns
-   WHERE table_name = ''||table_name||''
+   CASE 
+    WHEN 
+    (
+     SELECT z||','||m FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = '0,0' THEN '2'
+    WHEN 
+    (
+     SELECT z||','||m FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = '1,0' THEN '3'
+    WHEN 
+    (
+     SELECT z||','||m FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = '1,1' THEN '4'
+   END
   )
   WHEN data_type = 'tiles' THEN 
   (
