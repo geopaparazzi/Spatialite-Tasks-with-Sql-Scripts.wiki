@@ -57,13 +57,19 @@ SELECT DISTINCT
  CASE 
   WHEN data_type = 'features' THEN 'ROWID' 
   WHEN data_type = 'tiles' THEN 
-   (SELECT min(zoom_level) FROM tile_matrix_metadata WHERE t_table_name = '||table_name||') 
+   (
+    SELECT min(zoom_level) FROM tile_matrix_metadata 
+    WHERE t_table_name = ''||table_name||''
+   ) 
   WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN '-1' 
   WHEN data_type = 'tiles' THEN 
-   (SELECT max(zoom_level) FROM tile_matrix_metadata WHERE t_table_name = '||table_name||')
+   (
+    SELECT max(zoom_level) FROM tile_matrix_metadata 
+    WHERE t_table_name = ''||table_name||''
+   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
  REPLACE(identifier,';','-')||
