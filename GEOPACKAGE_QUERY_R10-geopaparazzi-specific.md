@@ -70,9 +70,50 @@ SELECT DISTINCT
  REPLACE(identifier,';','-')||';' AS vector_key,
  CASE 
   WHEN data_type = 'features' THEN 
-  (
-   SELECT geometry_type_name FROM gpkg_geometry_columns
-   WHERE table_name = ''||table_name||''
+  ( -- and now the horror begins ...
+   CASE 
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'GEOMETRY' THEN '0'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'POINT' THEN '1'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'LINESTRING' THEN '2'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'POLYGON' THEN '3'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'MULTIPOINT' THEN '4'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'MULTILINESTRING' THEN '5'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'MULTIPOLYGON' THEN '6'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'GEOMETRYCOLLECTION' THEN '7'
+   END
+   -- ... to be continued ...
   ) 
   WHEN data_type = 'tiles' THEN 
   (
@@ -82,7 +123,7 @@ SELECT DISTINCT
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN 
-  (
+  ( -- ... and now for something compleatly different ...
    CASE 
     WHEN 
     (
@@ -100,6 +141,7 @@ SELECT DISTINCT
      WHERE table_name = ''||table_name||''
     ) = '1,1' THEN '4'
    END
+   -- ... ich habe fertig.
   )
   WHEN data_type = 'tiles' THEN 
   (
@@ -217,9 +259,50 @@ SELECT DISTINCT
  REPLACE(identifier,';','-')||';' AS vector_key,
  CASE 
   WHEN data_type = 'features' THEN 
-  (
-   SELECT geometry_type_name FROM gpkg_geometry_columns
-   WHERE table_name = ''||table_name||''
+  ( -- and now the horror begins ...
+   CASE 
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'GEOMETRY' THEN '0'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'POINT' THEN '1'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'LINESTRING' THEN '2'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'POLYGON' THEN '3'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'MULTIPOINT' THEN '4'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'MULTILINESTRING' THEN '5'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'MULTIPOLYGON' THEN '6'
+    WHEN 
+    (
+     SELECT geometry_type_name FROM gpkg_geometry_columns
+     WHERE table_name = ''||table_name||''
+    ) = 'GEOMETRYCOLLECTION' THEN '7'
+   END
+   -- ... to be continued ...
   ) 
   WHEN data_type = 'tiles' THEN 
   (
@@ -229,7 +312,7 @@ SELECT DISTINCT
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN 
-  (
+  ( -- ... and now for something compleatly different ...
    CASE 
     WHEN 
     (
@@ -247,6 +330,7 @@ SELECT DISTINCT
      WHERE table_name = ''||table_name||''
     ) = '1,1' THEN '4'
    END
+   -- ... ich habe fertig.
   )
   WHEN data_type = 'tiles' THEN 
   (
