@@ -1,5 +1,6 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
 * if this database has valid geopackage based on Revision 9
+   * support for this is now ***discontinued***
 
 **Note:**
 * there is only a `minimal` support of GeoPackage files
@@ -306,7 +307,7 @@ ORDER BY
 
 This will return the first 2 fields above:
 * this query may not be needed since
-   * **RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42**
+   * **GEOPACKAGE_QUERY_EXTENT_INVALID_R9**
       * will now be used
 
 ---
