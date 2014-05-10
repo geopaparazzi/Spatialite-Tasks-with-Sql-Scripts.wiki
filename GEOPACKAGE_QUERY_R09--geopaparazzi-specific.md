@@ -1,6 +1,7 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
 * if this database has valid geopackage based on Revision 9
    * support for this is now ***discontinued***
+     [['--> GEOPACKAGE_QUERY_R10'|https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/GEOPACKAGE_QUERY_R10-geopaparazzi-specific]]
 
 **Note:**
 * there is only a `minimal` support of GeoPackage files
