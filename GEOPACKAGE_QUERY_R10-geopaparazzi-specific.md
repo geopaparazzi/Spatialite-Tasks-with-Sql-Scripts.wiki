@@ -1,5 +1,5 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
-* if this database has valid geopackage based on Revision 9
+* if this database has valid geopackage based on Revision 10
 
 **Note:**
 * there is only a `minimal` support of GeoPackage files
@@ -35,10 +35,10 @@ There are 3 categories:
 
 ---
 
-<a name="valid-geopackage_R9"/>
+<a name="valid-geopackage_R10"/>
 * for GeoPackage R9 with a valid `geopackage_contents` table
-<a name="GEOPACKAGE_QUERY_EXTENT_VALID_R9"/>
-   * **GEOPACKAGE_QUERY_EXTENT_VALID_R9**
+<a name="GEOPACKAGE_QUERY_EXTENT_VALID_R10"/>
+   * **GEOPACKAGE_QUERY_EXTENT_VALID_R10**
       * this query will only return ***valid*** records
 
 ```sql
@@ -58,8 +58,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'ROWID' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT min(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT min(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   ) 
   WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
@@ -67,8 +67,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN '-1' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT max(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT max(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
@@ -76,16 +76,16 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'ROWID' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT min(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT min(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   ) 
   WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
  REPLACE(description,';','-')||';'||
  CASE 
-  WHEN srid = '1' THEN '4326' 
-  WHEN srid = '2' THEN '3857' 
-  ELSE srid
+  WHEN srs_id = '1' THEN '4326' 
+  WHEN srs_id = '2' THEN '3857' 
+  ELSE srs_id
   END||';'||
  REPLACE(identifier,';','-')||';' AS vector_data,
  '-1'||';'||
@@ -95,7 +95,7 @@ SELECT DISTINCT
  max_y||';'||
  last_change AS vector_extent 
 FROM 
- geopackage_contents
+ gpkg_contents
 WHERE 
  (last_change IS NOT NULL) AND
  (min_x IS NOT NULL) AND
@@ -166,9 +166,9 @@ This will return 3 fields:
          * `y_max` 
       *  `date-time stamp` : not used by geopaparazzi
 
-<a name="GEOPACKAGE_QUERY_EXTENT_INVALID_R9"/>
+<a name="GEOPACKAGE_QUERY_EXTENT_INVALID_R10"/>
 * This query will attempt to analyze what error has occurred 
-   * **GEOPACKAGE_QUERY_EXTENT_INVALID_R9**
+   * **GEOPACKAGE_QUERY_EXTENT_INVALID_R10**
       * this query will only return ***invalid*** records
 
 --
@@ -195,8 +195,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'ROWID' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT min(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT min(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   ) 
   WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
@@ -204,8 +204,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN '-1' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT max(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT max(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
@@ -213,11 +213,11 @@ SELECT DISTINCT
  REPLACE(description,';','-')||';'||
  '-1'||';'||
  CASE 
-  WHEN srid = '1' THEN '4326' 
-  WHEN srid = '2' THEN '3857' 
-  ELSE srid
+  WHEN srs_id = '1' THEN '4326' 
+  WHEN srs_id = '2' THEN '3857' 
+  ELSE srs_id
   END||';'|| 
- srid||';'||
+ srs_id||';'||
  REPLACE(identifier,';','-')||';' AS vector_data,
  '-1'||';'||
  CASE 
@@ -247,7 +247,7 @@ SELECT DISTINCT
   END
  AS vector_extent 
 FROM 
- geopackage_contents
+ gpkg_contents
 WHERE 
  (last_change IS NULL) OR 
  (min_x IS NULL) OR 
@@ -261,9 +261,9 @@ ORDER BY
 
 --
 
-<a name="GEOPACKAGE_QUERY_EXTENT_LIST_R9"/>
+<a name="GEOPACKAGE_QUERY_EXTENT_LIST_R10"/>
 * This query will attempt to return information that should never fail:
-   * **GEOPACKAGE_QUERY_EXTENT_LIST_R9**
+   * **GEOPACKAGE_QUERY_EXTENT_LIST_R10**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 
 ```sql
@@ -283,8 +283,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'ROWID' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT min(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT min(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   ) 
   WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
   END||';'||
@@ -292,13 +292,13 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN '-1' 
   WHEN data_type = 'tiles' THEN 
   (
-   SELECT max(zoom_level) FROM tile_matrix_metadata 
-   WHERE t_table_name = ''||table_name||''
+   SELECT max(zoom_level) FROM gpkg_tile_matrix 
+   WHERE table_name = ''||table_name||''
   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key
 FROM 
- geopackage_contents
+ gpkg_contents
 ORDER BY 
  table_name ASC, 
  identifier ASC;
