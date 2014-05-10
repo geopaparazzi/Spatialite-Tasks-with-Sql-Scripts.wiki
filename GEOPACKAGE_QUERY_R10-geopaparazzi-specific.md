@@ -66,8 +66,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
- REPLACE(description,';','-')||';'||
- REPLACE(identifier,';','-')||';' AS vector_key,
+ REPLACE(identifier,';','-')||';'||
+ REPLACE(description,';','-')||';' AS vector_key,
  CASE 
   WHEN data_type = 'features' THEN 
   ( -- and now the horror begins ...
@@ -123,7 +123,7 @@ SELECT DISTINCT
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN 
-  ( -- ... and now for something compleatly different ...
+  ( -- ... and now for something completely different ...
    CASE 
     WHEN 
     (
@@ -255,8 +255,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
- REPLACE(description,';','-')||';'||
- REPLACE(identifier,';','-')||';' AS vector_key,
+ REPLACE(identifier,';','-')||';'||
+ REPLACE(description,';','-')||';' AS vector_key,
  CASE 
   WHEN data_type = 'features' THEN 
   ( -- and now the horror begins ...
@@ -312,7 +312,7 @@ SELECT DISTINCT
   END||';'||
  CASE 
   WHEN data_type = 'features' THEN 
-  ( -- ... and now for something compleatly different ...
+  ( -- ... and now for something completely different ...
    CASE 
     WHEN 
     (
@@ -406,8 +406,8 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
- REPLACE(description,';','-')||';'||
- REPLACE(identifier,';','-')||';' AS vector_key
+ REPLACE(identifier,';','-')||';'||
+ REPLACE(description,';','-')||';' AS vector_key,
 FROM 
  gpkg_contents
 ORDER BY 
