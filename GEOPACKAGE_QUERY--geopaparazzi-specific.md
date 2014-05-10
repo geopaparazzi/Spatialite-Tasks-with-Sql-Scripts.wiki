@@ -72,14 +72,22 @@ SELECT DISTINCT
   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
- REPLACE(identifier,';','-')||';'||
+ CASE 
+  WHEN data_type = 'features' THEN 'ROWID' 
+  WHEN data_type = 'tiles' THEN 
+  (
+   SELECT min(zoom_level) FROM tile_matrix_metadata 
+   WHERE t_table_name = ''||table_name||''
+  ) 
+  WHEN data_type = 'featuresWithRasters' THEN 'ROWID' 
+  END||';'||
  REPLACE(description,';','-')||';'||
  CASE 
   WHEN srid = '1' THEN '4326' 
   WHEN srid = '2' THEN '3857' 
   ELSE srid
   END||';'||
- '-1'||';' AS vector_data,
+ REPLACE(identifier,';','-')||';' AS vector_data,
  '-1'||';'||
  min_x||';'||
  min_y||';'||
@@ -136,15 +144,18 @@ This will return 3 fields:
    * `lakemead_clipped;Lake Mead (Clipped);4326;-1;`
    * `o18229.tif;Hoover Dam Aerial;3857;-1;`
    * `observations;Observations;3857;-1;`
-      * `identifier` : 
-         * any `;` will be replaced with `-`
+      * `geometry_type`: 
+         * for  features` and `featuresWithRasters`
+            * the geometry_type
+         * for  ``tiles`
+            * `-1` : not used
       * `description` : 
          * any `;` will be replaced with `-`
       *  `srid` : the set srid 
          * if `1` was used: will set as `4326`
          * if `2` was used: will set as `3857`
-      * `-1` 
-         * not used (yet)
+      * `identifier` : 
+         * any `;` will be replaced with `-`
 * `vector_extent`
    * `-1;-114.739703991949;36.0133552500798;-114.7260476107;36.0226841914896;2013-01-18T17:37:23.000Z`
       *  `nothing` : not used
@@ -207,7 +218,7 @@ SELECT DISTINCT
   ELSE srid
   END||';'|| 
  srid||';'||
- '-1'||';' AS vector_data,
+ REPLACE(identifier,';','-')||';' AS vector_data,
  '-1'||';'||
  CASE 
   WHEN min_x IS NULL 
