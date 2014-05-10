@@ -10,7 +10,8 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
   * `geonames_belgium.gpkg`        [only geometries]
   * `simple_sewer_features.gpkg`   [only geometries]
 
-* command to import a `shape` to a GeoPackage R10
+* `gdal-command` to import a `shape` to a GeoPackage R10
+   * April 2014 GDAL/OGR 1.11.0 release
 ```sql
 ogr2ogr -s_srs EPSG:3068 -t_srs EPSG:3068 -f GPKG 
  Berlin_Postleitzahlen.gpkg 
