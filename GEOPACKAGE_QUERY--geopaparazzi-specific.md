@@ -72,8 +72,8 @@ SELECT DISTINCT
   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
- REPLACE(identifier,';','-')||
- REPLACE(description,';','-')||
+ REPLACE(identifier,';','-')||';'||
+ REPLACE(description,';','-')||';'||
  CASE 
   WHEN srid = '1' THEN '4326' 
   WHEN srid = '2' THEN '3857' 
@@ -121,26 +121,25 @@ This will return 3 fields:
          * `features` will be replaced with `GeoPackage_features`
          * `tiles` will be replaced with `GeoPackage_tiles`
          * `featuresWithRasters` will be replaced with `GeoPackage_featuresWithRasters`
-      * `identifier` : 
-         * any `;` will be replaced with `-`
-      * `description` : 
-         * any `;` will be replaced with `-`
+
       * `Primary-Key`: 
          * for  `tiles`
             * the max Zoom-level
          * for  `features` and `featuresWithRasters`
-            * `ROWUD` : not used
+            * `ROWID` : not used
       * `picture`: 
          * for  `tiles`
             * the (hopefully) default name of the tiles-field
          * for  `features` and `featuresWithRasters`
             * `nothing` : not used
 * `vector_data`
-   * `-1;-1;4326;lakemead_clipped;`
-   * `-1;-1;3857;o18229.tif;`
-   * `-1;-1;3857;observations;`
-      *  `nothing` : not used
-      *  `nothing` : not used
+   * `lakemead_clippedLake Mead (Clipped)4326;-1;`
+   * `o18229.tifHoover Dam Aerial3857;-1;`
+   * `observationsObservations3857;-1;`
+      * `identifier` : 
+         * any `;` will be replaced with `-`
+      * `description` : 
+         * any `;` will be replaced with `-`
       *  `srid` : the set srid 
          * if `1` was used: will set as `4326`
          * if `2` was used: will set as `3857`
@@ -202,8 +201,8 @@ SELECT DISTINCT
   )
   WHEN data_type = 'featuresWithRasters' THEN 'picture' 
   END AS vector_key,
- REPLACE(identifier,';','-')||
- REPLACE(description,';','-')||
+ REPLACE(identifier,';','-')||';'||
+ REPLACE(description,';','-')||';'||
  '-1'||';'||
  CASE 
   WHEN srid = '1' THEN '4326' 
