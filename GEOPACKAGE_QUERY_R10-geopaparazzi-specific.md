@@ -9,6 +9,10 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
   * `haiti-vectors-split.gpkg`     [only geometries]
   * `geonames_belgium.gpkg`        [only geometries]
   * `simple_sewer_features.gpkg`   [only geometries]
+* command to import a `shape` to a GeoPackage R10
+```sql
+ogr2ogr -s_srs EPSG:3068 -t_srs EPSG:3068 -f GPKG Berlin_Postleitzahlen.gpkg postleitzahlen_shape/20121010.Postleitzahlen/Plz201208.shp
+```
 
 --
 
