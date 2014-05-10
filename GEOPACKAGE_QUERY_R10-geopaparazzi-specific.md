@@ -66,8 +66,14 @@ SELECT DISTINCT
   WHEN data_type = 'features' THEN 'GeoPackage_features' 
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
+ REPLACE(description,';','-')||';'||
+ REPLACE(identifier,';','-')||';' AS vector_key,
  CASE 
-  WHEN data_type = 'features' THEN 'ROWID' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT geometry_type_name FROM gpkg_geometry_columns
+   WHERE table_name = ''||table_name||''
+  ) 
   WHEN data_type = 'tiles' THEN 
   (
    SELECT min(zoom_level) FROM gpkg_tile_matrix 
@@ -75,28 +81,23 @@ SELECT DISTINCT
   ) 
   END||';'||
  CASE 
-  WHEN data_type = 'features' THEN '-1' 
+  WHEN data_type = 'features' THEN 
+  (
+   SELECT z||','||m FROM gpkg_geometry_columns
+   WHERE table_name = ''||table_name||''
+  )
   WHEN data_type = 'tiles' THEN 
   (
    SELECT max(zoom_level) FROM gpkg_tile_matrix 
    WHERE table_name = ''||table_name||''
   )
-  END AS vector_key,
- CASE 
-  WHEN data_type = 'features' THEN 'ROWID' 
-  WHEN data_type = 'tiles' THEN 
-  (
-   SELECT min(zoom_level) FROM gpkg_tile_matrix 
-   WHERE table_name = ''||table_name||''
-  ) 
   END||';'||
- REPLACE(description,';','-')||';'||
  CASE 
   WHEN srs_id = '1' THEN '4326' 
   WHEN srs_id = '2' THEN '3857' 
   ELSE srs_id
   END||';'||
- REPLACE(identifier,';','-')||';' AS vector_data,
+ '0'||';' AS vector_data,
  '-1'||';'||
  min_x||';'||
  min_y||';'||
@@ -137,15 +138,10 @@ This will return 3 fields:
       * `data_type` 
          * `features` will be replaced with `GeoPackage_features`
          * `tiles` will be replaced with `GeoPackage_tiles`
-
-      * `Primary-Key`: 
-         * for  `tiles`
-            * the **max** Zoom-level
-         * for  `features` 
-            * `ROWID` : not used
-      * `picture`: 
-         * for  `features` and `tiles`
-            * `-1` : not used
+      * `identifier` : 
+         * any `;` will be replaced with `-`
+      * `description` : 
+         * any `;` will be replaced with `-`
 * `vector_data`
    * `0;© OpenStreetMap contributors, See http://www.openstreetmap.org/copyright;3857;OSM Tiles;`
    * `ROWID;Data from http://www.geonames.org/, under Creative Commons Attribution 3.0 License;4326;Geonames;`
@@ -153,19 +149,21 @@ This will return 3 fields:
       * `geometry_type`: 
          * for  features`
             * the geometry_type
-         * for  ``tiles`
-            * `-1` : not used
-      * `description` : 
-         * any `;` will be replaced with `-`
+         * for  `tiles`
+            * the **min** Zoom-level
+      * `coordinate dimension`: 
+         * for  `features`
+            * z and m values
+         * for  `tiles`
+            * the **max** Zoom-level
       *  `srid` : the set srid 
          * if `1` was used: will set as `4326`
          * if `2` was used: will set as `3857`
-      * `identifier` : 
-         * any `;` will be replaced with `-`
+
 * `vector_extent`
    * `-1;-20037508.3428;-20037471.2051;20037508.3428;20037471.2051;2013-12-25T06:18:35.000Z`
    * `-1;-75.5;18.0;-71.06667;20.08333;2013-12-24T16:32:14.000000Z`
-      *  `nothing` : not used
+      *  `-1` : row_count [cannot be sub-queried]
       *  `bounds` : separated with a  `,`
          * `x_min` 
          * `y_min` 
