@@ -71,10 +71,10 @@ Most of these sample are based on experiences during an ongoing project
             * [RASTER_COVERAGES_QUERY_EXTENT_VALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_VALID_V42)
             * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
             * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
-         * [for GeoPackage R9 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY--geopaparazzi-specific)
-            * [GEOPACKAGE_QUERY_EXTENT_VALID_R9] (GEOPACKAGE_QUERY--geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R9)
-            * [GEOPACKAGE_QUERY_EXTENT_INVALID_R9] (GEOPACKAGE_QUERY--geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R9)
-            * [GEOPACKAGE_QUERY_EXTENT_LIST_R9] (GEOPACKAGE_QUERY--geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R9)
+         * [for GeoPackage R9 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R09--geopaparazzi-specific)
+            * [GEOPACKAGE_QUERY_EXTENT_VALID_R9] (GEOPACKAGE_QUERY_R09--geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R9)
+            * [GEOPACKAGE_QUERY_EXTENT_INVALID_R9] (GEOPACKAGE_QUERY_R09--geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R9)
+            * [GEOPACKAGE_QUERY_EXTENT_LIST_R9] (GEOPACKAGE_QUERY_R09--geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R9)
    * [['How geopaparazzi checks for valid geometries'|Spatialite-validity-checks-geopaparazzi-specific]]
    * [['Spatialite test Databases used to check for valid geometries'|Spatialite-test-databases-geopaparazzi-specific]]
 
