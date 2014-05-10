@@ -114,9 +114,9 @@ This will return 3 fields:
       * `table_name` 
       * `geometry_field` 
          * for  `features` and `featuresWithRasters`
-            * the (hopefully) default name of the geometry-field
+            * the (hopefully) default name of the geometry-field `shape`
          * for  `tiles`
-            * the (hopefully) default name of the tiles-field
+            * the (hopefully) default name of the tiles-field `location`
       * `data_type` 
          * `features` will be replaced with `GeoPackage_features`
          * `tiles` will be replaced with `GeoPackage_tiles`
@@ -124,18 +124,18 @@ This will return 3 fields:
 
       * `Primary-Key`: 
          * for  `tiles`
-            * the max Zoom-level
+            * the **max** Zoom-level
          * for  `features` and `featuresWithRasters`
             * `ROWID` : not used
       * `picture`: 
-         * for  `tiles`
-            * the (hopefully) default name of the tiles-field
-         * for  `features` and `featuresWithRasters`
-            * `nothing` : not used
+         * for  `featuresWithRasters`
+            * the (hopefully) default name of the tiles-field `picture`
+         * for  `features` and `tiles`
+            * `-1` : not used
 * `vector_data`
-   * `lakemead_clippedLake Mead (Clipped)4326;-1;`
-   * `o18229.tifHoover Dam Aerial3857;-1;`
-   * `observationsObservations3857;-1;`
+   * `lakemead_clipped;Lake Mead (Clipped);4326;-1;`
+   * `o18229.tif;Hoover Dam Aerial;3857;-1;`
+   * `observations;Observations;3857;-1;`
       * `identifier` : 
          * any `;` will be replaced with `-`
       * `description` : 
@@ -143,11 +143,8 @@ This will return 3 fields:
       *  `srid` : the set srid 
          * if `1` was used: will set as `4326`
          * if `2` was used: will set as `3857`
-      * `geometry_field` 
-         * for  `features` and `featuresWithRasters`
-            * the (hopefully) default name of the geometry-field
-         * for  `tiles`
-            * the (hopefully) default name of the tiles-field
+      * `-1` 
+         * not used (yet)
 * `vector_extent`
    * `-1;-114.739703991949;36.0133552500798;-114.7260476107;36.0226841914896;2013-01-18T17:37:23.000Z`
       *  `nothing` : not used
