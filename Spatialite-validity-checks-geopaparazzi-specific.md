@@ -154,6 +154,6 @@ The intention of the Page to to explain the methods / reasons
 * the `spatial_index_enabled` == `0`
 
 ---
-2014-04-18: Mark Johnson, Berlin Germany
+2014-05-11: Mark Johnson, Berlin Germany
 
 ---
