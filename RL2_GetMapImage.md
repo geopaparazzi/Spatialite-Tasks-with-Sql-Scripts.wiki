@@ -50,7 +50,7 @@ SELECT
   256,256,'default','image/jpeg','#ffffff',0,80,1
  );
 ```
-     * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
+* [18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
 
 --
    * as `Random area`
@@ -86,7 +86,7 @@ SELECT 'Brandenburger Tor Zoom 18',
   1200,1760,'default','image/jpeg'
  );
 ```
-     * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
+* [Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
 
 --
    * as `Geometry`
@@ -102,7 +102,7 @@ SELECT 'Alt-Berlin',
  );
 ```
 
-     * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
+* [Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
 
 
      
