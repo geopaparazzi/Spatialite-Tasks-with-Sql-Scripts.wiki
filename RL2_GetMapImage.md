@@ -87,7 +87,7 @@ SELECT 'Brandenburger Tor Zoom 18',
   1200,1760,'default','image/jpeg'
  );
 ```
-* [Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
+* ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
 
 --
    * as `Geometry`
