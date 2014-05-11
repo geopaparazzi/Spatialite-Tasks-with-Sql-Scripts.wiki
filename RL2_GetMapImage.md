@@ -51,6 +51,8 @@ SELECT
  );
 ```
 * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
+   * the time needed in spatialite_gui
+      * `0.030 seconds`
 
 --
    * as `Geometry`
@@ -69,13 +71,13 @@ SELECT 'Alt-Berlin',
 ```
 
 * ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
-
-
+   * the time needed in spatialite_gui
+      * `0.470 seconds`
 
 --
    * as `Random area`
       *  this is the `geopaparazzi` command to retrieve the active geometries of that area
-         * at Zoom-Level 18
+         * at Zoom-Level 18 and further down Zoom 14
          * the query is against a `SpatialView` 
 
 ```sql
@@ -96,7 +98,12 @@ ST_Intersects
   FROM Spatialindex 
   WHERE 
    f_table_name ='ortsteile_1912' AND f_geometry_column = 'soldner_linestring' AND 
-   search_frame = ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
+   search_frame = 
+   ST_Transform
+   (
+    BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),
+    3068
+   )
   );
 ]
 ```
@@ -112,6 +119,8 @@ SELECT 'Brandenburger Tor Zoom 18',
  );
 ```
 * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
+   * the time needed in spatialite_gui
+      * `0.170 seconds`
 
 * and at Zoom level 14
    * this took the longest to create in spatialite_gui
