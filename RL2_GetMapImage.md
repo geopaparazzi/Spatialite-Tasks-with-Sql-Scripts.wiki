@@ -33,19 +33,25 @@ SELECT 'Brandenburger Tor Zoom 18',
   )
   ,256,256,'default','image/jpeg'
  );
-
 --OR simplified as
 SELECT 
  'Brandenburger Tor Zoom 18',
  RL2_GetMapImage
  (
   "berlin_stadtteilgrenzen.1880",
-  ST_Transform(BuildMBR(13.377227783,52.516220864,13.378601074,52.517056554,4326),3068),
+  ST_Transform
+  (
+   BuildMBR
+   (
+    13.377227783,52.516220864,13.378601074,52.517056554,4326
+   ),
+   3068
+  ),
   256,256,'default','image/jpeg','#ffffff',0,80,1
  );
 
 ```
-     * ![ST_LineSplit_split_polygon](images/20140422.ST_LineSplit_split_polygon.png)
+     * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
         * this was chosen as a sample due to the complexity of the geometry
            * this is an Ortsteil with
               * 4 Enklave  (InteriorRings) inside the 3rd Polygon
