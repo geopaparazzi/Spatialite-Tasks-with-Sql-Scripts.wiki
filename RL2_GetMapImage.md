@@ -31,7 +31,11 @@ SELECT 'Brandenburger Tor Zoom 18',
    )
   ,3068
   )
-  ,256,256,'default','image/jpeg'
+  -- image width,height
+  256,256,
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
  );
 --OR simplified as
 SELECT 
@@ -47,7 +51,19 @@ SELECT
    ),
    3068
   ),
-  256,256,'default','image/jpeg','#ffffff',0,80,1
+  -- image width,height
+  256,256,
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
+  -- background
+  '#ffffff',
+  -- transparent
+  0,
+  -- jpeg quality
+  80,
+  -- 1 = adapt image width,height if needed
+  1
  );
 ```
 * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
@@ -61,12 +77,24 @@ SELECT
 
 
 ```sql
-SELECT 'Alt-Berlin',
+SELECT 'Alt-Cölln',
  RL2_GetMapImage
  (
   "berlin_stadtteilgrenzen.1880",
-  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Berlin'),
-  2000,2000,'default','image/jpeg','#ffffff',0,80,1
+  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Cölln'),
+  -- image width,height
+  2000,2000,
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
+  -- background
+  '#ffffff',
+  -- transparent
+  0,
+  -- jpeg quality
+  80,
+  -- 1 = adapt image width,height if needed
+  1
  );
 ```
 
@@ -82,8 +110,14 @@ SELECT 'Alt-Berlin',
 
 ```sql
 getGeometryIteratorInBounds query[
-SELECT ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),name 
-FROM ortsteile_1912 
+SELECT
+ -- geometry for JTS Topology Suite Library 
+ ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),
+ -- label if active
+ name 
+FROM 
+ -- table/viewname
+ ortsteile_1912 
 WHERE 
 ST_Intersects
 (
@@ -97,7 +131,8 @@ ST_Intersects
   SELECT id_geometry 
   FROM Spatialindex 
   WHERE 
-   f_table_name ='ortsteile_1912' AND f_geometry_column = 'soldner_linestring' AND 
+   f_table_name ='ortsteile_1912' AND 
+   f_geometry_column = 'soldner_linestring' AND 
    search_frame = 
    ST_Transform
    (
@@ -115,7 +150,19 @@ SELECT 'Brandenburger Tor Zoom 18',
  (
   "berlin_stadtteilgrenzen.1880",
   ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068),
-  1200,1760,'default','image/jpeg'
+  -- image width,height
+  1200,1760
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
+  -- background
+  '#ffffff',
+  -- transparent
+  0,
+  -- jpeg quality
+  80,
+  -- 1 = adapt image width,height if needed
+  1
  );
 ```
 * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
