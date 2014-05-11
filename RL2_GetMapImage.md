@@ -6,7 +6,9 @@ How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segme
 
 Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]] 
    * RL2_GetMapImage ( coverageName String , boundingBox BLOB-Geometry , width Integer , height Integer ) : BLOB
+
 ...
+
    * RL2_GetMapImage ( coverageName String , boundingBox BLOB-Geometry , width Integer , height Integer , styleName String , mimeType String , bgColor String , transparent Integer , quality Integer , reaspect Integer ) : BLOB
 
 ---
@@ -31,6 +33,17 @@ SELECT 'Brandenburger Tor Zoom 18',
   )
   ,256,256,'default','image/jpeg'
  );
+
+--OR simplified as
+SELECT 
+ 'Brandenburger Tor Zoom 18',
+ RL2_GetMapImage
+ (
+  "berlin_stadtteilgrenzen.1880",
+  ST_Transform(BuildMBR(13.377227783,52.516220864,13.378601074,52.517056554,4326),3068),
+  256,256,'default','image/jpeg','#ffffff',0,80,1
+ );
+
 ```
      * ![ST_LineSplit_split_polygon](images/20140422.ST_LineSplit_split_polygon.png)
         * this was chosen as a sample due to the complexity of the geometry
