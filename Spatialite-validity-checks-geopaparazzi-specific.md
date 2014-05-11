@@ -103,6 +103,7 @@ The intention of the Page to to explain the methods / reasons
       * `DaoSpatialite.getSpatialVectorMap_Correct()` will be called
 
 ---
+<a name="VECTOR_LAYERS_QUERY_MODE"/>
 * `getSpatialVectorMap_Correct` 
 
 **Possible error corrections**
@@ -115,6 +116,23 @@ The intention of the Page to to explain the methods / reasons
             * this can be **very** time consuming
       * `2` = corrective [at the moment default]
          * for each geometry: `DaoSpatialite.SpatialiteUpdateLayerStatistics()` will be called
+            * `SpatialiteCountGeometries()` will be called
+               * this will return the amount of geometries that are `NOT NULL`
+                  * only when `> 0`: will **any** recovery attempt be made
+
+--
+* a `User-Setting` should be created for the setting of 
+   * `DaoSpatialite.VECTOR_LAYERS_QUERY_MODE`
+      * default = `0`: no checking, only valid geometries will be returned
+   * the user should set this to
+      * `2` = corrective when:
+         * a new Database has been added ***and*** it does ***not*** show up
+         * when the Application is restarted, recoveries - where possible -  will be attempted during
+            * `SpatialDatabasesManager.init()`
+               * after which `MapsDirManager.init()` should set 
+                  * `DaoSpatialite.VECTOR_LAYERS_QUERY_MODE` back to `0`
+            * if a problem is not resolved the first time around
+               * it will ***never*** be resolved
 
 ---
 * `SpatialiteRetrieveBounds` 
