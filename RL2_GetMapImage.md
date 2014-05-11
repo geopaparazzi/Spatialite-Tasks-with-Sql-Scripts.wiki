@@ -50,7 +50,7 @@ SELECT
   256,256,'default','image/jpeg','#ffffff',0,80,1
  );
 ```
-* [18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
+* ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
 
 --
    * as `Random area`
@@ -77,6 +77,7 @@ ST_Intersects
 ]
 ```
 * the same area as RasterLite2 command:
+
 ```sql
 SELECT 'Brandenburger Tor Zoom 18',
  RL2_GetMapImage
@@ -90,6 +91,8 @@ SELECT 'Brandenburger Tor Zoom 18',
 
 --
    * as `Geometry`
+     * the Geometry of the Stadtteil Alt-Cölln will be used
+        * to define the area to retrieve    
 
 
 ```sql
@@ -102,7 +105,7 @@ SELECT 'Alt-Berlin',
  );
 ```
 
-* [Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
+* ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
 
 
      
