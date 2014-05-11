@@ -53,6 +53,26 @@ SELECT
 * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
 
 --
+   * as `Geometry`
+     * the Geometry of the Stadtteil Alt-Cölln will be used
+        * to define the area to retrieve    
+
+
+```sql
+SELECT 'Alt-Berlin',
+ RL2_GetMapImage
+ (
+  "berlin_stadtteilgrenzen.1880",
+  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Berlin'),
+  2000,2000,'default','image/jpeg','#ffffff',0,80,1
+ );
+```
+
+* ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
+
+
+
+--
    * as `Random area`
       *  this is the `geopaparazzi` command to retrieve the active geometries of that area
          * at Zoom-Level 18
@@ -65,7 +85,11 @@ FROM ortsteile_1912
 WHERE 
 ST_Intersects
 (
- soldner_linestring,ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)) = 1 AND 
+ soldner_linestring,
+ ST_Transform
+ (
+  BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
+ ) = 1 AND 
  id_geometry IN 
  (
   SELECT id_geometry 
@@ -89,25 +113,11 @@ SELECT 'Brandenburger Tor Zoom 18',
 ```
 * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
 
---
-   * as `Geometry`
-     * the Geometry of the Stadtteil Alt-Cölln will be used
-        * to define the area to retrieve    
+* and at Zoom level 14
+   * this took the longest to create in spatialite_gui
+      * `1.270 seconds`
 
-
-```sql
-SELECT 'Alt-Berlin',
- RL2_GetMapImage
- (
-  "berlin_stadtteilgrenzen.1880",
-  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Berlin'),
-  2000,2000,'default','image/jpeg','#ffffff',0,80,1
- );
-```
-
-* ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
-
-
+* ![Brandenburger_Tor_Zoom_14](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_14.jpg)
      
 ---
 
