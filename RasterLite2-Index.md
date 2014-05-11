@@ -9,8 +9,12 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
+[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+
 ---
-['What is a 'SpatialView' and what it is not] (SpatialView-Introduction)
+<a name="commands"/>
+* `Commands`:
+   * [['RL2_GetMapImage'|RL2_GetMapImage]]
 
 ---
 
