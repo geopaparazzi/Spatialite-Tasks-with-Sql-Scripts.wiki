@@ -12,10 +12,11 @@ This Page will serve as a general Index Page for Database Designing Themes / Top
 * `Themes`:
    * [['Creating LINESTRING segments from existing POLYGONS'|Database-Designing-Creating-Segments-from-Polygons]]
    * [['Deleting duplicate records'|Database-Designing-Deleting-Duplicate-Records]]
+   * [['An attempt to emulate generate_series with sqlite'|Database-Designing-generate_series]]
 
 
 ---
 
-2014-04-22: Mark Johnson, Berlin Germany
+2014-05-08: Mark Johnson, Berlin Germany
 
 ---

@@ -19,6 +19,8 @@ Goal is to calculate the **true** center of a LINESTRING:
 
 * first a true LINESTRING
    * with use of `WHERE ST_NumGeometries(soldner_linestring) = 1` 
+      * this table is in the original form supplied by the City of Berlin in 2013
+         * the are line segments (abschnitte) that end/continue at each street intersection
 ```sql
 UPDATE berlin_strassen_abschnitte SET soldner_center=
 (
@@ -51,8 +53,10 @@ WHERE ST_NumGeometries(soldner_linestring) = 1;
 
 * second with MULTILINESTRING
    * with use of `WHERE ST_NumGeometries(soldner_linestring) > 1` 
+      * this table has been created with `ST_LineMerge`
+         * `CastToMultiLinestring(ST_LineMerge(ST_Collect(berlin_strassen_abschnitte.soldner_segment)))`
 ```sql
-UPDATE berlin_strassen_abschnitte SET soldner_center=
+UPDATE berlin_streets_geometries SET soldner_center=
 (
  SanitizeGeometry
  (
@@ -82,8 +86,19 @@ WHERE ST_NumGeometries(soldner_linestring) > 1;
       * the 2 MULTILINESTRINGs meet at the Top/Right (Nollendorfplatz)
          * the other MULTILINESTRING is of Motzstraße
             * this Street was split on the 1934-02-24
-            * this map is from 1931, that is why it continues after Nollendorfplatz toward the Top/Right corner
+            * this map is from 1931, the geometries from 2013
+               * that is why Motzstraße continues after Nollendorfplatz toward the Top/Right corner on the Map
+                  * the geometry stops at the present position where it meets the Nollendorfplatz
       * the LINESTRING is on the Right side south of Nollendorfplatz (Nollendorfstraße)
+         * in the original table they were 2 LINESTRINGs
+            * with `ST_Collect` they **could** have became a MULTILINESTRING
+               * if the `EndPoint` of the first LINESTRING is not the same as the `StartPoint` of the second
+            * with `ST_LineMerge` they become 1 LINESTRING
+               * since the Start/End POINTs are the same
+               * if the `EndPoint` of the first LINESTRING is the same as the `EndPoint` of the second
+                  * then the second LINESTRING will be read from **EndPoint** to **StartPoint**
+                     * and thus **merged** and becomes 1 LINESTRING
+                        * only 1 of the 2 POINTS will be stored
       * the yellow Stars are the calculated 'center' POINTs of the 3 geometries
       * ![center of MULILINESTRING](images/20140430.ST_Line_Substring.04.png)
 

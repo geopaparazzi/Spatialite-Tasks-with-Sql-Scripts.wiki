@@ -1,0 +1,33 @@
+This is a collection of `RasterLite2` specific spatialite issues
+* which will, very soon, be supported by `geopaparazzi`
+
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[--> 'List of Themes'] (Home#themes) 
+
+[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+
+[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+
+[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+
+---
+<a name="commands"/>
+* `Commands`:
+   * [['RL2_GetMapImage'|RL2_GetMapImage]]
+
+---
+
+* this is an image of a collection of historical Berlin Maps around 1910 with
+   * District (Stadtteile) borders of 1912
+      * thin red lines
+   * District (Ortsteile) borders of 1920 after the founding of `Greater Berlin` 1920-10-01
+      * thick red lines
+
+ ![view segments_umgebung_1912,1920](images/20140421.SpatialViews.Berlin_1912_1920.png)
+
+---
+
+2014-05-07: Mark Johnson, Berlin Germany
+
+---

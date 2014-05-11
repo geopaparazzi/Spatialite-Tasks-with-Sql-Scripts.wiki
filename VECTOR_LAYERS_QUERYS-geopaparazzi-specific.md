@@ -9,6 +9,10 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
+[--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
+
+[--> 'List of GeoPackage R10 Layers-Querys'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
+
 ---
 Note: when the term `view` is used : **only** spatial-views are meant by this
 * non-spatial-views are not supported
@@ -69,13 +73,17 @@ There are 3 Database types to support:
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT DISTINCT
- vector_layers_statistics.table_name||';'||vector_layers_statistics.geometry_column||';'||
+ vector_layers_statistics.table_name||';'||
+ vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||vector_layers.srid||';'||
+ vector_layers.geometry_type||';'||
+ vector_layers.coord_dimension||';'||vector_layers.srid||';'||
  vector_layers.spatial_index_enabled||';' AS vector_data,
- vector_layers_statistics.row_count||';'||vector_layers_statistics.extent_min_x||','|| 
+ vector_layers_statistics.row_count||';'||
+ vector_layers_statistics.extent_min_x||','|| 
  vector_layers_statistics.extent_min_y||','||
- vector_layers_statistics.extent_max_x||','||vector_layers_statistics.extent_max_y||';'|| 
+ vector_layers_statistics.extent_max_x||','||
+ vector_layers_statistics.extent_max_y||';'|| 
  vector_layers_statistics.last_verified AS vector_extent 
 FROM  
  vector_layers_statistics 
@@ -137,9 +145,11 @@ This will return 3 fields:
 
 ```sql
 SELECT DISTINCT
- vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'||
+ vector_layers_statistics.table_name||';'||
+ vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| vector_layers.srid||';'||
+ vector_layers.geometry_type||';'|| 
+ vector_layers.coord_dimension||';'|| vector_layers.srid||';'||
  vector_layers.spatial_index_enabled||';' AS vector_data,
  CASE 
   WHEN vector_layers_statistics.row_count IS NULL 
@@ -206,10 +216,12 @@ This will return the same 3 fields above:
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT DISTINCT
- vector_layers_statistics.table_name||';'|| vector_layers_statistics.geometry_column||';'||
+ vector_layers_statistics.table_name||';'||
+ vector_layers_statistics.geometry_column||';'||
  vector_layers_statistics.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'||
- vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
+ vector_layers.geometry_type||';'|| 
+ vector_layers.coord_dimension||';'||
+ vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data
 FROM  
  vector_layers_statistics 
  INNER JOIN vector_layers ON  
@@ -239,10 +251,13 @@ This will return the first 2 fields above:
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT DISTINCT
- layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
+ layer_statistics.table_name||';'||
+ layer_statistics.geometry_column||';'||
  vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'||vector_layers.coord_dimension||';'||
- vector_layers.srid||';'||vector_layers.spatial_index_enabled||';' AS vector_data,
+ vector_layers.geometry_type||';'||
+ vector_layers.coord_dimension||';'||
+ vector_layers.srid||';'||
+ vector_layers.spatial_index_enabled||';' AS vector_data,
  layer_statistics.row_count||';'||layer_statistics.extent_min_x||','||
  layer_statistics.extent_min_y||','||layer_statistics.extent_max_x||','||
  layer_statistics.extent_max_y||';'||strftime('%Y-%m-%dT%H:%M:%fZ','now') AS vector_extent 
@@ -274,10 +289,13 @@ ORDER BY
       * this query will only return ***invalid*** records
 ```sql
 SELECT DISTINCT
- layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
+ layer_statistics.table_name||';'||
+ layer_statistics.geometry_column||';'||
  vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| 
- vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data,
+ vector_layers.geometry_type||';'|| 
+ vector_layers.coord_dimension||';'|| 
+ vector_layers.srid||';'||
+ vector_layers.spatial_index_enabled||';' AS vector_data,
  CASE 
   WHEN layer_statistics.row_count IS NULL 
   THEN 'row_count' 
@@ -331,10 +349,13 @@ ORDER BY
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT DISTINCT
- layer_statistics.table_name||';'||layer_statistics.geometry_column||';'||
+ layer_statistics.table_name||';'||
+ layer_statistics.geometry_column||';'||
  vector_layers.layer_type||';ROWID;-1' AS vector_key,
- vector_layers.geometry_type||';'|| vector_layers.coord_dimension||';'|| 
- vector_layers.srid||';'|| vector_layers.spatial_index_enabled||';' AS vector_data
+ vector_layers.geometry_type||';'|| 
+ vector_layers.coord_dimension||';'|| 
+ vector_layers.srid||';'|| 
+ vector_layers.spatial_index_enabled||';' AS vector_data
 FROM 
  geometry_columns 
  INNER JOIN layer_statistics ON 
@@ -381,7 +402,8 @@ ORDER BY
             * `geopaparazzi` **cannot** display a geometry **without** a `SpatialIndex`
 ```sql
 SELECT DISTINCT
- f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
+ f_table_name||';'||f_geometry_column||';'||
+ 'SpatialTable'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
   WHEN type = 'POINT' THEN '1' 
@@ -424,7 +446,8 @@ ORDER BY
       * this query will only return ***invalid*** records
 ```sql
 SELECT DISTINCT
- f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
+ f_table_name||';'||f_geometry_column||';'||
+ 'SpatialTable'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
   WHEN type = 'POINT' THEN '1' 
@@ -490,7 +513,8 @@ ORDER BY
       * this query will minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT DISTINCT
- f_table_name||';'||f_geometry_column||';'||'SpatialTable'||';ROWID;-1' AS vector_key,
+ f_table_name||';'||f_geometry_column||';'||
+ 'SpatialTable'||';ROWID;-1' AS vector_key,
  CASE 
   WHEN type = 'GEOMETRY' THEN '0' 
   WHEN type = 'POINT' THEN '1' 
@@ -689,6 +713,6 @@ These sql queries are build as `static` strings in `DaoSpatialite`
 
 ---
 
-2014-04-19: Mark Johnson, Berlin Germany
+2014-05-09: Mark Johnson, Berlin Germany
 
 ---

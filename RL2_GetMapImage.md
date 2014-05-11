@@ -1,0 +1,113 @@
+How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
+
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+---
+
+Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]] 
+   * RL2_GetMapImage ( coverageName String , boundingBox BLOB-Geometry , width Integer , height Integer ) : BLOB
+
+...
+
+   * RL2_GetMapImage ( coverageName String , boundingBox BLOB-Geometry , width Integer , height Integer , styleName String , mimeType String , bgColor String , transparent Integer , quality Integer , reaspect Integer ) : BLOB
+
+---
+
+* Retrieve a portion of the Raster-Image
+  * as `TILE`
+
+```sql
+-- tile_osm : 18/140813/85975, tile_tms : 18/140813/176168
+SELECT 'Brandenburger Tor Zoom 18',
+ RL2_GetMapImage("berlin_stadtteilgrenzen.1880",
+  ST_Transform
+  (
+   GeomFromEWKT
+   ('SRID=4326;POLYGON((13.377227783 52.516220864,
+13.377227783 52.517056554,
+13.378601074 52.517056554,
+13.378601074 52.516220864,
+13.377227783 52.516220864))'
+   )
+  ,3068
+  )
+  ,256,256,'default','image/jpeg'
+ );
+--OR simplified as
+SELECT 
+ 'Brandenburger Tor Zoom 18',
+ RL2_GetMapImage
+ (
+  "berlin_stadtteilgrenzen.1880",
+  ST_Transform
+  (
+   BuildMBR
+   (
+    13.377227783,52.516220864,13.378601074,52.517056554,4326
+   ),
+   3068
+  ),
+  256,256,'default','image/jpeg','#ffffff',0,80,1
+ );
+```
+     * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
+
+--
+   * as `Random area`
+      *  this is the `geopaparazzi` command to retrieve the active geometries of that area
+         * at Zoom-Level 18
+         * the query is against a `SpatialView` 
+
+```sql
+getGeometryIteratorInBounds query[
+SELECT ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),name 
+FROM ortsteile_1912 
+WHERE 
+ST_Intersects
+(
+ soldner_linestring,ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)) = 1 AND 
+ id_geometry IN 
+ (
+  SELECT id_geometry 
+  FROM Spatialindex 
+  WHERE 
+   f_table_name ='ortsteile_1912' AND f_geometry_column = 'soldner_linestring' AND 
+   search_frame = ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
+  );
+]
+```
+* the same area as RasterLite2 command:
+```sql
+SELECT 'Brandenburger Tor Zoom 18',
+ RL2_GetMapImage
+ (
+  "berlin_stadtteilgrenzen.1880",
+  ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068),
+  1200,1760,'default','image/jpeg'
+ );
+```
+     * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
+
+--
+   * as `Geometry`
+
+
+```sql
+SELECT 'Alt-Berlin',
+ RL2_GetMapImage
+ (
+  "berlin_stadtteilgrenzen.1880",
+  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Berlin'),
+  2000,2000,'default','image/jpeg','#ffffff',0,80,1
+ );
+```
+
+     * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
+
+
+     
+---
+
+2014-05-11: Mark Johnson, Berlin Germany
+
+---

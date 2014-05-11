@@ -30,9 +30,13 @@ Most of these sample are based on experiences during an ongoing project
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
-   * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]]
+   * [['using a `:memory:` db in sql scripts'|using-a-memory-db-in-sql-scripts]] 
+   * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]] 
+      * with a sample for `MULTILINESTRING`s 
 * `SpatialView Themes`:
    * [['Index Page for SpatialView'|SpatialView-Index]]
+* `RasterLite2 Themes`:
+   * [['Index Page for RasterLite2'|RasterLite2-Index]]
 
 ---
 <a name="database-designing"/>
@@ -46,7 +50,7 @@ Most of these sample are based on experiences during an ongoing project
       * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
           * these can be used in `spatialite_gui`
       * [['Description of the record returned'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent]]
-         * [for spatialite 4.0 with a `valid vector_layers_statistics` view] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+         * [for spatialite 4.0 with a valid `vector_layers_statistics` view] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
             * [VECTOR_LAYERS_QUERY_EXTENT_VALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
             * [VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4)
             * [VECTOR_LAYERS_QUERY_EXTENT_LIST_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_LIST_V4)
@@ -63,11 +67,19 @@ Most of these sample are based on experiences during an ongoing project
                * [VIEWS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)
                * [VIEWS_QUERY_EXTENT_INVALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_INVALID_V3)
                * [VIEWS_QUERY_EXTENT_LIST_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_LIST_V3)
+         * [for spatialite 4.2 with a valid `raster_coverages` table] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#valid-rasterlite2_42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_VALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_VALID_V42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
+         * [for GeoPackage R9 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R09--geopaparazzi-specific)
+            * [GEOPACKAGE_QUERY_EXTENT_VALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R10)
+            * [GEOPACKAGE_QUERY_EXTENT_INVALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R10)
+            * [GEOPACKAGE_QUERY_EXTENT_LIST_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R10)
    * [['How geopaparazzi checks for valid geometries'|Spatialite-validity-checks-geopaparazzi-specific]]
    * [['Spatialite test Databases used to check for valid geometries'|Spatialite-test-databases-geopaparazzi-specific]]
 
 
 ---
-2014-04-26: Mark Johnson, Berlin Germany
+2014-05-09: Mark Johnson, Berlin Germany
 
 ---

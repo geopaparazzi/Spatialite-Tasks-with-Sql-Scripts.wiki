@@ -43,19 +43,29 @@ The intention of the Page to to explain the methods / reasons
               * if this is the case `SPATIALITE4` is assumed
                  * normally `layers_statistics` will **not** exist
                     * but pre-spatialite 4.* that have been changed by a spatialite 4.* software often do
-           * if `geometry_columns` exists and `vector_layers_statistics` and `vector_layers` do **not* exist
+           * if `geometry_columns` exists and `vector_layers_statistics` and `vector_layers` do **not** exist
               * if this is the case `SPATIALITE3` is assumed
   * `gpkg` will return at this point with the value `SpatialiteDatabaseType.GEOPACKAGE`
      * `SpatialiteDatabaseHandler.collectGpkgTables()`
         * will later be called to read `gpkg` specfic information
 
-  * the second task (for `spatialite` only) is to to read the geometries
+  * the second task is to to read the geometries
      * `SPATIALITE3`: `getSpatialVectorMap_V3` will be called
         * will take care of the pre-spatialite collection of the geometry information
            * after which it will return with `SpatialiteDatabaseType.SPATIALITE3`
      * `SPATIALITE4`: `getSpatialVectorMap_V4` will be called
-        * will take care of the spatialite 4.* collection of the geometry information     
+        * will take care of the spatialite 4.* collection of the geometry information    
+        * if a `raster_coverages` was found 
+           * ['RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific) 
+              * information will be colletted for a possible future `RasterLite2` support
            * after which it will return with `SpatialiteDatabaseType.SPATIALITE4`
+     * `GEOPACKAGE`: `getGeoPackageMap_R10` will be called
+        * will take care of the GeoPackage R10 collection of the geometry/tiles information    
+           * [--> 'GeoPackage R10 Layers-Querys'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)  
+           * after which it will return with `SpatialiteDatabaseType.GEOPACKAGE`
+  * if no **valid** entries were found for a Database
+     * SpatialiteDatabaseType.UNKNOWN will be returned
+        * thus the Database will be ignored, since there is **nothing** to show
 
 ---
 * `getSpatialVectorMap_V3`
@@ -93,6 +103,7 @@ The intention of the Page to to explain the methods / reasons
       * `DaoSpatialite.getSpatialVectorMap_Correct()` will be called
 
 ---
+<a name="VECTOR_LAYERS_QUERY_MODE"/>
 * `getSpatialVectorMap_Correct` 
 
 **Possible error corrections**
@@ -105,6 +116,23 @@ The intention of the Page to to explain the methods / reasons
             * this can be **very** time consuming
       * `2` = corrective [at the moment default]
          * for each geometry: `DaoSpatialite.SpatialiteUpdateLayerStatistics()` will be called
+            * `SpatialiteCountGeometries()` will be called
+               * this will return the amount of geometries that are `NOT NULL`
+                  * only when `> 0`: will **any** recovery attempt be made
+
+--
+* a `User-Setting` should be created for the setting of 
+   * `DaoSpatialite.VECTOR_LAYERS_QUERY_MODE`
+      * default = `0`: no checking, only valid geometries will be returned
+   * the user should set this to
+      * `2` = corrective when:
+         * a new Database has been added ***and*** it does ***not*** show up
+         * when the Application is restarted, recoveries - where possible -  will be attempted during
+            * `SpatialDatabasesManager.init()`
+               * after which `MapsDirManager.init()` should set 
+                  * `DaoSpatialite.VECTOR_LAYERS_QUERY_MODE` back to `0`
+            * if a problem is not resolved the first time around
+               * it will ***never*** be resolved
 
 ---
 * `SpatialiteRetrieveBounds` 
@@ -126,6 +154,6 @@ The intention of the Page to to explain the methods / reasons
 * the `spatial_index_enabled` == `0`
 
 ---
-2014-04-18: Mark Johnson, Berlin Germany
+2014-05-11: Mark Johnson, Berlin Germany
 
 ---
