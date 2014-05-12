@@ -2,7 +2,7 @@ How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segme
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
-[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
 
 ---
 
