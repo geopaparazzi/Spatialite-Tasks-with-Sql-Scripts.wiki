@@ -82,20 +82,20 @@ SELECT RL2_LoadRasterFromWMS
   -- sectionName
   '',
   -- getMapUrl 
-  '',
+  'http://www502.regione.toscana.it:80/wmsraster/com.rt.wms.RTmap/wms?map=wmscastore#r_toscan_cst_inghirami',
   -- boundingBox
   BuildMBR
   ( -- minx="545379" miny="4.67315e+06" maxx="776461" maxy="4.92794e+06"/>
    545379,4673150,776461,4927940,25832
   ),
   -- wmsVersion 
-  '',
+  '1.3.0',
   -- wmsLayerName
-  '',
+  'r_toscan_cst_inghirami',
   -- wmsLayerStyle
-  '',
+  'default',
   -- wmsImageFormat 
-  '',
+  'image/jpeg',
   -- wmsHorzPixelResolution
   0.0,
   -- wmsVertPixelResolution
