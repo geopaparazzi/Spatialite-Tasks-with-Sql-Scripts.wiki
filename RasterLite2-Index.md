@@ -21,9 +21,9 @@ This is a collection of `RasterLite2` specific spatialite issues
 * `Database creation and filling with Sql-Scripts`:
    * with `SPATIALITE_SECURITY=relaxed` 
       * `linux Bash-Script`
-         * ['Bash Script to call Sql-Script'] (RL2_SQL_SCRIPT_BASH)
+         * ['Bash Script to call a Sql-Script'] (RL2_SQL_SCRIPT_BASH)
       * `windows Command-Script`
-         * ['possible Command Script to call Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
+         * ['possible Command Script to call a Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
             * **I have no idea if this is the correct way to do this**
       * `Sql-Scripts`
             * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
