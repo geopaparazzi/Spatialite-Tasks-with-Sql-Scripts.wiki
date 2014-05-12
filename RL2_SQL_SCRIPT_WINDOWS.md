@@ -8,7 +8,7 @@ Calling a Sql-Script
 
 ---
 
-```bash
+```cmd
 @echo off
 set SPATIALITE_SECURITY=relaxed
 rem < filename : Redirect standard input to read from the named file.
