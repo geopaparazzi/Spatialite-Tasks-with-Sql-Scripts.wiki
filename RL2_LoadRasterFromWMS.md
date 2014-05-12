@@ -2,6 +2,8 @@ Loading a RasterLite2 Image from a WMS-Server
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
+[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+
 ---
 
 Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]] 
