@@ -1,0 +1,39 @@
+Calling a Sql-Script
+* setting `SPATIALITE_SECURITY=relaxed` properly
+
+[--> 'List of Sql-Commands'] (Home#commands) 
+
+[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
+
+---
+
+```bash
+#!/bin/bash
+export "SPATIALITE_SECURITY=relaxed"
+# ./build_berlin_tk_db.sh
+# sudo echo /usr/local/lib >> /etc/ld.so.conf.d/local.conf
+# sudo ldconfig
+# ./build_berlin_1888_db.sh
+sqlite3 berlin_1888_webp.db < build_berlin_1888_db.sql
+# wmslite -db berlin_1888_webp.db &
+# ======================================================
+#               WmsLite server startup
+# ======================================================
+#          SQLite version: 3.7.17
+#      SpatiaLite version: 4.2.0-devel
+#     RasterLite2 version: 0.8
+# ======================================================
+# Publishing layer "berlin_1888"
+# ======================================================
+#     HTTP micro-server listening on port: 8080
+# ======================================================
+# LibreWMS &
+exit 0;
+```
+
+---
+
+2014-05-12: Mark Johnson, Berlin Germany
+
+---
+
