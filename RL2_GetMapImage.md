@@ -1,4 +1,4 @@
-How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
+Loading a RasterLite2 Image from a Geo-Referenced File
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
