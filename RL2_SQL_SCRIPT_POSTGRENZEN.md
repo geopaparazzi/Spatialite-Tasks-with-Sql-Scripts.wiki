@@ -26,42 +26,7 @@ SELECT DateTime('now'),'Raster2 Version: ',RL2_Version(),
 SELECT DateTime('now'),'command: CreateRasterCoveragesTable [raster_coverages]';
 SELECT CreateRasterCoveragesTable();
 ----
--- rl2tool CREATE -db berlin_stadtteilgrenzen.1880.db -cov berlin_stadtteilgrenzen.1880 -smp UINT8 -pxl RGB -cpr JPEG -srid 3068 -res 0.923912982213234
--- rl2tool IMPORT -db berlin_stadtteilgrenzen.1880.db -cov berlin_stadtteilgrenzen.1880 -src 1880.Berlin_Stadteilgrenzen.14500.3068.tif -pyr
--- tiffinfo 1880.Berlin_Stadteilgrenzen.14500.3068.tif
--- listgeo 1880.Berlin_Stadteilgrenzen.14500.3068.tif
--- gdalinfo 1880.Berlin_Stadteilgrenzen.14500.3068.tif
-----
-SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_stadtteilgrenzen.1880';
-SELECT RL2_CreateCoverage
-(
- -- coverageName = Table-Name
- 'berlin_stadtteilgrenzen.1880',
- -- image sample-type
- 'UINT8',
- -- image pixel-type
- 'RGB',
- -- image Bands
- 3,
- -- image compression-type
- 'WEBP',
- -- jpeg quality (when jpeg is used)
- 80,
- -- tile size x
- 512,
- -- tile size y
- 512,
- -- srid (here 'Soldner Berlin')
- 3068,
- -- image-resolution
- 0.923912982213234);
-----
--- rl2tool CREATE -db berlin_postgrenzen.1890.db -cov berlin_postgrenzen.1890 -smp UINT8 -pxl RGB -cpr JPEG -srid 3068 -res 1.130086238622524
--- rl2tool IMPORT -db berlin_postgrenzen.1890.db -cov berlin_postgrenzen.1890 -src 1890.Berlin_Postbezirksgrenzen.17777.3068.tif -pyr
--- tiffinfo 1890.Berlin_Postbezirksgrenzen.17777.3068.tif
--- listgeo 1890.Berlin_Postbezirksgrenzen.17777.3068.tif
--- gdalinfo 1890.Berlin_Postbezirksgrenzen.17777.3068.tif
-SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_postgrenzen.1890';
+SELECT DateTime('now'),'command: RL2_CreateCoverage : Castore - Carta Geometrica della Toscana';
 SELECT RL2_CreateCoverage
 (
   -- coverageName = Table-Name
@@ -84,7 +49,7 @@ SELECT RL2_CreateCoverage
  25832,
  -- image-resolution (meter per pixel)
  1.130086238622524);
---SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_stadtteilgrenzen.1880 Infos',
+--SELECT DateTime('now'),'command: RL2_CreateCoverage : Castore - Carta Geometrica della Toscana',
 -- RL2_SetCoverageInfos
 -- ( -- Note: this function has not yet been implemented [2014-05-12]
 --  'toscana.1830',
