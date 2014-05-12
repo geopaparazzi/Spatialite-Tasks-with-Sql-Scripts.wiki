@@ -14,7 +14,9 @@ This is a collection of `RasterLite2` specific spatialite issues
 ---
 <a name="commands"/>
 * `Commands`:
-   * [['RL2_GetMapImage'|RL2_GetMapImage]]
+   * ['RL2_GetMapImage'] (RL2_GetMapImage)
+   * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
+
 
 ---
 
