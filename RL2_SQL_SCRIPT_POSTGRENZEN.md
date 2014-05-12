@@ -65,7 +65,7 @@ SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_postgrenzen.1890';
 SELECT RL2_CreateCoverage
 (
   -- coverageName = Table-Name
- 'berlin_postgrenzen.1890',
+ 'toscana.1830',
  -- image sample-type
  'UINT8',
  -- image pixel-type
@@ -80,24 +80,24 @@ SELECT RL2_CreateCoverage
  512,
  -- tile size y
  512,
- -- srid (here 'Soldner Berlin')
- 3068,
- -- image-resolution
+ -- srid (here 'ETRS89 / UTM zone 32N')
+ 25832,
+ -- image-resolution (meter per pixel)
  1.130086238622524);
 --SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_stadtteilgrenzen.1880 Infos',
 -- RL2_SetCoverageInfos
 -- ( -- Note: this function has not yet been implemented [2014-05-12]
---  'berlin_stadtteilgrenzen.1880',
+--  'toscana.1830',
 --  -- title
---  'Berlin 1:5000',
+--  'Castore - Carta Geometrica della Toscana',
 --  -- abstract
--- '2010 - Landesvermessungsamt Berlin'
+-- 'Strato raster della Carta Geometrica della Toscana (G. Inghirami - 1830). 1:200000'
 -- );
 UPDATE raster_coverages
 SET
- title='Berlin Straube Stadteilgrenzen',
- abstract='1880 - 1:14500'
-WHERE coverage_name='berlin_stadtteilgrenzen.1880';
+ title='Castore - Carta Geometrica della Toscana',
+ abstract='Strato raster della Carta Geometrica della Toscana (G. Inghirami - 1830). 1:200000'
+WHERE coverage_name='toscana.1830';
 --
 UPDATE raster_coverages
 SET
