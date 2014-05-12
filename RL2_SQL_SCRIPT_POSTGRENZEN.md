@@ -82,9 +82,13 @@ SELECT RL2_CreateCoverage
  1.130086238622524);
 --SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_stadtteilgrenzen.1880 Infos',
 -- RL2_SetCoverageInfos
-(
- 'berlin_stadtteilgrenzen.1880','Berlin 1:5000','2010 - Landesvermessungsamt Berlin'
-);
+-- ( -- Note: this function has not yet been implemented [2014-05-12]
+--  'berlin_stadtteilgrenzen.1880',
+--  -- title
+--  'Berlin 1:5000',
+--  -- abstract
+-- '2010 - Landesvermessungsamt Berlin'
+-- );
 UPDATE raster_coverages
 SET
  title='Berlin Straube Stadteilgrenzen',
