@@ -80,10 +80,20 @@ SELECT RL2_LoadRasterFromWMS
   -- coverageName = Table-Name
  'toscana.1830', 
   -- sectionName
+  --- A NULL sectionName always implies processing the whole Coverage
   '',
   -- getMapUrl 
   'http://www502.regione.toscana.it:80/wmsraster/com.rt.wms.RTmap/wms?map=wmscastore#r_toscan_cst_inghirami',
   -- boundingBox
+  ---
+  -- 776461−545379=231082 meters_x
+  -- 4927940−4673150=254790 meters_y
+  -- meters/ scale
+  -- 1:200000 : 1cm = 2000 meters
+  -- (231082/2000)=115.541 cm
+  -- (254790/2000)=127.395 cm
+  -- 115.541/0.028=4126.464285714 pixel
+  -- 127.395/0.028=4549.821428571 pixel
   BuildMBR
   ( -- minx="545379" miny="4.67315e+06" maxx="776461" maxy="4.92794e+06"/>
    545379,4673150,776461,4927940,25832
