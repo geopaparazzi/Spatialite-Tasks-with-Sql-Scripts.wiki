@@ -18,14 +18,15 @@ This is a collection of `RasterLite2` specific spatialite issues
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
 <a name="database_creation"/>
-* `Database creation with Sql-Scripts`:
+* `Database creation and filling with Sql-Scripts`:
    * with `SPATIALITE_SECURITY=relaxed` 
       * `linux Bash-Script`
          * ['Bash Script to call Sql-Script'] (RL2_SQL_SCRIPT_BASH)
-            * ['Sql-Script called from a Bash Script'] (RL2_SQL_SCRIPT_POSTGRENZEN)
       * `windows Command-Script`
          * **no idea how this should be done**
             * sample needed
+      * `Sql-Scripts`
+            * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
 
 ---
 
