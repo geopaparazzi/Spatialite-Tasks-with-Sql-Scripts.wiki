@@ -57,7 +57,7 @@ SELECT RL2_CreateCoverage
  -- srid (here 'ETRS89 / UTM zone 32N')
  25832,
  -- image-resolution (meter per pixel)
- 1.130086238622524);
+ 56.0);
 --SELECT DateTime('now'),'command: RL2_CreateCoverage : Castore - Carta Geometrica della Toscana',
 -- RL2_SetCoverageInfos
 -- ( -- Note: this function has not yet been implemented [2014-05-12]
@@ -94,6 +94,8 @@ SELECT RL2_LoadRasterFromWMS
   -- (254790/2000)=127.395 cm
   -- 115.541/0.028=4126.464285714 pixel
   -- 127.395/0.028=4549.821428571 pixel
+  -- 231082÷4126.464285714=56
+  -- 254790÷4549.821428571=56
   BuildMBR
   ( -- minx="545379" miny="4.67315e+06" maxx="776461" maxy="4.92794e+06"/>
    545379,4673150,776461,4927940,25832
@@ -107,9 +109,9 @@ SELECT RL2_LoadRasterFromWMS
   -- wmsImageFormat 
   'image/jpeg',
   -- wmsHorzPixelResolution
-  0.0,
+  56.0,
   -- wmsVertPixelResolution
-  0.0
+  56.0
 );
 ---
 -- Importing: 1880.Berlin_Stadteilgrenzen.14500.3068.tif
