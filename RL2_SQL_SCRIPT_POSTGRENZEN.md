@@ -14,11 +14,13 @@ SELECT DateTime('now'),'sample: sqlite3 1890.berlin_stadt_postgrenzen.db < build
 
 SELECT load_extension('/usr/local/lib/mod_rasterlite2');
 SELECT load_extension('/usr/local/lib/mod_spatialite');
+-- the following does not work for me
 -- SELECT load_extension('mod_rasterlite2');
 -- SELECT load_extension('mod_spatialite');
 SELECT DateTime('now'),'command: InitSpatialMetadata(1)';
 SELECT InitSpatialMetadata(1);
-SELECT DateTime('now'),'Raster2 Version: ',RL2_Version(),' CPU Version: ',RL2_Target_CPU();
+SELECT DateTime('now'),'Raster2 Version: ',RL2_Version(),
+                       ' CPU Version: ',RL2_Target_CPU();
 SELECT DateTime('now'),'command: CreateRasterCoveragesTable [raster_coverages]';
 SELECT CreateRasterCoveragesTable();
 ----
