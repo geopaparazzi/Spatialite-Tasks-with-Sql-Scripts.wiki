@@ -15,8 +15,8 @@ Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://w
 
 ---
 
-* Retrieve a portion of the Raster-Image
-  * as `TILE`
+* Retrieve  the Raster-Image
+  * from a `Wms-Server`
 
 ```sql
 -- export "SPATIALITE_SECURITY=relaxed"
@@ -74,8 +74,7 @@ SET
 WHERE coverage_name='toscana.1830';
 --
 SELECT DateTime('now'),'with WEBP compression [tif=271.0.MB, db=19.9 MB]';
-RL2_LoadRasterFromWMS 
-( coverageName String , sectionName String , getMapUrl String , boundingBox BLOB-Geometry , wmsVersion String , wmsLayerName String , wmsLayerStyle String , wmsImageFormat String , wmsHorzPixelResolution Double , wmsVertPixelResolution Double , opaque Integer , swapXY Integer , proxy String , transaction Integer ) : Integer
+
 SELECT RL2_LoadRasterFromWMS
 (
   -- coverageName = Table-Name
@@ -100,41 +99,6 @@ SELECT RL2_LoadRasterFromWMS
 --        Pixel resolution: X=0.9239129822132337 Y=0.9239129822132337
 -- 12:24:25-12:27:58 - 213 sec = 3 minutes 33 seconds
 ---
-SELECT DateTime('now'),'command: RL2_LoadRaster : berlin_postgrenzen.1890 : 1890.Berlin_Postbezirksgrenzen.17777.3068.tif [300 dpi - tif=140.4.MB]';
-SELECT DateTime('now'),'with WEBP compression [tif=140.4.MB, db=??.? MB]';
-SELECT RL2_LoadRaster
-(
-  -- coverageName = Table-Name
- 'berlin_postgrenzen.1890',
-  -- image input-file 
- '1890.Berlin_Postbezirksgrenzen.17777.3068.tif'
-);
-
-```sql
-SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_postgrenzen.1890';
-SELECT RL2_CreateCoverage
-(
-  -- coverageName = Table-Name
- 'berlin_postgrenzen.1890',
- -- image sample-type
- 'UINT8',
- -- image pixel-type
- 'RGB',
- -- image Bands
- 3,
- -- image compression-type
- 'WEBP',
- -- jpeg quality (when jpeg is used)
- 80,
- -- tile size x
- 512,
- -- tile size y
- 512,
- -- srid (here 'Soldner Berlin')
- 3068,
- -- image-resolution
- 1.130086238622524);
-```
 
      
 ---
