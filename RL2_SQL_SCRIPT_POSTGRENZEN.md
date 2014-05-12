@@ -29,7 +29,28 @@ SELECT CreateRasterCoveragesTable();
 -- gdalinfo 1880.Berlin_Stadteilgrenzen.14500.3068.tif
 ----
 SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_stadtteilgrenzen.1880';
-SELECT RL2_CreateCoverage('berlin_stadtteilgrenzen.1880','UINT8','RGB',3,'WEBP',80,512,512,3068,0.923912982213234);
+SELECT RL2_CreateCoverage
+(
+ -- coverageName = Table-Name
+ 'berlin_stadtteilgrenzen.1880',
+ -- image sample-type
+ 'UINT8',
+ -- image pixel-type
+ 'RGB',
+ -- image Bands
+ 3,
+ -- image compression-type
+ 'WEBP',
+ -- jpeg quality (when jpeg is used)
+ 80,
+ -- tile size x
+ 512,
+ -- tile size y
+ 512,
+ -- srid (here 'Soldner Berlin')
+ 3068,
+ -- image-resolution
+ 0.923912982213234);
 ----
 -- rl2tool CREATE -db berlin_postgrenzen.1890.db -cov berlin_postgrenzen.1890 -smp UINT8 -pxl RGB -cpr JPEG -srid 3068 -res 1.130086238622524
 -- rl2tool IMPORT -db berlin_postgrenzen.1890.db -cov berlin_postgrenzen.1890 -src 1890.Berlin_Postbezirksgrenzen.17777.3068.tif -pyr
@@ -37,9 +58,33 @@ SELECT RL2_CreateCoverage('berlin_stadtteilgrenzen.1880','UINT8','RGB',3,'WEBP',
 -- listgeo 1890.Berlin_Postbezirksgrenzen.17777.3068.tif
 -- gdalinfo 1890.Berlin_Postbezirksgrenzen.17777.3068.tif
 SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_postgrenzen.1890';
-SELECT RL2_CreateCoverage('berlin_postgrenzen.1890','UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);
+SELECT RL2_CreateCoverage
+(
+  -- coverageName = Table-Name
+ 'berlin_postgrenzen.1890',
+ -- image sample-type
+ 'UINT8',
+ -- image pixel-type
+ 'RGB',
+ -- image Bands
+ 3,
+ -- image compression-type
+ 'WEBP',
+ -- jpeg quality (when jpeg is used)
+ 80,
+ -- tile size x
+ 512,
+ -- tile size y
+ 512,
+ -- srid (here 'Soldner Berlin')
+ 3068,
+ -- image-resolution
+ 1.130086238622524);
 --SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_stadtteilgrenzen.1880 Infos',
--- RL2_SetCoverageInfos('berlin_stadtteilgrenzen.1880','Berlin 1:5000','2010 - Landesvermessungsamt Berlin');
+-- RL2_SetCoverageInfos
+(
+ 'berlin_stadtteilgrenzen.1880','Berlin 1:5000','2010 - Landesvermessungsamt Berlin'
+);
 UPDATE raster_coverages
 SET
  title='Berlin Straube Stadteilgrenzen',
@@ -53,7 +98,13 @@ SET
 WHERE coverage_name='berlin_postgrenzen.1890';
 SELECT DateTime('now'),'command: RL2_LoadRaster : berlin_stadtteilgrenzen.1880 : 1880.Berlin_Stadteilgrenzen.14500.3068.tif [400 dpi - tif=271.0.MB]';
 SELECT DateTime('now'),'with WEBP compression [tif=271.0.MB, db=19.9 MB]';
-SELECT RL2_LoadRaster('berlin_stadtteilgrenzen.1880', '1880.Berlin_Stadteilgrenzen.14500.3068.tif');
+SELECT RL2_LoadRaster
+(
+  -- coverageName = Table-Name
+ 'berlin_stadtteilgrenzen.1880', 
+  -- image input-file
+ '1880.Berlin_Stadteilgrenzen.14500.3068.tif'
+);
 ---
 -- Importing: 1880.Berlin_Stadteilgrenzen.14500.3068.tif
 -- ------------------
@@ -66,7 +117,13 @@ SELECT RL2_LoadRaster('berlin_stadtteilgrenzen.1880', '1880.Berlin_Stadteilgrenz
 ---
 SELECT DateTime('now'),'command: RL2_LoadRaster : berlin_postgrenzen.1890 : 1890.Berlin_Postbezirksgrenzen.17777.3068.tif [300 dpi - tif=140.4.MB]';
 SELECT DateTime('now'),'with WEBP compression [tif=140.4.MB, db=??.? MB]';
-SELECT RL2_LoadRaster('berlin_postgrenzen.1890', '1890.Berlin_Postbezirksgrenzen.17777.3068.tif');
+SELECT RL2_LoadRaster
+(
+  -- coverageName = Table-Name
+ 'berlin_postgrenzen.1890',
+  -- image input-file 
+ '1890.Berlin_Postbezirksgrenzen.17777.3068.tif'
+);
 ---
 -- Importing: 1890.Berlin_Postbezirksgrenzen.17777.3068.tif
 -- ------------------
@@ -81,7 +138,11 @@ SELECT DateTime('now'),'with WEBP compression [both tiff files= 411.7 MB = final
 SELECT DateTime('now'),'build_1890.berlin_stadt_postgrenzen_db [finished] [Habe fertig!]';
 --
 SELECT DateTime('now'),'command: RL2_CreateCoverage : RASTER_COVERAGES_QUERY_EXTENT_INVALID';
-SELECT RL2_CreateCoverage('raster_coverages_query_extent_invalid','UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524);
+SELECT RL2_CreateCoverage
+( -- DO NOT DO THIS
+ 'raster_coverages_query_extent_invalid',
+ 'UINT8','RGB',3,'WEBP',80,512,512,3068,1.130086238622524
+);
 UPDATE raster_coverages
 SET
  title='empty raster_coverages table entry',
