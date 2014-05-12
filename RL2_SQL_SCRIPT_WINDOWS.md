@@ -1,6 +1,8 @@
 Calling a Sql-Script
 * setting `SPATIALITE_SECURITY=relaxed` 
    * I have no idea if this will work correctly
+      * [[Windows Batch Scripting|http://en.wikibooks.org/wiki/Windows_Batch_Scripting]]
+         * `Windows NT, Windows XP, Windows Vista, Windows 7 and later`
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
