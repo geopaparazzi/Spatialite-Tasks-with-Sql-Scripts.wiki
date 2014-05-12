@@ -17,6 +17,11 @@ This is a collection of `RasterLite2` specific spatialite issues
    * ['RL2_GetMapImage'] (RL2_GetMapImage)
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
+<a name="database_creation"/>
+* `Database creation with Sql-Scripts`:
+   * with `SPATIALITE_SECURITY=relaxed` 
+      * `linux Bash-Script`
+         * ['Bash Script to call Sql-Script'] (RL2_SQL_SCRIPT_BASH)
 
 ---
 
