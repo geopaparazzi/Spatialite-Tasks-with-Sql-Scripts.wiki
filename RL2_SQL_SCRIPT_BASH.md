@@ -13,9 +13,9 @@ export "SPATIALITE_SECURITY=relaxed"
 # ./build_berlin_tk_db.sh
 # sudo echo /usr/local/lib >> /etc/ld.so.conf.d/local.conf
 # sudo ldconfig
-# ./build_berlin_1888_db.sh
-sqlite3 berlin_1888_webp.db < build_berlin_1888_db.sql
-# wmslite -db berlin_1888_webp.db &
+# ./build_berlin_stadt_postgrenzen_db.sh
+sqlite3 1890.berlin_stadt_postgrenzen.db < build_1890.berlin_stadt_postgrenzen_db.sql
+# wmslite -db 1890.berlin_stadt_postgrenzen.db &
 # ======================================================
 #               WmsLite server startup
 # ======================================================
@@ -23,7 +23,8 @@ sqlite3 berlin_1888_webp.db < build_berlin_1888_db.sql
 #      SpatiaLite version: 4.2.0-devel
 #     RasterLite2 version: 0.8
 # ======================================================
-# Publishing layer "berlin_1888"
+# Publishing layer "berlin_stadtteilgrenzen.1880"
+# Publishing layer "berlin_postgrenzen.1890"
 # ======================================================
 #     HTTP micro-server listening on port: 8080
 # ======================================================
