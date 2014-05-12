@@ -19,163 +19,114 @@ Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://w
   * as `TILE`
 
 ```sql
--- tile_osm : 18/140813/85975, tile_tms : 18/140813/176168
-SELECT 'Brandenburger Tor Zoom 18',
- RL2_GetMapImage("berlin_stadtteilgrenzen.1880",
-  ST_Transform
-  (
-   GeomFromEWKT
-   ('SRID=4326;POLYGON((13.377227783 52.516220864,
-13.377227783 52.517056554,
-13.378601074 52.517056554,
-13.378601074 52.516220864,
-13.377227783 52.516220864))'
-   )
-  ,3068
-  )
-  -- image width,height
-  256,256,
-  'default',
-  -- image-type jpeg
-  'image/jpeg',
- );
---OR simplified as
-SELECT 
- 'Brandenburger Tor Zoom 18',
- RL2_GetMapImage
- (
-  "berlin_stadtteilgrenzen.1880",
-  ST_Transform
-  (
-   BuildMBR
-   (
-    13.377227783,52.516220864,13.378601074,52.517056554,4326
-   ),
-   3068
-  ),
-  -- image width,height
-  256,256,
-  'default',
-  -- image-type jpeg
-  'image/jpeg',
-  -- background
-  '#ffffff',
-  -- transparent
-  0,
-  -- jpeg quality
-  80,
-  -- 1 = adapt image width,height if needed
-  1
- );
-```
-* ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
-   * the time needed in spatialite_gui
-      * `0.030 seconds`
+-- export "SPATIALITE_SECURITY=relaxed"
+SELECT DateTime('now'),'Note the following must be done beforhand: export "SPATIALITE_SECURITY=relaxed"';
+SELECT DateTime('now'),'sample: sqlite3 1890.berlin_stadt_postgrenzen.db < build_1890.berlin_stadt_postgrenzen_db.sql';
 
---
-   * as `Geometry`
-     * the Geometry of the Stadtteil Alt-Cölln will be used
-        * to define the area to retrieve    
-
-
-```sql
-SELECT 'Alt-Cölln',
- RL2_GetMapImage
- (
-  "berlin_stadtteilgrenzen.1880",
-  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Cölln'),
-  -- image width,height
-  2000,2000,
-  'default',
-  -- image-type jpeg
-  'image/jpeg',
-  -- background
-  '#ffffff',
-  -- transparent
-  0,
-  -- jpeg quality
-  80,
-  -- 1 = adapt image width,height if needed
-  1
- );
-```
-
-* ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
-   * the time needed in spatialite_gui
-      * `0.470 seconds`
-
---
-   * as `Random area`
-      *  this is the `geopaparazzi` command to retrieve the active geometries of that area
-         * at Zoom-Level 18 and further down Zoom 14
-         * the query is against a `SpatialView` 
-
-```sql
-getGeometryIteratorInBounds query[
-SELECT
- -- geometry for JTS Topology Suite Library 
- ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),
- -- label if active
- name 
-FROM 
- -- table/viewname
- ortsteile_1912 
-WHERE 
-ST_Intersects
+SELECT load_extension('/usr/local/lib/mod_rasterlite2');
+SELECT load_extension('/usr/local/lib/mod_spatialite');
+-- the following does not work for me
+-- SELECT load_extension('mod_rasterlite2');
+-- SELECT load_extension('mod_spatialite');
+SELECT DateTime('now'),'command: InitSpatialMetadata(1)';
+SELECT InitSpatialMetadata(1);
+SELECT DateTime('now'),'Raster2 Version: ',RL2_Version(),
+                       ' CPU Version: ',RL2_Target_CPU();
+SELECT DateTime('now'),'command: CreateRasterCoveragesTable [raster_coverages]';
+SELECT CreateRasterCoveragesTable();
+----
+SELECT DateTime('now'),'command: RL2_CreateCoverage : Castore - Carta Geometrica della Toscana';
+SELECT RL2_CreateCoverage
 (
- soldner_linestring,
- ST_Transform
- (
-  BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
- ) = 1 AND 
- id_geometry IN 
- (
-  SELECT id_geometry 
-  FROM Spatialindex 
-  WHERE 
-   f_table_name ='ortsteile_1912' AND 
-   f_geometry_column = 'soldner_linestring' AND 
-   search_frame = 
-   ST_Transform
-   (
-    BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),
-    3068
-   )
-  );
-]
-```
-* the same area as RasterLite2 command:
+  -- coverageName = Table-Name
+ 'toscana.1830',
+ -- image sample-type
+ 'UINT8',
+ -- image pixel-type
+ 'RGB',
+ -- image Bands
+ 3,
+ -- image compression-type
+ 'WEBP',
+ -- jpeg quality (when jpeg is used)
+ 80,
+ -- tile size x
+ 512,
+ -- tile size y
+ 512,
+ -- srid (here 'ETRS89 / UTM zone 32N')
+ 25832,
+ -- image-resolution (meter per pixel)
+ 1.130086238622524);
+--SELECT DateTime('now'),'command: RL2_CreateCoverage : Castore - Carta Geometrica della Toscana',
+-- RL2_SetCoverageInfos
+-- ( -- Note: this function has not yet been implemented [2014-05-12]
+--  'toscana.1830',
+--  -- title
+--  'Castore - Carta Geometrica della Toscana',
+--  -- abstract
+-- 'Strato raster della Carta Geometrica della Toscana (G. Inghirami - 1830). 1:200000'
+-- );
+UPDATE raster_coverages
+SET
+ title='Castore - Carta Geometrica della Toscana',
+ abstract='Strato raster della Carta Geometrica della Toscana (G. Inghirami - 1830). 1:200000'
+WHERE coverage_name='toscana.1830';
+--
+SELECT DateTime('now'),'with WEBP compression [tif=271.0.MB, db=19.9 MB]';
+SELECT RL2_LoadRaster
+(
+  -- coverageName = Table-Name
+ 'berlin_stadtteilgrenzen.1880', 
+  -- image input-file
+ '1880.Berlin_Stadteilgrenzen.14500.3068.tif'
+);
+---
+-- Importing: 1880.Berlin_Stadteilgrenzen.14500.3068.tif
+-- ------------------
+--     Image Size (pixels): 13183 x 10321
+--                    SRID: 3068
+--        LowerLeft Corner: X=18415.52 Y=17042.61
+--       UpperRight Corner: X=30595.46 Y=26578.31
+--        Pixel resolution: X=0.9239129822132337 Y=0.9239129822132337
+-- 12:24:25-12:27:58 - 213 sec = 3 minutes 33 seconds
+---
+SELECT DateTime('now'),'command: RL2_LoadRaster : berlin_postgrenzen.1890 : 1890.Berlin_Postbezirksgrenzen.17777.3068.tif [300 dpi - tif=140.4.MB]';
+SELECT DateTime('now'),'with WEBP compression [tif=140.4.MB, db=??.? MB]';
+SELECT RL2_LoadRaster
+(
+  -- coverageName = Table-Name
+ 'berlin_postgrenzen.1890',
+  -- image input-file 
+ '1890.Berlin_Postbezirksgrenzen.17777.3068.tif'
+);
 
 ```sql
-SELECT 'Brandenburger Tor Zoom 18',
- RL2_GetMapImage
- (
-  "berlin_stadtteilgrenzen.1880",
-  ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068),
-  -- image width,height
-  1200,1760
-  'default',
-  -- image-type jpeg
-  'image/jpeg',
-  -- background
-  '#ffffff',
-  -- transparent
-  0,
-  -- jpeg quality
-  80,
-  -- 1 = adapt image width,height if needed
-  1
- );
+SELECT DateTime('now'),'command: RL2_CreateCoverage : berlin_postgrenzen.1890';
+SELECT RL2_CreateCoverage
+(
+  -- coverageName = Table-Name
+ 'berlin_postgrenzen.1890',
+ -- image sample-type
+ 'UINT8',
+ -- image pixel-type
+ 'RGB',
+ -- image Bands
+ 3,
+ -- image compression-type
+ 'WEBP',
+ -- jpeg quality (when jpeg is used)
+ 80,
+ -- tile size x
+ 512,
+ -- tile size y
+ 512,
+ -- srid (here 'Soldner Berlin')
+ 3068,
+ -- image-resolution
+ 1.130086238622524);
 ```
-* ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
-   * the time needed in spatialite_gui
-      * `0.170 seconds`
 
-* and at Zoom level 14
-   * this took the longest to create in spatialite_gui
-      * `1.270 seconds`
-
-* ![Brandenburger_Tor_Zoom_14](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_14.jpg)
      
 ---
 
