@@ -2,7 +2,7 @@ Loading a RasterLite2 Image from a WMS-Server
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
-[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
 
 ---
 
