@@ -23,6 +23,9 @@ This is a collection of `RasterLite2` specific spatialite issues
       * `linux Bash-Script`
          * ['Bash Script to call Sql-Script'] (RL2_SQL_SCRIPT_BASH)
             * ['Sql-Script called from a Bash Script'] (RL2_SQL_SCRIPT_POSTGRENZEN)
+      * `windows Command-Script`
+         * **no idea how this should be done**
+            * sample needed
 
 ---
 
