@@ -23,8 +23,8 @@ This is a collection of `RasterLite2` specific spatialite issues
       * `linux Bash-Script`
          * ['Bash Script to call Sql-Script'] (RL2_SQL_SCRIPT_BASH)
       * `windows Command-Script`
-         * **no idea how this should be done**
-            * sample needed
+         * **no idea how this should be properly done**
+            * ['possible Command Script to call Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
       * `Sql-Scripts`
             * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
 
