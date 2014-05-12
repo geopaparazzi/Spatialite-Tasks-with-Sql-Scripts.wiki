@@ -80,14 +80,26 @@ SELECT RL2_LoadRasterFromWMS
   -- coverageName = Table-Name
  'toscana.1830', 
   -- sectionName
+  '',
   -- getMapUrl 
+  '',
   -- boundingBox
+  BuildMBR
+  ( -- minx="545379" miny="4.67315e+06" maxx="776461" maxy="4.92794e+06"/>
+   545379,4673150,776461,4927940,25832
+  ),
   -- wmsVersion 
+  '',
   -- wmsLayerName
+  '',
   -- wmsLayerStyle
+  '',
   -- wmsImageFormat 
+  '',
   -- wmsHorzPixelResolution
+  0.0,
   -- wmsVertPixelResolution
+  0.0
 );
 ---
 -- Importing: 1880.Berlin_Stadteilgrenzen.14500.3068.tif
