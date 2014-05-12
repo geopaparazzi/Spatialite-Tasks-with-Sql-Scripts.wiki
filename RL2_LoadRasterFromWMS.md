@@ -74,12 +74,21 @@ SET
 WHERE coverage_name='toscana.1830';
 --
 SELECT DateTime('now'),'with WEBP compression [tif=271.0.MB, db=19.9 MB]';
-SELECT RL2_LoadRaster
+RL2_LoadRasterFromWMS 
+( coverageName String , sectionName String , getMapUrl String , boundingBox BLOB-Geometry , wmsVersion String , wmsLayerName String , wmsLayerStyle String , wmsImageFormat String , wmsHorzPixelResolution Double , wmsVertPixelResolution Double , opaque Integer , swapXY Integer , proxy String , transaction Integer ) : Integer
+SELECT RL2_LoadRasterFromWMS
 (
   -- coverageName = Table-Name
- 'berlin_stadtteilgrenzen.1880', 
-  -- image input-file
- '1880.Berlin_Stadteilgrenzen.14500.3068.tif'
+ 'toscana.1830', 
+  -- sectionName
+  -- getMapUrl 
+  -- boundingBox
+  -- wmsVersion 
+  -- wmsLayerName
+  -- wmsLayerStyle
+  -- wmsImageFormat 
+  -- wmsHorzPixelResolution
+  -- wmsVertPixelResolution
 );
 ---
 -- Importing: 1880.Berlin_Stadteilgrenzen.14500.3068.tif
