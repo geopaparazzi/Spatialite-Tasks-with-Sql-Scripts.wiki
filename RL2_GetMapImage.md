@@ -2,6 +2,8 @@ How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segme
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
+[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+
 ---
 
 Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]] 
