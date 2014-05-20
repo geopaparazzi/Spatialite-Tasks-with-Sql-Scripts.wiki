@@ -42,7 +42,7 @@ INSERT INTO views_geometry_columns
    * `'Geometry'` must be `'geometry'`
 * `read_only` is a **mandatory** parameter
    * `0` = read only ; `1` = writable 
-      * **never** assume, that by **only** setting `0` that the `view` will be writable 
+      * **never** assume, that by **only** setting `1` that the `view` will be writable 
         * without the `triggers` added, it will remain `read only` 
 
 * `triggers` based on `RW Enabled Main Table` 
@@ -139,7 +139,7 @@ Never having written a `trigger` before, I looked closely at the syntax
 ---
 * a nice `feature addition for spatialite` would be:
    * when an `INSERT` in the table `views_geometry_columns` is being done and
-      * `read_only` = 0
+      * `read_only` = 1
          * that the 3 triggers would be created **automatically**
    * this would simplify sql-script creations
 
