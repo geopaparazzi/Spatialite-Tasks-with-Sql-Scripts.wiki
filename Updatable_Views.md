@@ -41,7 +41,7 @@ INSERT INTO views_geometry_columns
 * all fields **MUST** be `LOWERCASE` (please don't ask me why)
    * `'Geometry'` must be `'geometry'`
 * `read_only` is a **mandatory** parameter
-   * `0` = writable ; `1` = read only
+   * `0` = read only ; `1` = writable 
       * **never** assume, that by **only** setting `0` that the `view` will be writable 
         * without the `triggers` added, it will remain `read only` 
 
