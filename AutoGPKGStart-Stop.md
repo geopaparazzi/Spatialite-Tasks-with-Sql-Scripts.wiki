@@ -21,8 +21,11 @@ Original Documentation [[`SQL functions implementing OGC GeoPackage compatibilit
 SELECT AutoGPKGStart();
 ```
 
-* for Revision 10 GeoPackages
-  * returns 1
+* sample `20140101.world_Haiti.gpkg`
+  * a valid R10 GeoPackage 
+     * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) return `1`
+        * 1 `features` [Geometry] table `geonames`
+        * 1 `tiles` [Raster] table `fromosm_tiles`
 
      
 ---
