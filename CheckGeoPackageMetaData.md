@@ -6,7 +6,7 @@ Checking for valid GeoPackage metadata
 
 ---
 
-Original Documentation [[`GeoPackage SQL functions - reference list)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p16gpkg]] 
+Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p16gpkg]] 
 
    * CheckGeoPackageMetaData( void ) : Integer
 
