@@ -31,7 +31,26 @@ from ' spatialite-users' forum: [[`GeoPackage (GPKG) support in 4.2.0`|https://g
 
 
 ---
-
+**Note**:
+* **2014-05-23** (2 days after the release of the 'release candidate 1' of spatialite 4.2.0)
+   * a `GeoPackage` cannot be used in `geopaparazzi`
+      * due to a missing `SpatialIndex` that `geopaparazzi` relies on for rendering
+      * the `VirtualGPKG wrapper`
+         * offers a transparent use of spatialite specific Geometries for
+            * `SELECT,UPDATE and DELETE` commands
+         * but **not** the QUERY of the `GeoPackage`-SpatialIndex
+            * this may change with time, but at the moment it is **not** possible 
+   * I propose the following:
+      * implementation of
+         * ['AutoGPKGStart / AutoGPKGStop'] (AutoGPKGStart-Stop)
+         * ['gpkgAddSpatialIndex'] (gpkgAddSpatialIndex)
+            * in `DaoSpatialite` which would be used in
+               * `DaoSpatialite.getGeoPackageMap_R10`
+                  * which would return a result to `SpatialiteDatabaseHandler`
+                     * conforming to a `SpatialVectorTable`
+      * if agreed to:
+         * I would implement this now and submit it as a part of the
+            * branch `spatialite_views` pull request
 
 
 ---
