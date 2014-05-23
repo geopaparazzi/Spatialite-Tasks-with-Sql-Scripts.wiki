@@ -31,7 +31,7 @@ SELECT ST_Collect(geometry) FROM vgpkg_geonames;
 * the 4 commands return the same spatialite Geometry result
   * `MULTIPOINT` with 15721 POINTS (sz=330189)
 
- ![spatialite-gui CastAutomagic_Haiti](images/GeoPackage/220140523.CastAutomagic_Haiti.png)
+ ![spatialite-gui CastAutomagic_Haiti](images/GeoPackage/20140523.CastAutomagic_Haiti.png)
 
      
 ---
