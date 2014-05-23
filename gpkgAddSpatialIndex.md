@@ -32,7 +32,7 @@ SELECT gpkgAddSpatialIndex('geonames','geometry');
 'geonames' 'geometry' 'gpkg_rtree_index' 'GeoPackage 1.0 Specification Annex L' 'write-only'`
 ```
 
-* 4 `rtree_geonames_*` have been created
+* 4 `rtree_geonames_*` **VIRTUAL TABLE**'s have been created
      
 ---
 
