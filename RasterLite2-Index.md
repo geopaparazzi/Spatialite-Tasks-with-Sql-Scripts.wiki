@@ -42,6 +42,6 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 
-2014-05-07: Mark Johnson, Berlin Germany
+2014-05-23: Mark Johnson, Berlin Germany
 
 ---
