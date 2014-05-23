@@ -18,6 +18,7 @@ This is a collection of `GeoPackage` specific spatialite issues
 * `Commands`:
    * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData)
    * ['AutoGPKGStart / AutoGPKGStop'] (AutoGPKGStart-Stop)
+   * ['GeomFromGPB / CastAutomagic'] (GeomFromGPB-CastAutomagic)
 
 <a name="GEOPACKAGE_QUERY"/>
 * `Database reading with Geopaparazzi`:
