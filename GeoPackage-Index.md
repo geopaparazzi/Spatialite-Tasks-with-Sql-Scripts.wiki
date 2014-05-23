@@ -22,6 +22,8 @@ from ' spatialite-users' forum: [[`GeoPackage (GPKG) support in 4.2.0`|https://g
    * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData)
    * ['AutoGPKGStart / AutoGPKGStop'] (AutoGPKGStart-Stop)
    * ['GeomFromGPB / CastAutomagic'] (GeomFromGPB-CastAutomagic)
+   * ['gpkgAddSpatialIndex'] (gpkgAddSpatialIndex)
+
 
 <a name="GEOPACKAGE_QUERY"/>
 * `Database reading with Geopaparazzi`:
