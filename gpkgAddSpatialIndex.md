@@ -33,8 +33,11 @@ SELECT gpkgAddSpatialIndex('geonames','geometry');
 ```
 
 * 4 `rtree_geonames_*` **VIRTUAL TABLE**'s have been created
+   * `rtree_geonames_geometry`
+      * is empty
 
 * `INSERT,DELETE,UPDATE` **triggers**'s have been added to `geonames`
+   * for `rtree_geonames_geometry`
      
 ---
 
