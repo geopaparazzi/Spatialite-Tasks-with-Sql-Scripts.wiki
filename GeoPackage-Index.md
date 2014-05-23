@@ -20,7 +20,7 @@ This is a collection of `RasterLite2` specific spatialite issues
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
 <a name="GEOPACKAGE_QUERY"/>
-* `Database creation and filling with Sql-Scripts`:
+* `Database reading with Geopaparazzi`:
    * [--> 'List of Geopaparazzi Specific GeoPackage Queries'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific) 
 
 
