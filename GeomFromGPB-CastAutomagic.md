@@ -21,7 +21,9 @@ Original Documentation [[`SQL functions implementing OGC GeoPackage compatibilit
 * sample `20140101.world_Haiti.gpkg`
   * a valid R10 GeoPackage 
      * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) returns `1`
+        * 1 `features` [**Geometry**] table called `geonames`
      * ['AutoGPKGStart'] (AutoGPKGStart-Stop) returns `1`
+        * `1` new table called `vgpkg_geonames` now exists
 
 ```sql
 SELECT ST_Collect(GeomFromGPB(geometry)) FROM geonames;
