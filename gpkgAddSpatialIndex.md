@@ -28,8 +28,9 @@ SELECT gpkgAddSpatialIndex('geonames','geometry');
 
 * `gpkg_extensions`
    * now has 1 entry
-      * `'geonames' 'geometry' 'gpkg_rtree_index' 'GeoPackage 1.0 Specification Annex L' 'write-only'`
-
+```sql
+'geonames' 'geometry' 'gpkg_rtree_index' 'GeoPackage 1.0 Specification Annex L' 'write-only'`
+```
 
      
 ---
