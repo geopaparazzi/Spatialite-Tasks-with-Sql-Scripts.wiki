@@ -11,7 +11,6 @@ Original Documentation [[`SQL functions implementing OGC GeoPackage compatibilit
    * AutoGPKGStart( void ) : Integer
    * AutoGPKGStop( void ) : Integer
 
-
 ---
 
 * This function will inspect the DB layout, then automatically creating/refreshing a VirtualGPKG wrapper for each GPKG geometry table
@@ -30,6 +29,7 @@ SELECT AutoGPKGStart();
    * a new table called `vgpkg_geonames` now exists
       * the `chow CREATE statement` shows:
          * `CREATE VIRTUAL TABLE "vgpkg_geonames" USING VirtualGPKG("geonames")`
+
 --
 * when viewing the Geometry field with `BLOB explore`
    * `geonames`: shows `BLOB sz=?? UNKNOWN type`
