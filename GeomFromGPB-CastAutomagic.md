@@ -21,6 +21,7 @@ Original Documentation [[`SQL functions implementing OGC GeoPackage compatibilit
 * sample `20140101.world_Haiti.gpkg`
   * a valid R10 GeoPackage 
      * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) returns `1`
+     * ['AutoGPKGStart'] (AutoGPKGStart-Stop) returns `1`
 
 ```sql
 SELECT ST_Collect(GeomFromGPB(geometry)) FROM geonames;
@@ -28,7 +29,7 @@ SELECT ST_Collect(CastAutomagic(geometry)) FROM geonames;
 SELECT ST_Collect(CastAutomagic(geometry)) FROM vgpkg_geonames;
 SELECT ST_Collect(geometry) FROM vgpkg_geonames;
 ```
-* the 4 commands return the same spatialite Geometry result
+* all 4 commands return the same spatialite Geometry result
   * `MULTIPOINT` with 15721 POINTS (sz=330189)
 
  ![spatialite-gui CastAutomagic_Haiti](images/GeoPackage/20140523.CastAutomagic_Haiti.png)
