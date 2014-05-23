@@ -74,7 +74,7 @@ Most of these sample are based on experiences during an ongoing project
             * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
             * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
 <a name="GEOPACKAGE_QUERY"/>
-         * [for GeoPackage R10 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R10--geopaparazzi-specific)
+         * [for GeoPackage R10 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
             * [GEOPACKAGE_QUERY_EXTENT_VALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R10)
             * [GEOPACKAGE_QUERY_EXTENT_INVALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R10)
             * [GEOPACKAGE_QUERY_EXTENT_LIST_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R10)
