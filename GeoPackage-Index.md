@@ -14,7 +14,7 @@ This is a collection of `GeoPackage` specific spatialite issues
 [--> 'Index Page for RasterLite2'] (RasterLite2-Index)
 
 --
-[[`GeoPackage (GPKG) support in 4.2.0`|https://groups.google.com/forum/#!topic/spatialite-users/D0MV4Z3k0-E]] 
+from ' spatialite-users' forum: [[`GeoPackage (GPKG) support in 4.2.0`|https://groups.google.com/forum/#!topic/spatialite-users/D0MV4Z3k0-E]] 
 
 ---
 <a name="commands"/>
