@@ -23,6 +23,8 @@ Most of these sample are based on experiences during an ongoing project
    * [['MakeLine (without 'ST_')'|MakeLine]]
    * [['ST_SetPoint'|ST_SetPoint]]
    * [['ST_SplitLeft and ST_SplitRight'|ST_SplitLeft--Right]]
+   * [['CreateSpatialIndex'|CreateSpatialIndex]]
+
 
 ---
 <a name="themes"/>
