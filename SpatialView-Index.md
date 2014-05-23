@@ -9,6 +9,10 @@ This is a collection of `SpatialView` specific spatialite issues
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
+[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+
+[--> 'Index Page for GeoPackage'] (GeoPackage-Index)
+
 ---
 ['What is a 'SpatialView' and what it is not] (SpatialView-Introduction)
 
@@ -24,6 +28,6 @@ This is a collection of `SpatialView` specific spatialite issues
 
 ---
 
-2014-04-24: Mark Johnson, Berlin Germany
+2014-05-23: Mark Johnson, Berlin Germany
 
 ---
