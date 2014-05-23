@@ -30,6 +30,12 @@ SELECT AutoGPKGStart();
    * a new table called `vgpkg_geonames` now exists
       * the `chow CREATE statement` shows:
          * `CREATE VIRTUAL TABLE "vgpkg_geonames" USING VirtualGPKG("geonames")`
+--
+* when viewing the Geometry field with `BLOB explore`
+   * `geonames`: shows `BLOB sz=?? UNKNOWN type`
+      * a Geometry in the gpkg-format
+   * `vgpkg_geonames`: shows `BLOB sz=?? GEOMETRY`
+      * a Geometry in the spatialite-format
 
 
      
