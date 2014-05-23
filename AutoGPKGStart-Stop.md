@@ -39,7 +39,7 @@ SELECT AutoGPKGStart();
          * ['GeomFromGPB'] (GeomFromGPB-CastAutomagic)
             * will `not` be needed to retrieve these Geometries
 
-
+**Note**: at this point there is **no** (Spatialite-specific) `SpatialIndex`
      
 ---
 
