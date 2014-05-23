@@ -27,7 +27,7 @@ SELECT AutoGPKGStart();
 * returns `1`
    * 1 `features` [**Geometry**] table found
    * a new table called `vgpkg_geonames` now exists
-      * the `chow CREATE statement` shows:
+      * the `show CREATE statement` shows:
          * `CREATE VIRTUAL TABLE "vgpkg_geonames" USING VirtualGPKG("geonames")`
 
 --
@@ -36,6 +36,8 @@ SELECT AutoGPKGStart();
       * a Geometry in the gpkg-format
    * `vgpkg_geonames`: shows `BLOB sz=?? GEOMETRY`
       * a Geometry in the spatialite-format
+         * ['GeomFromGPB'] (GeomFromGPB-CastAutomagic)
+            * will `not` be needed to retrieve these Geometries
 
 
      
