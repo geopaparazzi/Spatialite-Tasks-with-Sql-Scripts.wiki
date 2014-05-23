@@ -27,6 +27,7 @@ SELECT AutoGPKGStart();
 ```
 * returns `1`
    * 1 `features` [**Geometry**] table found
+   * a new table called `vgpkg_geonames` now exists
 
 
      
