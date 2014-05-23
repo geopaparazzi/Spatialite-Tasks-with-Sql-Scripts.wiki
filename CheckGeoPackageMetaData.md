@@ -18,7 +18,7 @@ Original Documentation [[`GeoPackage SQL functions - reference list)`|http://www
 
 ```sql
 SELECT CheckGeoPackageMetaData();
----
+```
 
 * for Revision 10 GeoPackages
   * returns 1
