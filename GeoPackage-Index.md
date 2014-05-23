@@ -1,4 +1,4 @@
-This is a collection of `RasterLite2` specific spatialite issues
+This is a collection of `GeoPackage` specific spatialite issues
 * which will, very soon, be supported by `geopaparazzi`
 
 [--> 'List of Sql-Commands'] (Home#commands) 
@@ -16,7 +16,7 @@ This is a collection of `RasterLite2` specific spatialite issues
 ---
 <a name="commands"/>
 * `Commands`:
-   * ['RL2_GetMapImage'] (RL2_GetMapImage)
+   * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData)
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
 <a name="GEOPACKAGE_QUERY"/>
