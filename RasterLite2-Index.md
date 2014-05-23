@@ -9,12 +9,26 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
-[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+[--> 'Index Page for SpatialView'] (SpatialView-Index)
+
+[--> 'Index Page for GeoPackage'] (GeoPackage-Index)
 
 ---
 <a name="commands"/>
 * `Commands`:
-   * [['RL2_GetMapImage'|RL2_GetMapImage]]
+   * ['RL2_GetMapImage'] (RL2_GetMapImage)
+   * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
+
+<a name="database_creation"/>
+* `Database creation and filling with Sql-Scripts`:
+   * with `SPATIALITE_SECURITY=relaxed` 
+      * `linux Bash-Script`
+         * ['Bash Script to call a Sql-Script'] (RL2_SQL_SCRIPT_BASH)
+      * `windows Command-Script`
+         * ['possible Command Script to call a Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
+            * **I have no idea if this is the correct way to do this**
+      * `Sql-Scripts`
+            * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
 
 ---
 
@@ -28,6 +42,6 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 
-2014-05-07: Mark Johnson, Berlin Germany
+2014-05-23: Mark Johnson, Berlin Germany
 
 ---

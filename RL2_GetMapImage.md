@@ -1,6 +1,8 @@
-How ST_SplitLeft and ST_SplitRight can be used together to resolve missing segments
+Loading a RasterLite2 Image from a Geo-Referenced File
 
 [--> 'List of Sql-Commands'] (Home#commands) 
+
+[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
 
 ---
 
@@ -31,7 +33,11 @@ SELECT 'Brandenburger Tor Zoom 18',
    )
   ,3068
   )
-  ,256,256,'default','image/jpeg'
+  -- image width,height
+  256,256,
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
  );
 --OR simplified as
 SELECT 
@@ -47,32 +53,94 @@ SELECT
    ),
    3068
   ),
-  256,256,'default','image/jpeg','#ffffff',0,80,1
+  -- image width,height
+  256,256,
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
+  -- background
+  '#ffffff',
+  -- transparent
+  0,
+  -- jpeg quality
+  80,
+  -- 1 = adapt image width,height if needed
+  1
  );
 ```
 * ![18_140813_85975.osm](images/RasterLite2/20140511.18_140813_85975.osm.jpg)
+   * the time needed in spatialite_gui
+      * `0.030 seconds`
+
+--
+   * as `Geometry`
+     * the Geometry of the Stadtteil Alt-Cölln will be used
+        * to define the area to retrieve    
+
+
+```sql
+SELECT 'Alt-Cölln',
+ RL2_GetMapImage
+ (
+  "berlin_stadtteilgrenzen.1880",
+  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Cölln'),
+  -- image width,height
+  2000,2000,
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
+  -- background
+  '#ffffff',
+  -- transparent
+  0,
+  -- jpeg quality
+  80,
+  -- 1 = adapt image width,height if needed
+  1
+ );
+```
+
+* ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
+   * the time needed in spatialite_gui
+      * `0.470 seconds`
 
 --
    * as `Random area`
       *  this is the `geopaparazzi` command to retrieve the active geometries of that area
-         * at Zoom-Level 18
+         * at Zoom-Level 18 and further down Zoom 14
          * the query is against a `SpatialView` 
 
 ```sql
 getGeometryIteratorInBounds query[
-SELECT ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),name 
-FROM ortsteile_1912 
+SELECT
+ -- geometry for JTS Topology Suite Library 
+ ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),
+ -- label if active
+ name 
+FROM 
+ -- table/viewname
+ ortsteile_1912 
 WHERE 
 ST_Intersects
 (
- soldner_linestring,ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)) = 1 AND 
+ soldner_linestring,
+ ST_Transform
+ (
+  BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
+ ) = 1 AND 
  id_geometry IN 
  (
   SELECT id_geometry 
   FROM Spatialindex 
   WHERE 
-   f_table_name ='ortsteile_1912' AND f_geometry_column = 'soldner_linestring' AND 
-   search_frame = ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
+   f_table_name ='ortsteile_1912' AND 
+   f_geometry_column = 'soldner_linestring' AND 
+   search_frame = 
+   ST_Transform
+   (
+    BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),
+    3068
+   )
   );
 ]
 ```
@@ -84,30 +152,30 @@ SELECT 'Brandenburger Tor Zoom 18',
  (
   "berlin_stadtteilgrenzen.1880",
   ST_Transform(BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068),
-  1200,1760,'default','image/jpeg'
+  -- image width,height
+  1200,1760
+  'default',
+  -- image-type jpeg
+  'image/jpeg',
+  -- background
+  '#ffffff',
+  -- transparent
+  0,
+  -- jpeg quality
+  80,
+  -- 1 = adapt image width,height if needed
+  1
  );
 ```
 * ![Brandenburger_Tor_Zoom_18](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_18.jpg)
+   * the time needed in spatialite_gui
+      * `0.170 seconds`
 
---
-   * as `Geometry`
-     * the Geometry of the Stadtteil Alt-Cölln will be used
-        * to define the area to retrieve    
+* and at Zoom level 14
+   * this took the longest to create in spatialite_gui
+      * `1.270 seconds`
 
-
-```sql
-SELECT 'Alt-Berlin',
- RL2_GetMapImage
- (
-  "berlin_stadtteilgrenzen.1880",
-  (SELECT Extent(soldner_linestring) FROM ortsteile_1912 WHERE name='Alt-Berlin'),
-  2000,2000,'default','image/jpeg','#ffffff',0,80,1
- );
-```
-
-* ![Stadtteil Alt-Cölln](images/RasterLite2/20140511.berlin_stadtteilgrenzen.1880.Alt_Coelln.jpg)
-
-
+* ![Brandenburger_Tor_Zoom_14](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_14.jpg)
      
 ---
 

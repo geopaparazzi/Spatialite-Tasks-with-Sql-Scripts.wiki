@@ -37,6 +37,8 @@ Most of these sample are based on experiences during an ongoing project
    * [['Index Page for SpatialView'|SpatialView-Index]]
 * `RasterLite2 Themes`:
    * [['Index Page for RasterLite2'|RasterLite2-Index]]
+* `GeoPackage Themes (R10)`:
+   * [['Index Page for GeoPackage'|GeoPackage-Index]]
 
 ---
 <a name="database-designing"/>
@@ -71,7 +73,8 @@ Most of these sample are based on experiences during an ongoing project
             * [RASTER_COVERAGES_QUERY_EXTENT_VALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_VALID_V42)
             * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
             * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
-         * [for GeoPackage R9 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R09--geopaparazzi-specific)
+<a name="GEOPACKAGE_QUERY"/>
+         * [for GeoPackage R10 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
             * [GEOPACKAGE_QUERY_EXTENT_VALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R10)
             * [GEOPACKAGE_QUERY_EXTENT_INVALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R10)
             * [GEOPACKAGE_QUERY_EXTENT_LIST_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R10)
@@ -80,6 +83,6 @@ Most of these sample are based on experiences during an ongoing project
 
 
 ---
-2014-05-09: Mark Johnson, Berlin Germany
+2014-05-23: Mark Johnson, Berlin Germany
 
 ---

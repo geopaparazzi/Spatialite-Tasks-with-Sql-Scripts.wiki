@@ -32,6 +32,8 @@ ogr2ogr -s_srs EPSG:3068 -t_srs EPSG:3068 -f GPKG
 
 [--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
 
+[<-- 'Index Page for GeoPackage'] (GeoPackage-Index)
+
 ---
 
 There are 3 categories:
@@ -46,7 +48,7 @@ There are 3 categories:
 ---
 
 <a name="valid-geopackage_R10"/>
-* for GeoPackage R9 with a valid `geopackage_contents` table
+* for GeoPackage R10 with a valid `geopackage_contents` table
 <a name="GEOPACKAGE_QUERY_EXTENT_VALID_R10"/>
    * **GEOPACKAGE_QUERY_EXTENT_VALID_R10**
       * this query will only return ***valid*** records
@@ -425,6 +427,6 @@ This will return the first 2 fields above:
 
 ---
 
-2014-05-10: Mark Johnson, Berlin Germany
+2014-05-23: Mark Johnson, Berlin Germany
 
 ---
