@@ -17,15 +17,17 @@ Original Documentation [[`SQL functions implementing OGC GeoPackage compatibilit
 * This function will inspect the DB layout, then automatically creating/refreshing a VirtualGPKG wrapper for each GPKG geometry table
   * returns **amount** of tables effected
 
-```sql
-SELECT AutoGPKGStart();
-```
-
 * sample `20140101.world_Haiti.gpkg`
   * a valid R10 GeoPackage 
      * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) returns `1`
         * 1 `features` [**Geometry**] table called `geonames`
         * 1 `tiles` [Raster] table called `fromosm_tiles`
+```sql
+SELECT AutoGPKGStart();
+```
+* returns `1`
+   * 1 `features` [**Geometry**] table found
+
 
      
 ---
