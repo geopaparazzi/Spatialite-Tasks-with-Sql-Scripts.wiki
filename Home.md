@@ -37,6 +37,8 @@ Most of these sample are based on experiences during an ongoing project
    * [['Index Page for SpatialView'|SpatialView-Index]]
 * `RasterLite2 Themes`:
    * [['Index Page for RasterLite2'|RasterLite2-Index]]
+* `GeoPackage Themes (R10)`:
+   * [['Index Page for GeoPackage'|GeoPackage-Index]]
 
 ---
 <a name="database-designing"/>
@@ -80,6 +82,6 @@ Most of these sample are based on experiences during an ongoing project
 
 
 ---
-2014-05-09: Mark Johnson, Berlin Germany
+2014-05-23: Mark Johnson, Berlin Germany
 
 ---
