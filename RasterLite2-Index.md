@@ -9,7 +9,9 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 [--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
 
-[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+[--> 'Index Page for SpatialView'] (SpatialView-Index)
+
+[--> 'Index Page for GeoPackage'] (GeoPackage-Index)
 
 ---
 <a name="commands"/>
