@@ -8,7 +8,7 @@ Original Documentation [[`SQL functions for Spatial-MetaData and Spatial-Index h
    * CreateSpatialIndex( table String , column String ) : Integer
       * a return value of 1 for TRUE or 0 for FALSE
          * -1 will be returned if any physical column named "rowid" (caseless) 
-            * (is) shadowing the real ROWID is (has been) detected.
+            * shadowing the real ROWID is (has been) detected.
 
 ```sql
 SELECT CreateSpatialIndex('vgpkg_geonames','geometry');
