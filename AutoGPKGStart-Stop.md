@@ -23,9 +23,9 @@ SELECT AutoGPKGStart();
 
 * sample `20140101.world_Haiti.gpkg`
   * a valid R10 GeoPackage 
-     * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) return `1`
-        * 1 `features` [Geometry] table `geonames`
-        * 1 `tiles` [Raster] table `fromosm_tiles`
+     * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) returns `1`
+        * 1 `features` [**Geometry**] table called `geonames`
+        * 1 `tiles` [Raster] table called `fromosm_tiles`
 
      
 ---
