@@ -19,26 +19,14 @@ This is a collection of `RasterLite2` specific spatialite issues
    * ['RL2_GetMapImage'] (RL2_GetMapImage)
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
-<a name="database_creation"/>
+<a name="GEOPACKAGE_QUERY"/>
 * `Database creation and filling with Sql-Scripts`:
-   * with `SPATIALITE_SECURITY=relaxed` 
-      * `linux Bash-Script`
-         * ['Bash Script to call a Sql-Script'] (RL2_SQL_SCRIPT_BASH)
-      * `windows Command-Script`
-         * ['possible Command Script to call a Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
-            * **I have no idea if this is the correct way to do this**
-      * `Sql-Scripts`
-            * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
+   * [--> 'List of Geopaparazzi Specific GeoPackage Queries'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific) 
+
 
 ---
 
-* this is an image of a collection of historical Berlin Maps around 1910 with
-   * District (Stadtteile) borders of 1912
-      * thin red lines
-   * District (Ortsteile) borders of 1920 after the founding of `Greater Berlin` 1920-10-01
-      * thick red lines
 
- ![view segments_umgebung_1912,1920](images/20140421.SpatialViews.Berlin_1912_1920.png)
 
 ---
 
