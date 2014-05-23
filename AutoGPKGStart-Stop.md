@@ -40,6 +40,9 @@ SELECT AutoGPKGStart();
             * will `not` be needed to retrieve these Geometries
 
 **Note**: at this point there is **no** (Spatialite-specific) `SpatialIndex`
+* [['CreateSpatialIndex'|CreateSpatialIndex]] 
+   * will `fail` in a `GeoPackage`
+      * due to the spatialite-specific missing `geometry_columns` TABLE
      
 ---
 
