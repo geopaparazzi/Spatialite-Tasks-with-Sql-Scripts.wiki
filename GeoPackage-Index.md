@@ -17,7 +17,7 @@ This is a collection of `GeoPackage` specific spatialite issues
 <a name="commands"/>
 * `Commands`:
    * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData)
-   * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
+   * ['AutoGPKGStart / AutoGPKGStop'] (AutoGPKGStart-Stop)
 
 <a name="GEOPACKAGE_QUERY"/>
 * `Database reading with Geopaparazzi`:
