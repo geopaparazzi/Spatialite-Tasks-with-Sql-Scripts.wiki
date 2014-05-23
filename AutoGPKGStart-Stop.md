@@ -28,6 +28,8 @@ SELECT AutoGPKGStart();
 * returns `1`
    * 1 `features` [**Geometry**] table found
    * a new table called `vgpkg_geonames` now exists
+      * the `chow CREATE statement` shows:
+         * `CREATE VIRTUAL TABLE "vgpkg_geonames" USING VirtualGPKG("geonames")`
 
 
      
