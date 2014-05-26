@@ -4,10 +4,10 @@ Determine if LINESTRINGs cross each other
 [--> 'List of Sql-Commands'] (Home#commands) 
 
 ---
-Original Documentation [[`spatialite 4.1.0 SQL functions that test spatial relationships]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p12]] 
+Original Documentation [[`Spatialite-Functions SQL functions that test spatial relationships]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12]] 
    * ST_Intersects( geom1 Geometry , geom2 Geometry ) : Integer
 
-Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14]] 
+Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14]] 
    * ST_Intersection( geom1 Geometry , geom2 Geometry ) : Geometry
 
 <a name="point"/>

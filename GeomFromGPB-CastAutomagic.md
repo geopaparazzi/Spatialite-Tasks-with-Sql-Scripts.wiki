@@ -6,7 +6,7 @@ Reading a GeoPackage Geometry
 
 ---
 
-Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p16gpkg]] 
+Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg]] 
 
    * GeomFromGPB( geom GPKG Blob Geometry ) : BLOB encoded geometry
       * This function will convert a GeoPackage format geometry blob into a SpatiaLite geometry blob.

@@ -3,14 +3,14 @@ Compare Geometries
 [--> 'List of Sql-Commands'] (Home#commands) 
 
 ---
-Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestring or Ring]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p12]] 
+Original Documentation [[`Spatialite-Functions SQL functions on type Curve [Linestring or Ring]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12]] 
    * ST_Equals( geom1 Geometry , geom2 Geometry ) : Integer 
 
-Original Documentation [[`spatialite 4.1.0 SQL functions that test spatial relationships`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p6]] 
+Original Documentation [[`Spatialite-Functions SQL functions that test spatial relationships`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6]] 
    * ST_IsClosed( c Curve ) : Integer 
    * ST_IsRing( c Curve ) : Integer
 
-Original Documentation [[`spatialite 4.1.0 SQL functions on type Geometry`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p4]] 
+Original Documentation [[`Spatialite-Functions SQL functions on type Geometry`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4]] 
    * ST_IsSimple( geom Geometry ) : Integer
 
 * `ST_IsRing` : is a combination of `ST_IsClosed` and `ST_IsSimple`

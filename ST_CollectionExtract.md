@@ -1,7 +1,7 @@
 [--> 'List of Sql-Commands'] (Home#commands) 
 
 ---
-Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
+Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b]] 
    * ST_CollectionExtract( geom Geometry , type Integer ) : Geometry
 
 * While using  [['ST_Intersection'|ST_Intersects,ST_Intersection]] I received a `GEOMETRYCOLLECTION`

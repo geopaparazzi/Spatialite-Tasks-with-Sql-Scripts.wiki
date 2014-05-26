@@ -4,10 +4,10 @@ create a POINT at the center of a LINESTRING
 [--> 'List of Sql-Commands'] (Home#commands) 
 
 ---
-Original Documentation [[`spatialite 4.1.0 SQL functions that implement spatial operators [GEOS advanced features]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p14b]] 
+Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators [GEOS advanced features]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b]] 
    * ST_Line_Substring( line Curve , start_fraction Double precision , end_fraction Double precision ) : Curve
 
-Original Documentation [[`spatialite 4.1.0 SQL functions on type Curve [Linestring or Ring]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p6]] 
+Original Documentation [[`Spatialite-Functions SQL functions on type Curve [Linestring or Ring]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6]] 
    * ST_EndPoint( c Curve ) : Point
    * ST_StartPoint( c Curve ) : Point
 

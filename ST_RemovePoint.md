@@ -1,6 +1,6 @@
 remove a POINT somewhere in a LINESTRING
 
-Original Documentation [[`spatialite 4.1.0 LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-4.1.0.html#p7]] 
+Original Documentation [[`Spatialite-Functions LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7]] 
    * ST_RemovePoint( line LineString , position Integer ) : Linestring
 
 Notes:
