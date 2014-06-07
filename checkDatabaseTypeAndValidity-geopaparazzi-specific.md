@@ -20,12 +20,15 @@ This meant that there could have been up to 5 queries per geometry
 
 Starting this the next version, where `SpatialViews` will also be supported
 * there will 1 query for correct geometries per **Database**
+   * [the query used for spatialite 4.0 Databases can be found here] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
 
 Yesterday [2014-06-06] sandro furieri  wrote:
 ```
 ... usually any sane minded Spatial DBMS is expected to
-contain tenths if not hundredths of different tables,...
+contain tenths if not hundredths of different tables, ...
 ```
+
+This should speed up the loading process in geopaparzzi enormously 
 
 ---
 
