@@ -86,12 +86,14 @@ Such attempts to `correct` this can slowup the starting of the Application
 
 --
 Of course the best thing to do is to check if your Database is valid
-* before coping it over 
+* before copying it over 
 * where possible
    * use the spatialite tools to convert to the present format
-      * `spatialite_convert`
-
-[the query used for spatialite 4.0 Databases can be found here] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+      * `spatialite_convert  --db-path database_name.db --version 4`
+         * this may fail with: (reported 2014-06-07)
+            * `register_virtual() error: "coord_dimension must be one of 2,3,4"`
+* [use this query to list the valid geometries] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+   * if they show up, then `geopaparazzi` will load this without any corrections
 
 
 ---
