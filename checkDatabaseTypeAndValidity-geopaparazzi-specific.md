@@ -8,6 +8,8 @@ For the planned next release of `geopaparazzi` [2014-06-07]
    * which will be updated to the final `4.2.0` when it released
 * repair/correction of faulty tables will be attempted
    * which with the `3.0.1` was **not** possible
+* correction of faulty min/max bounds after transformation from non-wsg84
+   * geometries were disappearing when moving the map around
 
 --
 <a name="geometry_collection"/>
