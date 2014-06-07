@@ -84,6 +84,15 @@ Why?
 Such attempts to `correct` this can slowup the starting of the Application
 * when OFF, the checking is skipped altogether 
 
+--
+Of course the best thing to do is to check if your Database is valid
+* before coping it over 
+* where possible
+   * use the spatialite tools to convert to the present format
+      * `spatialite_convert`
+
+[the query used for spatialite 4.0 Databases can be found here] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+
 
 ---
 
