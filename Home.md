@@ -50,6 +50,8 @@ Most of these sample are based on experiences during an ongoing project
 ---
 <a name="geopaparazzi-specific"/>
 * `geopaparazzi-specific`: 
+
+   * [['Changes in geopaparazzi spatialite support '|checkDatabaseTypeAndValidity-geopaparazzi-specific]]
    * [['Sql used to retrieve Spatialite Geometries'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific]]
       * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
           * these can be used in `spatialite_gui`
@@ -85,6 +87,6 @@ Most of these sample are based on experiences during an ongoing project
 
 
 ---
-2014-05-23: Mark Johnson, Berlin Germany
+2014-06-07: Mark Johnson, Berlin Germany
 
 ---
