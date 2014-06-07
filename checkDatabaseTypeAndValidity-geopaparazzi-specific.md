@@ -93,7 +93,7 @@ Of course the best thing to do is to check if your Database is valid
          * this may fail with: (reported 2014-06-07)
             * `register_virtual() error: "coord_dimension must be one of 2,3,4"`
 * [use this query to list the valid geometries] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
-   * if they show up, then `geopaparazzi` will load this without any corrections
+   * if they show up, then `geopaparazzi` will load this without any need for corrections
 
 
 ---
