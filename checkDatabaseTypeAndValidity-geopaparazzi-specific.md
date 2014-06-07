@@ -59,6 +59,32 @@ At the moment [2014-06-07]
 * the default value is `3` : ON
    * `geopaparazzi` will always try to repair faulty tables
 
+What has not yet been done 
+* is to add an Application preference
+   * `Spatialite Recovery Mode`
+      * default should be `VECTOR_LAYERS_QUERY_MODE=0` : OFF
+
+When should `Spatialite Recovery Mode` be used?
+* when a **new** Database has been added **and**
+   * the geometry does **not** show up
+
+When `Spatialite Recovery Mode` is ON
+* the Application must be restarted
+   * faulty entries will be **PERMANENTLY** corrected, where possible
+      * afterwhich `Spatialite Recovery Mode` **should** set to OFF
+         * this should be done by the Application automaticly
+
+Why?
+* if you have a table with more than 1 geometry
+   * the first has valid geometries
+   * the second has none (NULL) - for what every reason
+      * the correction logic will attempt to `correct` this after each start
+         * and will always fail
+
+Such attempts to `correct` this can slowup the starting of the Application
+* when OFF, the checking is skipped altogether 
+
+
 ---
 
 2014-06-07: Mark Johnson, Berlin Germany
