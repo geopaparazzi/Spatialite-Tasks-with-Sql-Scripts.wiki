@@ -58,23 +58,22 @@ For this a static variable has been introduced in `DaoSpatialite`
 * `VECTOR_LAYERS_QUERY_MODE`
 
 At the moment [2014-06-07]
-* the default value is `3` : ON
+* the default value is `3` : ON (0 being OFF)
    * `geopaparazzi` will always try to repair faulty tables
 
-What has not yet been done 
-* is to add an Application preference
-   * `Spatialite Recovery Mode`
-      * default should be `VECTOR_LAYERS_QUERY_MODE=0` : OFF
+In Application preference
+* a `Spatialite Preferences` as been added
+   * here is where `Spatialite Recovery Mode` can be set
 
 When should `Spatialite Recovery Mode` be used?
 * when a **new** Database has been added **and**
    * the geometry does **not** show up
 
-When `Spatialite Recovery Mode` is ON
+When `Spatialite Recovery Mode` is **ON**
 * the Application must be restarted
    * faulty entries will be **PERMANENTLY** corrected, where possible
-      * afterwhich `Spatialite Recovery Mode` **should** set to OFF
-         * this should be done by the Application automaticly
+      * afterwhich `Spatialite Recovery Mode` **will** set to OFF
+         * so do be worried, that after restarting, that is is again **OFF**
 
 Why?
 * if you have a table with more than 1 geometry
@@ -100,6 +99,6 @@ Of course the best thing to do is to check if your Database is valid
 
 ---
 
-2014-06-07: Mark Johnson, Berlin Germany
+2014-06-08: Mark Johnson, Berlin Germany
 
 ---
