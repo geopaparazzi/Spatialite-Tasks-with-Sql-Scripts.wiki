@@ -35,6 +35,8 @@ Most of these sample are based on experiences during an ongoing project
    * [['using a `:memory:` db in sql scripts'|using-a-memory-db-in-sql-scripts]] 
    * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]] 
       * with a sample for `MULTILINESTRING`s 
+   * [['using VirtualText to import csv files'|using-VirtualText-to-import-csv-files]] 
+      * with a sample for `MULTILINESTRING`s 
 * `SpatialView Themes`:
    * [['Index Page for SpatialView'|SpatialView-Index]]
 * `RasterLite2 Themes`:
