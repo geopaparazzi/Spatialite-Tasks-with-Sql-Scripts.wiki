@@ -23,7 +23,7 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
          * `NONE`
       * `field_separator` **optional**
          * `TAB` [default]
-         * `,`,`,`;`#` or any other character not used in the csv file
+         * `','`,`';'`;`'#'` or any other character not used in the csv file
 
 --
 **Note**
