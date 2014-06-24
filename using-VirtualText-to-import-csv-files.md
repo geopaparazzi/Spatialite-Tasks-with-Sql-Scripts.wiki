@@ -1,4 +1,4 @@
-[--> 'List of Sql-Commands'] (Home#commands) 
+[<-- 'List of Sql-Commands'] (Home#commands) 
 
 ---
 Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab files`|http://www.gaia-gis.it/spatialite-2.3.1/spatialite-tutorial-2.3.1.html#t7]] 
@@ -41,6 +41,24 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
                * which in my case has **csv_check** 
 
 ---
+**Sample Data** `plz_amt_import.csv`
+```csv
+source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
+"1873-03-25"#0#41644#"SW 1"#"Krausenstraße 42"#0#"SRID=3068;POINT(24657.16 20324.85)"#"csv_check"
+"1873-03-25"#0#42069#"C 2"#"Neue Schönhauser Straße 2"#277652#""#"csv_check"
+"1873-03-25"#0#42143#"N 3"#"Oranienburger Straße 35"#0#"SRID=3068;POINT(24197.82 22034.15)"#"csv_check"
+"1873-03-25"#0#16233#"N 4"#"Stettiner-Eisenbahnhof, Invalidenstraße 26"#0#"SRID=3068;POINT(23787.12 22751.90)"#"csv_check"
+"1873-03-25"#0#16233#"NW 5"#"Hamburger-Eisenbahnhof, Invalidenstraße 50-51"#0#"SRID=3068;POINT(22815.0 22373.5)"#"csv_check"
+"1873-03-25"#0#44804#"NW 6"#"Louisenstraße 22"#0#"SRID=3068;POINT(23336.54 21496.98)"#"csv_check"
+```
+
+* `id_street_nr`
+   * when `empty`
+      * field will be ignored
+   * when `0`
+      * `ewkt`
+         * will be used to set the `POINT`
+   * otherwise the value will be used as the `id` that contains a POINT
 
 ---
 2014-06-24: Mark Johnson, Berlin Germany
