@@ -1,12 +1,19 @@
-
 [--> 'List of Sql-Commands'] (Home#commands) 
 
 ---
 Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab files`|http://www.gaia-gis.it/spatialite-2.3.1/spatialite-tutorial-2.3.1.html#t7]] 
-   * USING VirtualText(text_file_pathname, charset_encoding, first_line_contains_column_names , [decimal_separator , text_separator, field_separator ] )
+   * USING VirtualText(text_file_pathname, charset_encoding, first_line_contains_column_names [, decimal_separator , text_separator, field_separator ] )
       * `text_file_pathname`
+         * in a sql-script, when called in the same directory as the source file
+            * no path is needed
+            * **however** when reading the table with `spatialite_gui`
+               * the application will fail
       * `charset_encoding`
+         * `CP1252` [default]
+         * `UTF-8` 
       * `first_line_contains_column_names`
+         * `0` no, first line will be treated as data
+         * `1` yes [default]
       * `decimal_separator` **optional**
       * `text_separator` **optional**
       * `field_separator` **optional**
