@@ -7,7 +7,7 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
          * in a sql-script, when called in the same directory as the source file
             * no path is needed
             * **however** when reading the table with `spatialite_gui`
-               * the application will fail
+               * the application will fail, this giving the full path is wise
       * `charset_encoding`
          * `CP1252` [default]
          * `UTF-8` 
@@ -15,8 +15,24 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
          * `0` no, first line will be treated as data
          * `1` yes [default]
       * `decimal_separator` **optional**
+         * `POINT` [default]
+         * `COMMA` 
       * `text_separator` **optional**
+         * `DOUBLEQUOTE` [default]
+         * `SINGLEQUOTE`
+         * `NONE`
       * `field_separator` **optional**
+         * `TAB` [default]
+         * `,`,`,`;`#` or any other character not used in the csv file
+
+--
+**Note**
+* when the command has been completed
+   * no data has been stored in the database
+   * the data **has** been read in
+      * so if any changes have been made in the original file
+         * `spatialite_gui` must be restarted to view the changes
+* you are not allowed to perform any `DELETE`, `INSERT` or `UPDATE` commands
 
 
 ---
