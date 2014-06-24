@@ -23,7 +23,7 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
          * `NONE`
       * `field_separator` **optional**
          * `TAB` [default]
-         * `','`,`';'`;`'#'` or any other character not used in the csv file
+         * `','`,`';'`,`'#'` or any other character not used in the csv file
 
 --
 **Note**
@@ -33,7 +33,14 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
       * so if any changes have been made in the original file
          * `spatialite_gui` must be restarted to view the changes
 * you are not allowed to perform any `DELETE`, `INSERT` or `UPDATE` commands
+* I always set the last field as a `csv_check`
+   * with the following (unix) command
+      * you can easily check if the data is complete:
+         * `cat plz_amt_import.csv | cut -d'#' -f8`
+            * assuming you have **8**  fields `-f8` will list the last field
+               * which in my case has **csv_check** 
 
+---
 
 ---
 2014-06-24: Mark Johnson, Berlin Germany
