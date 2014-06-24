@@ -52,11 +52,11 @@ source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
 "1873-03-25"#0#44804#"NW 6"#"Louisenstraße 22"#0#"SRID=3068;POINT(23336.54 21496.98)"#"csv_check"
 ```
 
-* `id_street_nr`
+* field: `id_street_nr`
    * when `empty`
       * field will be ignored
    * when `0`
-      * `ewkt`
+      * field: `ewkt`
          * will be used to set the `POINT`
    * otherwise the value will be used as the `id` that contains a POINT
 
