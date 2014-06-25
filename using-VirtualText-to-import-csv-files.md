@@ -43,13 +43,14 @@ Original Documentation [[`Performing SQL queries directly on CSV or TXT-tab file
 ---
 **Sample Data** `plz_amt_import.csv`
 ```sql
-source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
-"1873-03-25"#0#41644#"SW 1"#"Krausenstraße 42"#0#"SRID=3068;POINT(24657.16 20324.85)"#"csv_check"
-"1873-03-25"#0#42069#"C 2"#"Neue Schönhauser Straße 2"#277652#""#"csv_check"
-"1873-03-25"#0#42143#"N 3"#"Oranienburger Straße 35"#0#"SRID=3068;POINT(24197.82 22034.15)"#"csv_check"
-"1873-03-25"#0#16233#"N 4"#"Stettiner-Eisenbahnhof, Invalidenstraße 26"#0#"SRID=3068;POINT(23787.12 22751.90)"#"csv_check"
-"1873-03-25"#0#16233#"NW 5"#"Hamburger-Eisenbahnhof, Invalidenstraße 50-51"#0#"SRID=3068;POINT(22815.0 22373.5)"#"csv_check"
-"1873-03-25"#0#44804#"NW 6"#"Louisenstraße 22"#0#"SRID=3068;POINT(23336.54 21496.98)"#"csv_check"
+valid_since#valid_until#source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#41644#"SW 1"#"Krausenstraße 42"#0#"SRID=3068;POINT(24657.15999999999 20324.84999999999)"#"csv_check"
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#42069#"C 2"#"Neue Schönhauser Straße 2"#277652#"SRID=3068;POINT(25059.001 21988.31899999999)"#"csv_check"
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#42143#"N 3"#"Oranienburger Straße 35"#0#"SRID=3068;POINT(24197.81999999999 22034.15)"#"csv_check"
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#16233#"N 4"#"Stettiner-Eisenbahnhof, Invalidenstraße 26"#0#"SRID=3068;POINT(23787.11999999999 22751.9)"#"csv_check"
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#16233#"NW 5"#"Hamburger-Eisenbahnhof, Invalidenstraße 50-51"#0#"SRID=3068;POINT(22815 22373.49999999999)"#"csv_check"
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#44804#"NW 6"#"Louisenstraße 22"#0#"SRID=3068;POINT(23322.10077914505 21574.09856592983)"#"csv_check"
+"1862-05-15"#"1899-12-31"#"1873-03-25"#0#5881#"NW 7"#"Dorotheenstraße 71"#804203#"SRID=3068;POINT(23746.17599999999 21284.92099999999)"#"csv_check"
 ```
 
 * field: `id_street_nr`
@@ -75,37 +76,115 @@ SELECT DateTime('now'),'CREATEing VIRTUAL TABLE csv_import';
 -- [ SINGLEQUOTE | DOUBLEQUOTE | NONE]
 CREATE VIRTUAL TABLE csv_import USING VirtualText("/media/gb_1500/maps/geo_tiff/berlin_maps_db//build_berlin_data/create_db/plz_amt_import.csv",UTF-8,1,POINT, DOUBLEQUOTE,'#');
 ---
+CREATE TABLE berlin_postaemter_source
+(
+ id_admin INTEGER PRIMARY KEY,
+ date_source DATE DEFAULT '0001-01-01',
+ text TEXT,
+ notes TEXT DEFAULT '',
+ valid_since DATE DEFAULT '1851-05-01',
+ valid_until DATE DEFAULT '3000-01-01'
+);
+---
+INSERT INTO berlin_postaemter_source
+(
+ date_source,text,valid_since,valid_until
+)
+SELECT
+'1873-03-25'AS date_source,
+'Post-Karte von Berlin 1874 – Straube Verlag' AS text,
+'1873-03-25'AS valid_since,
+'1899-12-31'AS valid_until;
+---
+INSERT INTO berlin_postaemter_source
+(
+ date_source,text,valid_since,valid_until,notes
+)
+SELECT
+'1908-03-01'AS date_source,
+'Berliner Lokal-Anzeiger' AS text,
+'1900-01-01'AS valid_since,
+'1936-06-30'AS valid_until,
+'Karte 1907 http://www.blocksignal.de/krt/f.php?k=bl07';
+-- Stadtplan für Berlin und seine Vororte von 1907, 1:27300 - Alfred Mende
+-- http://collections.lib.uwm.edu/cdm/ref/collection/agdm/id/1304
+-- Grosser Verkehrs-Plan, Berlin und seine Vororte / entworfen und gezeichnet von Alfred Mende in Berlin, Geogr.-Lithogr.-Institut
+---
+INSERT INTO berlin_postaemter_source
+(
+ date_source,text,valid_since,valid_until
+)
+SELECT
+'1936-07-01'AS date_source,
+'Strassenverzeichnis von Berlin, 07.1936, Reichspostdirektion Berlin' AS text,
+'1936-07-01'AS valid_since,
+'1948-03-31'AS valid_until;
+--
+--
+INSERT INTO berlin_postaemter_source
+(
+ date_source,text,valid_since,valid_until,notes
+)
+SELECT
+'1948-04-01'AS date_source,
+'Amtliches Verzeichnis der Straßen von Groß-Ber­lin, Stand 1. April 1948, her­aus­ge­ge­ben von der Abt. Sta­ti­stik des Ma­gi­strats von Groß-Ber­lin' AS text,
+'1948-04-01'AS valid_since,
+'1957-05-31'AS valid_until, 
+'keine Postämteradressen';
+--
+INSERT INTO berlin_postaemter_source
+(
+ date_source,text,valid_since,valid_until,notes
+)
+SELECT
+'1957-06-01'AS date_source,
+'Amtliches Verzeichnis der Straßen von Groß-Ber­lin, Stand 1. Juni 1957, her­aus­ge­ge­ben von der Abt. Sta­ti­stik des Ma­gi­strats von Groß-Ber­lin' AS text,
+'1957-06-01'AS valid_since,
+'1957-12-31'AS valid_until,
+'http://www.blocksignal.de/indexg.php?w=pan, bestellt 2014-06-25' AS notes;
+--
+INSERT INTO berlin_postaemter_source
+(
+ date_source,text,valid_since,valid_until,notes
+)
+SELECT
+'1958-01-01'AS date_source,
+'Kaupert - Strassenführer von Berlin' AS text,
+'1958-01-01'AS valid_since,
+'1963-12-31'AS valid_until,
+'Postämter Berlin (West)';
+---
 SELECT DateTime('now'),'CREATEing TABLE berlin_postaemter';
 CREATE TABLE berlin_postaemter
 (
  id_admin INTEGER PRIMARY KEY,
+ date_source DATE DEFAULT '0001-01-01',
  id_plz INTEGER DEFAULT 0,
  plz_text TEXT,
  id_street INTEGER DEFAULT 0,
- address TEXT DEFAULT '3',
- notes TEXT DEFAULT '',
- -- 3=postleitzahl,4=stadt,9=bezirk/landgemeinden,10=ortsteil/stadtteil/gutsbezirke,11=streets,12=house
+ address TEXT DEFAULT '',
  valid_since DATE DEFAULT '1851-05-01',
  valid_until DATE DEFAULT '3000-01-01',
- date_source DATE DEFAULT '0001-01-01',
- id_street_nr INTEGER DEFAULT 0
+ notes TEXT DEFAULT '',
+ id_street_nr INTEGER DEFAULT 0,
+ ewkt TEXT DEFAULT ''
 );
 SELECT AddGeometryColumn('berlin_postaemter','soldner_center',3068,'POINT','XY');
 SELECT CreateSpatialIndex('berlin_postaemter','soldner_center');
 ---
--- source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
+-- valid_sine#valid_until#source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
 ---
 SELECT DateTime('now'),'INSERTing data from csv_import to berlin_postaemter';
 INSERT INTO berlin_postaemter
 (
  id_admin,id_plz,plz_text,id_street,
  address,id_street_nr,
- date_source,notes
+ date_source,notes,valid_since,valid_until
 )
 SELECT
  ROWID,id_plz,plz_text,id_street,
  plz_addr,id_street_nr,
- source_date,ewkt
+ source_date,ewkt,valid_since,valid_until
 FROM csv_import;
 ---
 SELECT DateTime('now'),'DROPing VIRTUAL TABLE csv_import';
@@ -141,12 +220,15 @@ DETACH DATABASE db_import;
 -- remove ewkt when valid
 UPDATE berlin_postaemter SET notes='' WHERE soldner_center IS NOT NULL;
 ---
+SELECT DateTime('now'),'CREATEing EWK for soldner_center postaemter';
+---
+UPDATE berlin_postaemter SET ewkt=AsEWKT(soldner_center) WHERE soldner_center IS NOT NULL;
+---
 SELECT DateTime('now'),'CREATEing Spatial-VIEW (writable) postaemter';
 ---
 CREATE VIEW postaemter AS
  SELECT 
-  id_admin,plz_text,address,notes,valid_since,valid_until,
-  date_source,soldner_center,id_plz,id_street,id_street_nr
+  id_admin,plz_text,address,notes,valid_since,valid_until,date_source,soldner_center,id_plz,id_street,id_street_nr,ewkt
  FROM berlin_postaemter
  WHERE
  (
@@ -157,6 +239,7 @@ CREATE VIEW postaemter AS
 INSERT INTO views_geometry_columns
  (view_name,view_geometry,view_rowid,f_table_name,f_geometry_column,read_only)
  VALUES ('postaemter','soldner_center','id_admin','berlin_postaemter','soldner_center',1);
+---
 ---
 SELECT DateTime('now'),'CREATEing Triggers for postaemter';
 CREATE TRIGGER vw_ins_postaemter
@@ -204,9 +287,15 @@ SELECT UpdateLayerStatistics('postaemter','soldner_center');
 ---
 SELECT DateTime('now'),'import_postaemter_csv.sql [finished]';
 ---
+-- sql to create plz_amt_import.csv from the database
+/*
+valid_since#valid_until#source_date#id_plz#id_street#plz_text#plz_addr#id_street_nr#ewkt#csv_check
+SELECT '"'||valid_since||'"#"'||valid_until||'"#"'||date_source||'"#'||id_plz||'#'||id_street||'#"'||plz_text||'"#"'||address||'"#'||id_street_nr||'#"'||ewkt||'"#"csv_check"' FROM berlin_postaemter;
+*/
+---
 ```
 
 ---
-2014-06-24: Mark Johnson, Berlin Germany
+2014-06-25: Mark Johnson, Berlin Germany
 
 ---
