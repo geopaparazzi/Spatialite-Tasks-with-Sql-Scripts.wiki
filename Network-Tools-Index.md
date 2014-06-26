@@ -29,11 +29,7 @@ Usage of Spatialite Network Tools
 
 ---
 
-* this is an image of a collection of historical Berlin Maps around 1910 with
-   * District (Stadtteile) borders of 1912
-      * thin red lines
-   * District (Ortsteile) borders of 1920 after the founding of `Greater Berlin` 1920-10-01
-      * thick red lines
+* Result of a Network-Query shown in QGIS
 
  ![Result of Network-Query shown in QGIS](images/osm_network/20140626.nollendorfstrasse_pariser_platz.png)
 
