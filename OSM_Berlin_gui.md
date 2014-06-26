@@ -74,8 +74,9 @@ SELECT * FROM berlin_nodes WHERE ((node_id=24493) OR (node_id=25259));
 ```
 ---
 * Query the network from `Nollendorfstraße` to `Pariser Platz`
+  * 46 rows fetched in 00:00:00.020 seconds
 
-```
+```sql
 SELECT * FROM berlin_net WHERE NodeFrom = 24493 AND NodeTo = 30363;
 
 Dijkstra  NULL  24493  30363  230.368947  BLOB sz=1760 GEOMETRY  NULL
