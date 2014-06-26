@@ -54,7 +54,7 @@ spatialite_osm_net -o archives/berlin-latest.osm -d berlin.sqlite -T berlin -m
             * sql: `CREATE TABLE "berlin_net_data" (Id INTEGER PRIMARY KEY, NetworkData BLOB NOT NULL)`
 
 ---
-
+To test the network functionality, we look for valid node numbers:
 
 ```sql
 SELECT * FROM berlin WHERE name='Nollendorfstraße';
