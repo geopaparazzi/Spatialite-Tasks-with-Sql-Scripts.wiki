@@ -25,7 +25,8 @@ Usage of Spatialite Network Tools
       * `spatialite_osm_net`
          * ['creating a spatialite database from using spatialite_gui'] (OSM_Berlin_gui)
       * `Sql-Scripts`
-         * ['creating a spatialite database from using spatialite_gui'] (OSM_Berlin_sql)
+         * ['creating a spatialite database from using spatialite_sql'] (OSM_Berlin_sql)
+            * **todo**
 
 ---
 
