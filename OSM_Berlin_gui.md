@@ -4,6 +4,14 @@ creating a spatialite database from using spatialite_gui'
 
 ---
 Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html]] 
+* `toscana.osm.bz2` : 108.0 MB
+* `toscana.osm` : 1.5 GB
+*`tuscany.sqlite`
+   * after import: 89.1 MB
+      * took about 5 minutes
+   * after 'Build Network': 105.8 MB
+      * **Note**: there is no menu for this
+         * search for button : 'Build Network' (10th from right in spatialite_gui)
 
 ---
 * ['Download OpenStreetMap data for Berlin'] (http://download.geofabrik.de/europe/germany/berlin.html) 
