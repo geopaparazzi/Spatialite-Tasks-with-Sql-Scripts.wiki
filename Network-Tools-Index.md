@@ -1,5 +1,4 @@
-This is a collection of `RasterLite2` specific spatialite issues
-* which will, very soon, be supported by `geopaparazzi`
+Usage of Spatialite Network Tools
 
 [--> 'List of Sql-Commands'] (Home#commands) 
 
@@ -16,23 +15,16 @@ This is a collection of `RasterLite2` specific spatialite issues
 ---
 <a name="commands"/>
 * `Commands`:
-   * ['RL2_GetMapImage'] (RL2_GetMapImage)
-   * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
+   * 
+   * 
 
 <a name="database_creation"/>
-* `Database creation and filling with Sql-Scripts`:
-   * with `SPATIALITE_SECURITY=relaxed` 
-      * `linux Bash-Script`
-         * ['Bash Script to call a Sql-Script'] (RL2_SQL_SCRIPT_BASH)
-      * `windows Command-Script`
-         * ['possible Command Script to call a Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
-            * **I have no idea if this is the correct way to do this**
+* `Database creation from a osm data extracts`:
+   * ['OpenStreetMap Data Extracts'] (http://download.geofabrik.de/) 
+      * `spatialite_osm_net`
+         * ['creating a spatialite database from using spatialite_gui'] (OSM_Berlin_gui)
       * `Sql-Scripts`
-            * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
-
-<a name="database_test"/>
-* `Rasterlit2 Database with SpatialViews`: 
-   * ['1910.berlin_karten.db'] (RL2_1910.berlin_karten.db)
+         * ['creating a spatialite database from using spatialite_gui'] (OSM_Berlin_sql)
 
 ---
 
