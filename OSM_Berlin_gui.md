@@ -75,6 +75,7 @@ SELECT * FROM berlin_nodes WHERE ((node_id=24493) OR (node_id=25259));
 ---
 * Query the network from `Nollendorfstraße` to `Pariser Platz`
   * 46 rows fetched in 00:00:00.020 seconds
+     * with `LIMIT 1`, only the first row (with the resulting geometry) is returned
 
 ```sql
 SELECT * FROM berlin_net WHERE NodeFrom = 24493 AND NodeTo = 30363;
@@ -108,7 +109,7 @@ Dijkstra  70995  29882  30543  10.648350  NULL  Dorotheenstraße
 Dijkstra  54374  30543  30582  8.591649  NULL  Wilhelmstraße
 Dijkstra  22945  30582  30363  9.295030  NULL  Unter den Linden
 ```
-* the fist row contains a `LINESTRING` geometry
+* the first row contains a `LINESTRING` geometry
    * `BLOB sz=1760 GEOMETRY`
       * when placed into a `gml` file, the result in QGIS looks like this:
 
