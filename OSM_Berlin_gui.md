@@ -19,12 +19,25 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
 ```
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.bz2
 ```
+* `berlin-latest.osm.bz2`: 53.3 MB
 
 --
 * unpack `.bz` file (Note: the .bz will be removed after unpacking):
 ```
 bzip2 -d berlin-latest.osm.bz2
 ```
+* `berlin-latest.osm`: 666.7 MB
+
+
+--
+Create network Database with `spatialite_osm_net`:
+```
+spatialite_osm_net -o archives/berlin-latest.osm -d berlin.sqlite -T berlin -m
+```
+* `berlin.sqlite`
+   * after import: 26.7 MB
+      * took about 2 minutes
+   * after 'Build Network': 40.7 MB
 
 ---
 2014-06-26: Mark Johnson, Berlin Germany
