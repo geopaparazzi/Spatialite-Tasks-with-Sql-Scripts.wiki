@@ -43,6 +43,8 @@ Most of these sample are based on experiences during an ongoing project
    * [['Index Page for RasterLite2'|RasterLite2-Index]]
 * `GeoPackage Themes (R10)`:
    * [['Index Page for GeoPackage'|GeoPackage-Index]]
+* `Spatialite Network Tools`:
+   * [['Index Page for Network Tools'|Network-Tools-Index]]
 
 ---
 <a name="database-designing"/>
