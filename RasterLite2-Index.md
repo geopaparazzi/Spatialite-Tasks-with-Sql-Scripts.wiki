@@ -30,6 +30,10 @@ This is a collection of `RasterLite2` specific spatialite issues
       * `Sql-Scripts`
             * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
 
+<a name="database_test"/>
+* `Rasterlit2 Database with SpatialViews`: 
+   * ['1910.berlin_karten.db'] (RL2_1910.berlin_karten.db)
+
 ---
 
 * this is an image of a collection of historical Berlin Maps around 1910 with
@@ -42,6 +46,6 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 
-2014-05-23: Mark Johnson, Berlin Germany
+2014-06-11: Mark Johnson, Berlin Germany
 
 ---

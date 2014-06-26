@@ -70,9 +70,10 @@ When should `Spatialite Recovery Mode` be used?
    * the geometry does **not** show up
 
 When `Spatialite Recovery Mode` is **ON**
-* the Application must be restarted
+![Spatialite_Recovery_Mode](images/spatialview/20140608.Spatialite_Recovery_Mode.png)
+* the Application must then be restarted
    * faulty entries will be **PERMANENTLY** corrected, where possible
-      * afterwhich `Spatialite Recovery Mode` **will** set to OFF
+      * afterwhich `Spatialite Recovery Mode` will be set to OFF
          * so do be worried, that after restarting, that is is again **OFF**
 
 Why?

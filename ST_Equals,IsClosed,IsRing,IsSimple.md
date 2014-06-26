@@ -59,6 +59,30 @@ AsEWKT
   )
  )
 ) AS point_end,
+hex
+(
+ ST_AsBinary
+ (
+  (
+   SELECT ST_StartPoint
+   (
+    (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+   )
+  )
+ )
+) AS point_start_hex,
+hex
+(
+ ST_AsBinary
+ (
+  (
+   SELECT ST_EndPoint
+   (
+    (SELECT ST_LineMerge(soldner_segments) FROM berlin_geometries WHERE id_geometry IN (423))
+   )
+  )
+ )
+) AS point_end_hex,
 ST_Equals
 ( 
  (
