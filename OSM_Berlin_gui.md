@@ -58,11 +58,20 @@ spatialite_osm_net -o archives/berlin-latest.osm -d berlin.sqlite -T berlin -m
 
 ```sql
 SELECT * FROM berlin WHERE name='Nollendorfstraße';
-node_from: 24493 : 'SRID=4326;POINT(13.3495848 52.49735419999999)' 
-node_to:   25259 : 'SRID=4326;POINT(13.3542424 52.4982211)' 
-geometry: 'SRID=4326;LINESTRING(13.3495848 52.49735419999999,13.3542424 52.4982211)'
+node_from: 24493 :
+node_to:   25259 : 
+geometry: 
+'SRID=4326;LINESTRING(13.3495848 52.49735419999999,13.3542424 52.4982211)'
 ```
+* `node_from`is the first `POINT` of the `LINESTRING`
+* `node_to`is the last `POINT` of the `LINESTRING`
+   * **Note**: this `LINESTRING` has only 2 points, so as such a bad sample
 
+```sql
+SELECT * FROM berlin_nodes WHERE ((node_id=24493) OR (node_id=25259));
+'SRID=4326;POINT(13.3495848 52.49735419999999)' 
+'SRID=4326;POINT(13.3542424 52.4982211)' 
+```
 ---
 * Query the network from `Nollendorfstraße` to `Pariser Platz`
 
