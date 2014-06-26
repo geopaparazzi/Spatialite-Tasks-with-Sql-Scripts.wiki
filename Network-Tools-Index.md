@@ -14,9 +14,10 @@ Usage of Spatialite Network Tools
 
 ---
 <a name="commands"/>
-* `Commands`:
-   * 
-   * 
+* `Spatialite Documentation`:
+   * [[`OSM tools]`|https://www.gaia-gis.it/fossil/spatialite-tools/wiki?name=OSM+tools]]
+   * [[`Fine dining experience: Chez Dijkstra]`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html]]
+   * [[`From Wikipedia: Seven Bridges of Königsberg]`|http://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg]]
 
 <a name="database_creation"/>
 * `Database creation from a osm data extracts`:
