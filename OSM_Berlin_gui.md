@@ -101,7 +101,9 @@ Dijkstra  22945  30582  30363  9.295030  NULL  Unter den Linden
 * the fist row contains a `LINESTRING` geometry
    * `BLOB sz=1760 GEOMETRY`
       * when placed into a `gml` file, the result in QGIS looks like this:
+
  ![Result of Network-Query shown in QGIS](images/osm_network/20140626.nollendorfstrasse_pariser_platz.png)
+
 ---
 2014-06-26: Mark Johnson, Berlin Germany
 
