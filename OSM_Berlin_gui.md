@@ -45,7 +45,14 @@ spatialite_osm_net -o archives/berlin-latest.osm -d berlin.sqlite -T berlin -m
 * `berlin.sqlite`
    * after import: 26.7 MB
       * took about 2 minutes
+         * table: `berlin`        : 86347 rows
+         * table: `berlin_nodes`  : 67400 rows
    * after 'Build Network': 40.7 MB
+         * table: `berlin_net` : 1 row
+            * sql `CREATE VIRTUAL TABLE "berlin_net" USING VirtualNetwork("berlin_net_data")`
+         * table: `berlin_net_data` : 7 rows
+            * sql: `CREATE TABLE "berlin_net_data" (Id INTEGER PRIMARY KEY, NetworkData BLOB NOT NULL)`
+
 
 ---
 2014-06-26: Mark Johnson, Berlin Germany
