@@ -1,4 +1,4 @@
-creating a spatialite database from using spatialite_gui'
+creating a spatialite database from using `spatialite_gui`
 
 [<-- 'Network Tools Index'] (Network-Tools-Index) 
 
@@ -12,6 +12,14 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
    * after 'Build Network': 105.8 MB
       * **Note**: there is no menu for this
          * search for button : 'Build Network' (10th from right in spatialite_gui)
+
+---
+
+`spatialite_osm_net`
+* `-o` : path to osm-file
+* `-d` : name of spatialite database to create
+* `-T` : name of table to create
+* `-m` : use memory database during creation
 
 ---
 * ['Download OpenStreetMap data for Berlin'] (http://download.geofabrik.de/europe/germany/berlin.html) 
