@@ -14,6 +14,17 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
       * **Note**: there is no menu for this
          * search for button : 'Build Network' (10th from right in spatialite_gui)
 
+--
+` wget http://geodati.fmach.it/gfoss_geodata/osm/output_osm_regioni/trentino-alto-adige.osm.bz2`
+* `trentino-alto-adige.osm.bz2` : 97.5 MB
+* `trentino-alto-adige` : 1.3 GB
+* `trentino.sqlite`
+   * after import: 43.9 MB
+      * took about 3 minutes
+   * after 'Build Network': 105.8 MB
+      * **Note**: there is no menu for this
+         * search for button : 'Build Network' (10th from right in spatialite_gui)
+
 ---
 
 `spatialite_osm_net`
@@ -41,7 +52,7 @@ bzip2 -d berlin-latest.osm.bz2
 --
 Create network Database with `spatialite_osm_net`:
 ```
-spatialite_osm_net -o archives/berlin-latest.osm -d berlin.sqlite -T berlin -m
+spatialite_osm_net -o berlin-latest.osm -d berlin.sqlite -T berlin -m
 ```
 * `berlin.sqlite`
    * after import: 26.7 MB
