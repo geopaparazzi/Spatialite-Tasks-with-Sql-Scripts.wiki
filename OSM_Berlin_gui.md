@@ -11,8 +11,6 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
    * after import: 89.1 MB
       * took about 5 minutes
    * after 'Build Network': 105.8 MB
-      * **Note**: there is no menu for this
-         * search for button : 'Build Network' (10th from right in spatialite_gui)
 
 --
 ` wget http://geodati.fmach.it/gfoss_geodata/osm/output_osm_regioni/trentino-alto-adige.osm.bz2`
@@ -21,9 +19,7 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
 * `trentino.sqlite`
    * after import: 43.9 MB
       * took about 3 minutes
-   * after 'Build Network': 105.8 MB
-      * **Note**: there is no menu for this
-         * search for button : 'Build Network' (10th from right in spatialite_gui)
+   * after 'Build Network': 51.6 MB
 
 ---
 
