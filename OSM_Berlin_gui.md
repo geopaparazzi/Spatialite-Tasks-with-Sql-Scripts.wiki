@@ -28,6 +28,10 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
 * `-d` : name of spatialite database to create
 * `-T` : name of table to create
 * `-m` : use memory database during creation
+* `--roads` : **only** roads will be imported [default]
+* `--railways` : **only** railways will be imported
+   * the last given (`--roads` or `--railways`) wins
+
 
 ---
 * ['Download OpenStreetMap data for Berlin'] (http://download.geofabrik.de/europe/germany/berlin.html) 
