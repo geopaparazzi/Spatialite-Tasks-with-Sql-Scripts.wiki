@@ -1,4 +1,5 @@
-creating a spatialite database from using `spatialite_gui`
+creating a routing/network database using `spatialite_gui`
+* using the Shortest Path algorithms (Dijkstra)
 
 [<-- 'Network Tools Index'] (Network-Tools-Index) 
 
