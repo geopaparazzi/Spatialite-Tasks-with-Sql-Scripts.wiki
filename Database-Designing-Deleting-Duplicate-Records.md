@@ -28,9 +28,9 @@ WHERE EXISTS
   temp_geometries AS temp_geometries_tmp_02
  WHERE 
  (
-  -- comaire if the geometries are the same (ST_Equals is NOT needed)
+  -- compare if the geometries are the same (ST_Equals is NOT needed)
   (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
-  -- ignore duplicats from othe data areas, we must retain these
+  -- ignore duplicates from other data areas, we must retain these
   (temp_geometries.valid_since = temp_geometries_tmp_02.valid_since) AND
   -- check that the belongs_to logic is correct
   (temp_geometries.belongs_to_01=temp_geometries_tmp_02.belongs_to_02) OR
@@ -61,9 +61,9 @@ WHERE EXISTS
   temp_geometries AS temp_geometries_tmp_02
  WHERE 
  (
-  -- comaire if the geometries are the same (ST_Equals is NOT needed)
+  -- compare if the geometries are the same (ST_Equals is NOT needed)
   (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
-  -- ignore duplicats from othe data areas, we must retain these
+  -- ignore duplicates from other data areas, we must retain these
   (temp_geometries.valid_since = temp_geometries_tmp_02.valid_since) AND
   -- check that the belongs_to logic is correct
   (temp_geometries.belongs_to_01=temp_geometries_tmp_02.belongs_to_02) OR
