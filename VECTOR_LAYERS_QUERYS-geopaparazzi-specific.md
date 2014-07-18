@@ -346,7 +346,7 @@ ORDER BY
 <a name="LAYERS_QUERY_EXTENT_LIST_V4"/>
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V4**
-      * this query will minimal information on a ***valid*** or ***invalid*** database
+      * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT DISTINCT
  layer_statistics.table_name||';'||
@@ -510,7 +510,7 @@ ORDER BY
 <a name="LAYERS_QUERY_EXTENT_LIST_V3"/>
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V3**
-      * this query will minimal information on a ***valid*** or ***invalid*** database
+      * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT DISTINCT
  f_table_name||';'||f_geometry_column||';'||
@@ -669,7 +669,7 @@ ORDER BY
 <a name="VIEWS_QUERY_EXTENT_LIST_V3"/>
 This will return the first 2 fields above:
    * **VIEWS_QUERY_EXTENT_LIST_V3**
-      * this query will minimal information on a ***valid*** or ***invalid*** database
+      * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
 ```sql
 SELECT DISTINCT
  view_name||';'||view_geometry||';'||
