@@ -5,6 +5,7 @@ Analyzing a `Shape` File
       * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
+
 ['<--> creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
 
 ---
