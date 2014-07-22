@@ -3,6 +3,7 @@ exporting a geometry set to a `Shape` File `QGIS`
    * import a Shapefile to spatialite for use with `geopaparazzi`
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
+
 [--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
 
 ---
