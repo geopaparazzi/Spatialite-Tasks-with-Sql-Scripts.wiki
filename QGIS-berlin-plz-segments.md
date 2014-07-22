@@ -7,7 +7,7 @@ exporting a geometry set to a `Shape` File `QGIS`
 [--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
 
 ---
-QGIS project used here:
+`QGIS` project used here:
 * this image shows:
    * area of Berlin around 1910
    * red lines: political borders (Stadtteile) of 1912
@@ -58,7 +58,7 @@ Exporting `berlin_plz_segments` to a Shape-File with QGIS
 
 --
 
-In `QGIS` select the desired 'SpatialTable` to export:
+In `QGIS` select the desired `SpatialTable` to export:
 
 * Select `berlin_plz_segments` : right-Mouse: select `Save AS` 
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
