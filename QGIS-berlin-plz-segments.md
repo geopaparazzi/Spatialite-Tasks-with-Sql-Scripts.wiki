@@ -3,6 +3,7 @@ exporting a geometry set to a `Shape` File `QGIS`
    * import a Shapefile to spatialite for use with `geopaparazzi`
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
+[--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
 
 ---
 QGIS project used here:
@@ -73,7 +74,7 @@ You can download the created Shape file here:
 
 ---
 
-[<-- 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
+[--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
 
 ---
 2014-07-22: Mark Johnson, Berlin Germany
