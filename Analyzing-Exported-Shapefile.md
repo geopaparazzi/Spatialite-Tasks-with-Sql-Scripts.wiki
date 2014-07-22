@@ -27,7 +27,8 @@ As we all know, all roads leads toward Rome
          * with `Features` the fields are meant
       * `-where`: `SQL WHERE statement. Only features matching the attribute query will be reported`
          * here we will show the first record with `'fid in(0)'`
-            * `fid`: when using `ogr` this `virtual` field will always exist and starts with `0`
+            * `fid`: when using `ogr` this `virtual` field will always exists
+               *  and starts with `0`
                * `'fid' is a special field recognized by OGR SQL.`
 
 ```sh
