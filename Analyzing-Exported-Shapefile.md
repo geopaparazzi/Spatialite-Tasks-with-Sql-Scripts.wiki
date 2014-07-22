@@ -1,6 +1,5 @@
 Analyzing a `Shape` File
-* this sample will be used for the explanation on how to:
-* You can download the created Shape file used in this page from here:
+* You can download the Shape file used in this sample here:
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
       * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
