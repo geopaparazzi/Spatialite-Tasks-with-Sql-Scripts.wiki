@@ -69,7 +69,7 @@ OGRFeature(berlin_plz_segments):0
 ```
 **Note**:
 * by chance, the first `LINESTRING` here is short
-   * with bigger geometries the output can be **much** bigger
+   * with other geometries the output can be **much** bigger
 
 --
 The original Spatialite `SpatialTable` used to create the Shape file looked like this:
