@@ -21,7 +21,7 @@ As we all know, all roads leads toward Rome
 ---
 
 `ogrinfo`
-* the following command will list the first record
+* the following command will list the **first** record
    * including the `geometry` as `WKT` (`Well Known Text`)
       * `fid`: when using `ogr` this `virtual` field will always exist and starts with `0`
          * `'fid' is a special field recognized by OGR SQL.`
