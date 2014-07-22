@@ -71,9 +71,8 @@ After pressing `OK` you should have in the directory `berlin_plz_segments`
 
 ---
 You can download the created Shape file here:
-   * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/blob/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
-
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
+   * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
 
 ---
