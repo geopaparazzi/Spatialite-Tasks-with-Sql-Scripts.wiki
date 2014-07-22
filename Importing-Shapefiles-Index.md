@@ -15,22 +15,9 @@ Importing Shapefile to a Spatialite Database
 ---
 <a name="commands"/>
 * `Creating sample Shapefile with QGIS`:
-   * ['creating a spatialite database from using spatialite_gui'] (QGIS-berlin-plz-segments)
-
-<a name="database_creation"/>
-* `Database creation from a osm data extracts`:
-   * ['OpenStreetMap Data Extracts'] (http://download.geofabrik.de/) 
-      * `spatialite_osm_net`
-         * ['creating a spatialite database from using spatialite_gui'] (OSM_Berlin_gui)
-      * `Sql-Scripts`
-         * ['creating a spatialite database from using spatialite_sql'] (OSM_Berlin_sql)
-            * **todo**
-
----
-
-* Result of a Network-Query shown in QGIS
-
- ![Result of Network-Query shown in QGIS](images/osm_network/20140626.nollendorfstrasse_pariser_platz.png)
+   * ['creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+* `Analyzing Exported Shapefile`:
+   * ['creating a spatialite database from using spatialite_gui'] (Analyzing-Exported-Shapefile)
 
 ---
 
