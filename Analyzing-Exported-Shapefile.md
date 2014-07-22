@@ -22,7 +22,7 @@ As we all know, all rods leads toward Rome
 
 `ogrinfo`
 * the following command will list the first record
-   * including the `geometry` as `WKT` (Well Know Text)
+   * including the `geometry` as `WKT` (`Well Known Text`)
 
 ```sh
 ogrinfo -al -where 'fid in(1)'  berlin_plz_segments/berlin_plz_segments.shp
