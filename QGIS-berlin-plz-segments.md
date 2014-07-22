@@ -67,7 +67,7 @@ You must set:
    * here `berlin_plz_segments/berlin_plz_segments`
 
 After pressing `OK` you should have in the directory `berlin_plz_segments` 
-* 5 files starting with `berlin_plz`
+* 5 files starting with `berlin_plz_segments`
 
 ---
 You can download the created Shape file here:
@@ -76,6 +76,8 @@ You can download the created Shape file here:
 ---
 
 [--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
+
+[<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
 
 ---
 2014-07-22: Mark Johnson, Berlin Germany
