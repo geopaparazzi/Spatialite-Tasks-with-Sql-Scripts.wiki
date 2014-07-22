@@ -8,14 +8,15 @@ Analyzing a `Shape` File
 ['<-- creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
 
 ---
-As we all know, all rods leads toward Rome
-* the question is only which should be taken in this case:
+As we all know, all roads leads toward Rome
+* the question is only which should be taken for this case:
    * `ogrinfo`
       * a `gdal` tool for Vector Formats (`gdalinfo` being only for Rasters)
    * `QGIS`
       * where the Shapefile can be loaded
    * `spatialite_gui`
-      * with use of `virtualshape`
+      * with use of `virtualshape` **or**
+      * the `gui` Function `Load Shapefile`
 
 ---
 
