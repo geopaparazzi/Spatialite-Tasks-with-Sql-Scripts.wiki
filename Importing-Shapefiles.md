@@ -14,10 +14,8 @@ Importing Shapefile to a Spatialite Database
 
 ---
 <a name="commands"/>
-* `Spatialite Documentation`:
-   * [[`OSM tools`|https://www.gaia-gis.it/fossil/spatialite-tools/wiki?name=OSM+tools]]
-   * [[`Fine dining experience: Chez Dijkstra`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html]]
-   * [[`From Wikipedia: Seven Bridges of Königsberg`|http://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg]]
+* `Creating sample Shapefile with QGIS`:
+   * ['creating a spatialite database from using spatialite_gui'] (QGIS_berlin_plz_segments)
 
 <a name="database_creation"/>
 * `Database creation from a osm data extracts`:
