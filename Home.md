@@ -45,6 +45,8 @@ Most of these sample are based on experiences during an ongoing project
    * [['Index Page for GeoPackage'|GeoPackage-Index]]
 * `Spatialite Network Tools`:
    * [['Index Page for Network Tools'|Network-Tools-Index]]
+* `Spatialite Importing Shapefiles`:
+   * [['Index Page for Importing Shapefiles'|Importing-Shapefiles-Index]]
 
 ---
 <a name="database-designing"/>
