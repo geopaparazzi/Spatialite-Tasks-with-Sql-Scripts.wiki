@@ -23,7 +23,7 @@ As we all know, all roads leads toward Rome
 `ogrinfo`
 * the following command will list the first record
    * including the `geometry` as `WKT` (`Well Known Text`)
-      * `fid`: when using `ogr` this `virtual` will always exist
+      * `fid`: when using `ogr` this `virtual` field will always exist
          * `'fid' is a special field recognized by OGR SQL.`
 
 ```sh
