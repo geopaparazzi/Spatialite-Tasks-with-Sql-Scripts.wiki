@@ -67,7 +67,7 @@ OGRFeature(berlin_plz_segments):0
   valid_unti (Date) = 1873/07/24
   LINESTRING (24409 21404,24325.60068222816335 21373.160422727149125,24174.132778051218338 21358.822013509026874,24191 21148)
 ```
-*Note*:
+**Note**:
 * by chance, the first `LINESTRING` here is short
    * with bigger geometries can be **much** bigger
 
