@@ -1,20 +1,69 @@
-exporting a geometry set to a `Shape` File `QGIS`
+Analyzing a `Shape` File
 * this sample will be used for the explanation on how to:
-   * import a Shapefile to spatialite for use with `geopaparazzi`
+* You can download the created Shape file used in this page from here:
+   * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
+      * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
+['<--> creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
 
 ---
-QGIS project used here:
-* this image shows:
-   * area of Berlin around 1910
-   * red lines: political borders (Stadtteile) of 1912
-   * blue lines: postal borders (Himmelsrichtungen) as of 1862-05-15
-      * blue `Posthorns` : Post offices 1873
+As we all know, all rods leads toward Rome
+* the question is only which should be taken in this case:
+   * `ogrinfo`
+      * a `gdal` tool for Vector Formats (`gdalinfo` being only for Rasters)
+   * `QGIS`
+      * where the Shapefile can be loaded
+   * `spatialite_gui`
+      * with use of `virtualshape`
 
-In this sample we will be using the `postal borders` of 1862-05-15
-* called `berlin_plz_segments`
-   * these are `LINESTRING`s
+---
+
+`ogrinfo`
+* the following command will list the first record
+   * including 
+
+```linux
+ogrinfo -al -where 'fid in(1)'  berlin_plz_segments/berlin_plz_segments.shp
+
+INFO: Open of `berlin_plz_segments/berlin_plz_segments.shp'
+      using driver `ESRI Shapefile' successful.
+
+Layer name: berlin_plz_segments
+Geometry: Line String
+Feature Count: 1
+Extent: (18405.673758, 16709.072001) - (30386.451847, 26751.219329)
+Layer SRS WKT:
+PROJCS["DHDN_Soldner_Berlin",
+    GEOGCS["GCS_DHDN",
+        DATUM["Deutsches_Hauptdreiecksnetz",
+            SPHEROID["Bessel_1841",6377397.155,299.1528128]],
+        PRIMEM["Greenwich",0],
+        UNIT["Degree",0.017453292519943295]],
+    PROJECTION["Cassini_Soldner"],
+    PARAMETER["latitude_of_origin",52.41864827777778],
+    PARAMETER["central_meridian",13.62720366666667],
+    PARAMETER["false_easting",40000],
+    PARAMETER["false_northing",10000],
+    UNIT["Meter",1],
+    PARAMETER["scale_factor",1.0]]
+name: String (254.0)
+notes: String (254.0)
+admin_leve: String (254.0)
+belongs_to: String (254.0)
+belongs__1: String (254.0)
+valid_sinc: Date (10.0)
+valid_unti: Date (10.0)
+OGRFeature(berlin_plz_segments):1
+  name (String) = C,W
+  notes (String) = (null)
+  admin_leve (String) = 3
+  belongs_to (String) = 1101780000
+  belongs__1 (String) = 1101200000
+  valid_sinc (Date) = 1862/05/15
+  valid_unti (Date) = 1873/07/24
+  LINESTRING ( ... removed very long string ....)
+```
       * that will be used to create a `POLYGON` of each area
          * `C`  Central
          * `N`  North
