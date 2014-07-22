@@ -32,17 +32,11 @@ The Spatialite `SpatialTable` used here is called:
    * and in `spatialite_gui` looks like this:
  ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
 
-
 ---
 
-`spatialite_osm_net`
-* `-o` : path to osm-file
-* `-d` : name of spatialite database to create
-* `-T` : name of table to create
-* `-m` : use memory database during creation
-* `--roads` : **only** roads will be imported [default]
-* `--railways` : **only** railways will be imported
-   * the last given (`--roads` or `--railways`) wins
+Exporting `berlin_plz_segments` to a Shape-File with QGIS
+* Select ``berlin_plz_segments`` : right-Mouse: select `Save AS` 
+ ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
 
 
 ---
