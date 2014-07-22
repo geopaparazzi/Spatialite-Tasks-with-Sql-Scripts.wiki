@@ -37,6 +37,7 @@ The Spatialite `SpatialTable` used here is called:
 ---
 
 Exporting `berlin_plz_segments` to a Shape-File with QGIS
+
 **Note:**
 * since `Shape-Files` are a combination of multiple files:
    * `.dbf`
