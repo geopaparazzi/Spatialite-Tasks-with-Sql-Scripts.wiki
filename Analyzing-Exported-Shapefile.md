@@ -23,11 +23,11 @@ As we all know, all roads leads toward Rome
 `ogrinfo`
 * the following command will list the first record
    * including the `geometry` as `WKT` (`Well Known Text`)
-      * `fid`: when using `ogr` this `virtual` field will always exist
+      * `fid`: when using `ogr` this `virtual` field will always exist and starts with `0`
          * `'fid' is a special field recognized by OGR SQL.`
 
 ```sh
-ogrinfo -al -where 'fid in(1)'  berlin_plz_segments/berlin_plz_segments.shp
+ogrinfo -al -where 'fid in(0)'  berlin_plz_segments/berlin_plz_segments.shp
 
 INFO: Open of `berlin_plz_segments/berlin_plz_segments.shp'
       using driver `ESRI Shapefile' successful.
@@ -57,16 +57,20 @@ belongs_to: String (254.0)
 belongs__1: String (254.0)
 valid_sinc: Date (10.0)
 valid_unti: Date (10.0)
-OGRFeature(berlin_plz_segments):1
-  name (String) = C,W
+OGRFeature(berlin_plz_segments):0
+  name (String) = C,NW
   notes (String) = (null)
   admin_leve (String) = 3
   belongs_to (String) = 1101780000
-  belongs__1 (String) = 1101200000
+  belongs__1 (String) = 1105580000
   valid_sinc (Date) = 1862/05/15
   valid_unti (Date) = 1873/07/24
-  LINESTRING ( ... removed very long string ....)
+  LINESTRING (24409 21404,24325.60068222816335 21373.160422727149125,24174.132778051218338 21358.822013509026874,24191 21148)
 ```
+*Note*:
+* by chance, the first `LINESTRING` here is short
+   * with bigger geometries can be **much** bigger
+
 --
 The original Spatialite `SpatialTable` used to create the Shape file looked like this:
  ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
