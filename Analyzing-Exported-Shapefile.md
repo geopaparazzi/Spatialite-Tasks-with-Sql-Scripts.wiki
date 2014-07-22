@@ -6,7 +6,7 @@ Analyzing a `Shape` File
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
 
-['<--> creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+['<-- creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
 
 ---
 As we all know, all rods leads toward Rome
@@ -65,19 +65,8 @@ OGRFeature(berlin_plz_segments):1
   valid_unti (Date) = 1873/07/24
   LINESTRING ( ... removed very long string ....)
 ```
-      * that will be used to create a `POLYGON` of each area
-         * `C`  Central
-         * `N`  North
-         * `NW` North-West
-         * `NO` North-East
-         * `S`  South
-         * `SW` South-West
-         * `SO` South-East
-
- ![Postal code Project shown in QGIS](images/Shapefiles_import/20140722.berlin_post_areas.png)
-
 --
-The Spatialite `SpatialTable` used here is called:
+The original Spatialite `SpatialTable` used to create the Shape file looked like this:
 * `berlin_plz_segments` 
    * and in `spatialite_gui` looks like this:
  ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
