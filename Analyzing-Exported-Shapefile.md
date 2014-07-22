@@ -96,7 +96,7 @@ Later we will show a way how to import a shape-file
  ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_shp_fields.png)
 
 ---
-You can download the created Shape file here:
+You can download the Shape file used in this sample here:
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
 
 ---
