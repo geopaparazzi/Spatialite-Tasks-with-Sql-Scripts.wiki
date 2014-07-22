@@ -31,8 +31,12 @@ As we all know, all roads leads toward Rome
                *  and starts with `0`
                * `'fid' is a special field recognized by OGR SQL.`
 
+Since our goal is to find out 
+* how the Shapefile is structures (i.e. which fields it has) 
+   * we use this general solution on **any** `ogr` source
+
 ```sh
-ogrinfo -al -where 'fid in(0)'  berlin_plz_segments/berlin_plz_segments.shp
+ogrinfo -al -where 'fid in(0)' berlin_plz_segments/berlin_plz_segments.shp
 
 INFO: Open of `berlin_plz_segments/berlin_plz_segments.shp'
       using driver `ESRI Shapefile' successful.
