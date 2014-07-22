@@ -55,6 +55,8 @@ Exporting `berlin_plz_segments` to a Shape-File with QGIS
 * It would be wise to create an extra directory to store the Shapefile
    * `berlin_plz_segments` 
 
+--
+
 * Select `berlin_plz_segments` : right-Mouse: select `Save AS` 
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
 
