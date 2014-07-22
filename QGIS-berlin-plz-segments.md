@@ -35,8 +35,27 @@ The Spatialite `SpatialTable` used here is called:
 ---
 
 Exporting `berlin_plz_segments` to a Shape-File with QGIS
+**Note:**
+* since `Shape-Files` are a combination of multiple files:
+   * `.dbf`
+      * stores the Data
+   * `.prj`
+      * stores the Projection Data
+   * `.shp`
+      * stores the `geometries`
+   * `.shx`
+      * index file of `.shp`
+   * `.qpj`
+      * this is a QGIS version of the Projection Data
+         * **Note**:  not all shape file will have this
+* It would be wise to create an extra directory to store the Shapefile
+   * `berlin_plz_segments` 
+
 * Select ``berlin_plz_segments`` : right-Mouse: select `Save AS` 
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
+
+A QGIS-Dialog will show up:
+ ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_save_as_shp.png)
 
 
 ---
