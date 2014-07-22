@@ -16,24 +16,22 @@ In this sample we will be using the `postal borders` of 1862-05-15
 * called `berlin_plz_segments`
    * these are `LINESTRING`s
       * that will be used to create a `POLYGON` of each area
-         * `C` Central
-         * `N` North
+         * `C`  Central
+         * `N`  North
          * `NW` North-West
          * `NO` North-East
-         * `S` North
+         * `S`  South
          * `SW` South-West
          * `SO` South-East
 
- ![Result of Network-Query shown in QGIS](images/Shapefiles_import/20140722.berlin_post_areas.png)
+ ![Postal code Project shown in QGIS](images/Shapefiles_import/20140722.berlin_post_areas.png)
 
 --
-` wget http://geodati.fmach.it/gfoss_geodata/osm/output_osm_regioni/trentino-alto-adige.osm.bz2`
-* `trentino-alto-adige.osm.bz2` : 97.5 MB
-* `trentino-alto-adige` : 1.3 GB
-* `trentino.sqlite`
-   * after import: 43.9 MB
-      * took about 3 minutes
-   * after 'Build Network': 51.6 MB
+The Spatialite `SpatialTable` used here is called:
+* `berlin_plz_segments` 
+   * and in `spatialite_gui` looks like this:
+ ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
+
 
 ---
 
