@@ -58,7 +58,7 @@ Exporting `berlin_plz_segments` to a Shape-File with QGIS
 
 --
 
-In GIS` select the desired 'SpatialTable` to export:
+In `QGIS` select the desired 'SpatialTable` to export:
 
 * Select `berlin_plz_segments` : right-Mouse: select `Save AS` 
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
