@@ -12,7 +12,7 @@ exporting a geometry set to a `Shape` File `QGIS`
    * area of Berlin around 1910
    * red lines: political borders (Stadtteile) of 1912
    * blue lines: postal borders (Himmelsrichtungen) as of 1862-05-15
-      * blue `Posthorns` : Post offices 1873
+      * blue `Posthorns` : Post offices as of 1873
 
 In this sample we will be using the `postal borders` of 1862-05-15
 * called `berlin_plz_segments`
@@ -43,7 +43,7 @@ Exporting `berlin_plz_segments` to a Shape-File with QGIS
    * `.dbf`
       * stores the Data in a `DBASE` Database
          * `DBASE` only supports field/column names up to `8` Characters
-            * that is why column names are always being 'raped' when exported to a shapefile
+            * that is why column names are always being 'raped' when exported to a Shapefile
    * `.prj`
       * stores the Projection Data
    * `.shp`
@@ -61,9 +61,11 @@ Exporting `berlin_plz_segments` to a Shape-File with QGIS
 In `QGIS` select the desired `SpatialTable` to export:
 
 * Select `berlin_plz_segments` : right-Mouse: select `Save AS` 
+
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
 
 A QGIS-Dialog will show up:
+
  ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_save_as_shp.png)
 
 You must set:
