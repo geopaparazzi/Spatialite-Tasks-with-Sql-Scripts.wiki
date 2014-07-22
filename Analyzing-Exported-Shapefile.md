@@ -75,40 +75,25 @@ The original Spatialite `SpatialTable` used to create the Shape file looked like
       * `belongs_to_01`  is now `belongs_to`
       * `belongs_to_02`  is now `belongs__1`
 
+Later we will show a way how to import a shape-file
+* with the **final**  table have usable (or if known) the original field-names
+
 ---
 
-Exporting `berlin_plz_segments` to a Shape-File with QGIS
-**Note:**
-* since `Shape-Files` are a combination of multiple files:
-   * `.dbf`
-      * stores the Data in a `DBASE` Database
-         * `DBASE` only supports field/column names up to `8` Characters
-            * that is why column names are always being 'raped' when exported to a shapefile
-   * `.prj`
-      * stores the Projection Data
-   * `.shp`
-      * stores the `geometries`
-   * `.shx`
-      * index file of `.shp`
-   * `.qpj`
-      * this is a QGIS version of the Projection Data
-         * **Note**:  not all shape file will have this
-* It would be wise to create an extra directory to store the Shapefile
-   * `berlin_plz_segments` 
+`QGIS`
+* to load a `Shape-Files` all you need to do is to 
+   * `Drag and Drop` the `berlin_plz_segments.shp` into `QGIS`
+      * I believe, `gdal` (to which `ogr` is a part of) Drivers
+         * are used with `Drag and Drop` as default
 
-* Select `berlin_plz_segments` : right-Mouse: select `Save AS` 
- ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_save_as.png)
+* Select `berlin_plz_segments` : right-Mouse: select `Open Attribute Table` 
+   * will show the following
+ ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_shp_attribute.png)
 
-A QGIS-Dialog will show up:
- ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_save_as_shp.png)
-
-You must set:
-* 'Format' to `ESRI Shapefile`
-* 'Save as' the directory/filename (**without** `.shp`)
-   * here `berlin_plz_segments/berlin_plz_segments`
-
-After pressing `OK` you should have in the directory `berlin_plz_segments` 
-* 5 files starting with `berlin_plz`
+* Select `berlin_plz_segments` : right-Mouse: select `Propetries` 
+   * select `Fields`
+      * will show the following
+ ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_shp_fields.png)
 
 ---
 You can download the created Shape file here:
