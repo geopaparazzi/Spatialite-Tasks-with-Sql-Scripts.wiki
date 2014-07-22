@@ -9,8 +9,20 @@ QGIS project used here:
 * this image shows:
    * area of Berlin around 1910
    * red lines: political borders (Stadtteile) of 1912
-   * blue lines: postal borders (Himmelsrichtungen) of 1862-05-15
+   * blue lines: postal borders (Himmelsrichtungen) as of 1862-05-15
       * blue `Posthorns` : Post offices 1873
+
+In this sample we will be using the `postal borders` of 1862-05-15
+* called `berlin_plz_segments`
+   * these are `LINESTRING`s
+      * that will be used to create a `POLYGON` of each area
+         * `C` Central
+         * `N` North
+         * `NW` North-West
+         * `NO` North-East
+         * `S` North
+         * `SW` South-West
+         * `SO` South-East
 
  ![Result of Network-Query shown in QGIS](images/Shapefiles_import/20140722.berlin_post_areas.png)
 
