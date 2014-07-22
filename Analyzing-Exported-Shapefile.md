@@ -70,13 +70,13 @@ The original Spatialite `SpatialTable` used to create the Shape file looked like
  ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
 
 **Note**:
-* since _shapes use the `DBASE` Database format
+* since Shapesfiles use the `DBASE` Database format
    * the field-names have been 'raped', due to the 8 Character field-name restriction
       * `belongs_to_01`  is now `belongs_to`
       * `belongs_to_02`  is now `belongs__1`
 
 Later we will show a way how to import a shape-file
-* with the **final**  table have usable (or if known) the original field-names
+* with the **final**  table have usable, or if known the original, field-names
 
 ---
 
