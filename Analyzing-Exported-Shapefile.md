@@ -25,6 +25,8 @@ As we all know, all roads leads toward Rome
    * including the `geometry` as `WKT` (`Well Known Text`)
       * `fid`: when using `ogr` this `virtual` field will always exist and starts with `0`
          * `'fid' is a special field recognized by OGR SQL.`
+      * `-al`: `List all features of all layers`
+         * with `Features` the fields are meant
 
 ```sh
 ogrinfo -al -where 'fid in(0)'  berlin_plz_segments/berlin_plz_segments.shp
