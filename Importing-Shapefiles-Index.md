@@ -15,7 +15,7 @@ Importing Shapefile to a Spatialite Database
 ---
 <a name="commands"/>
 * `Creating sample Shapefile with QGIS`:
-   * ['creating a spatialite database from using spatialite_gui'] (QGIS_berlin_plz_segments)
+   * ['creating a spatialite database from using spatialite_gui'] (QGIS-berlin-plz-segments)
 
 <a name="database_creation"/>
 * `Database creation from a osm data extracts`:
