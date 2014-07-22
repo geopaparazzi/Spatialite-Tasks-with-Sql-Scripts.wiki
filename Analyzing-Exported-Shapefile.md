@@ -67,9 +67,13 @@ OGRFeature(berlin_plz_segments):1
 ```
 --
 The original Spatialite `SpatialTable` used to create the Shape file looked like this:
-* `berlin_plz_segments` 
-   * and in `spatialite_gui` looks like this:
  ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
+
+**Note**:
+* since _shapes use the `DBASE` Database format
+   * the field-names have been 'raped', due to the 8 Character field-name restriction
+      * `belongs_to_01`  is now `belongs_to`
+      * `belongs_to_02`  is now `belongs__1`
 
 ---
 
