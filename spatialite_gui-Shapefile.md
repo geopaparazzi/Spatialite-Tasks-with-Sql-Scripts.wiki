@@ -107,14 +107,23 @@ Later we will show a way how to import a shape-file
    * will show the following
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_shp_attribute.png)
 
-* Import of `DATE` field using  
-   * select `Fields`
-      * will show the following
- ![QGIS Save AS Shape](images/Shapefiles_import/20140723.spatialite_gui.create_virtual_shapefile_select_error.png)
+---
+
+* Import of `DATE` field using `VirtualShape` does **not** seem to work correctly
+   * all `DATE` fields are `NULL`
+      * photo show same Shapefile in `spatialite_gui` and in `QGIS`
+ ![Date fieldsare NULL](images/Shapefiles_import/20140723.spatialite_gui.create_virtual_shapefile_select_error.png)
 
 ---
 You can download the Shape file used in this sample here:
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
+
+You can download the spatialite Database created in this sample here:
+   * [[`import_shapefile.db` - 5.0 MB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/import_shapefile.db ]]
+
+You can download the sql-script use to create the above Database here:
+   * [[`import_shapefile.sql` - 2.7 KB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/import_shapefile.sql ]]
+      * you **must** of course adapt it to your needed
 
 ---
 
