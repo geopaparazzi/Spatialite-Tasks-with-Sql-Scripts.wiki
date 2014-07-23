@@ -5,7 +5,9 @@ Analyzing a `Shape` File
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
 
-['<-- creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+[<-- 'creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+
+[--> 'Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
 
 ---
 As we all know, all roads leads toward Rome
@@ -116,7 +118,7 @@ You can download the Shape file used in this sample here:
 
 ---
 
-[--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
+[--> 'Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
 
 ---
 2014-07-22: Mark Johnson, Berlin Germany
