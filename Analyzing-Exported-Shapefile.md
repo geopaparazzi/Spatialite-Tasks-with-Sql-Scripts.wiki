@@ -1,31 +1,44 @@
 Analyzing a `Shape` File
-* this sample will be used for the explanation on how to:
-* You can download the created Shape file used in this page from here:
+* You can download the Shape file used in this sample here:
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
       * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
 [<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
 
-['<-- creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+[<-- 'creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+
+[--> 'Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
 
 ---
-As we all know, all rods leads toward Rome
-* the question is only which should be taken in this case:
+As we all know, all roads leads toward Rome
+* the question is only which should be taken for this case:
    * `ogrinfo`
       * a `gdal` tool for Vector Formats (`gdalinfo` being only for Rasters)
    * `QGIS`
       * where the Shapefile can be loaded
    * `spatialite_gui`
-      * with use of `virtualshape`
+      * with use of `virtualshape` **or**
+      * the `gui` Function `Load Shapefile`
 
 ---
 
 `ogrinfo`
-* the following command will list the first record
-   * including the `geometry` as `WKT` (Well Know Text)
+* the following command will list the **first** record
+   * including the `geometry` as `WKT` (`Well Known Text`)
+      * `-al`: `List all features of all layers`
+         * with `Features` the fields are meant
+      * `-where`: `SQL WHERE statement. Only features matching the attribute query will be reported`
+         * here we will show the first record with `'fid in(0)'`
+            * `fid`: when using `ogr` this `virtual` field will always exists
+               *  and starts with `0`
+               * `'fid' is a special field recognized by OGR SQL.`
+
+Since our goal is to find out 
+* how the Shapefile is structures (i.e. which fields it has) 
+   * we use this general solution on **any** `ogr` source
 
 ```sh
-ogrinfo -al -where 'fid in(1)'  berlin_plz_segments/berlin_plz_segments.shp
+ogrinfo -al -where 'fid in(0)' berlin_plz_segments/berlin_plz_segments.shp
 
 INFO: Open of `berlin_plz_segments/berlin_plz_segments.shp'
       using driver `ESRI Shapefile' successful.
@@ -55,28 +68,32 @@ belongs_to: String (254.0)
 belongs__1: String (254.0)
 valid_sinc: Date (10.0)
 valid_unti: Date (10.0)
-OGRFeature(berlin_plz_segments):1
-  name (String) = C,W
+OGRFeature(berlin_plz_segments):0
+  name (String) = C,NW
   notes (String) = (null)
   admin_leve (String) = 3
   belongs_to (String) = 1101780000
-  belongs__1 (String) = 1101200000
+  belongs__1 (String) = 1105580000
   valid_sinc (Date) = 1862/05/15
   valid_unti (Date) = 1873/07/24
-  LINESTRING ( ... removed very long string ....)
+  LINESTRING (24409 21404,24325.60068222816335 21373.160422727149125,24174.132778051218338 21358.822013509026874,24191 21148)
 ```
+**Note**:
+* by chance, the first `LINESTRING` here is short
+   * with other geometries the output can be **much** bigger
+
 --
 The original Spatialite `SpatialTable` used to create the Shape file looked like this:
  ![SpatialTable berlin_plz_segments](images/Shapefiles_import/20140722.berlin_plz_segments.png)
 
 **Note**:
-* since _shapes use the `DBASE` Database format
+* since Shapesfiles use the `DBASE` Database format
    * the field-names have been 'raped', due to the 8 Character field-name restriction
       * `belongs_to_01`  is now `belongs_to`
       * `belongs_to_02`  is now `belongs__1`
 
 Later we will show a way how to import a shape-file
-* with the **final**  table have usable (or if known) the original field-names
+* with the **final**  table have usable, or if known the original, field-names
 
 ---
 
@@ -96,12 +113,12 @@ Later we will show a way how to import a shape-file
  ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_shp_fields.png)
 
 ---
-You can download the created Shape file here:
+You can download the Shape file used in this sample here:
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
 
 ---
 
-[--> 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
+[--> 'Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
 
 ---
 2014-07-22: Mark Johnson, Berlin Germany
