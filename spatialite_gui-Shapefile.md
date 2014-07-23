@@ -10,12 +10,12 @@ Using spatialite_gui with `Shape` File
 [<-- 'Analyzing Exported Shapefile'] (Analyzing-Exported-Shapefile) 
 
 ---
-Spatialite offer 2 main uses when importing a Spape file
+Spatialite offer 2 main functions when importing a Shape file
 * the question is only which should be taken for this case:
    * `Virtual Shapefile`
-      * a `gdal` tool for Vector Formats (`gdalinfo` being only for Rasters)
+      * after asking which 
    * `Load Shapefile`
-      * where the Shapefile can be loaded
+      * ID_LoadShp, OnLoadShp, load_shapefile_ex
    * `spatialite_gui`
       * with use of `virtualshape` **or**
       * the `gui` Function `Load Shapefile`
@@ -107,10 +107,10 @@ Later we will show a way how to import a shape-file
    * will show the following
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_shp_attribute.png)
 
-* Select `berlin_plz_segments` : right-Mouse: select `Propetries` 
+* Import of `DATE` field using  
    * select `Fields`
       * will show the following
- ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_shp_fields.png)
+ ![QGIS Save AS Shape](images/Shapefiles_import/20140723.spatialite_gui.create_virtual_shapefile_select_error.png)
 
 ---
 You can download the Shape file used in this sample here:
