@@ -17,7 +17,9 @@ Importing Shapefile to a Spatialite Database
 * `Creating sample Shapefile with QGIS`:
    * ['creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
 * `Analyzing Exported Shapefile`:
-   * ['creating a spatialite database from using spatialite_gui'] (Analyzing-Exported-Shapefile)
+   * ['Analyzing exported Shapefile with differen Tools'] (Analyzing-Exported-Shapefile)
+* `Import Shapefile with spatialite_gui`:
+   * ['Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
 
 ---
 
