@@ -63,7 +63,7 @@ num_geometries
 ---
 
 <a name="generate_id_from_another_id"/>
-Sample 02:
+Sample 02 (Generate an id from another id-base):
 
 **What we have**:
 
