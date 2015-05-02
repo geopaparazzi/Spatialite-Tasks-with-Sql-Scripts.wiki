@@ -137,6 +137,37 @@ CREATE TEMP TRIGGER t_generate_series
    * changing the given value (NEW.belongs_to_02) during a INSERT is **not** possible
 
 ---
+**Step 03**:
+Fill the temporary work-table
+
+```sql
+INSERT INTO db_memory.target 
+SELECT id_segment,name, belongs_to_01,0 FROM segment_id;
+SELECT * FROM db_memory.target ORDER BY belongs_to_01,belongs_to_02; 
+```
+---
+**Step 04**:
+Update the source-table
+* the may be more than 1 record for each **name**, with different valid_since/valid_until values
+
+```sql
+UPDATE segment_id SET belongs_to_02 = (SELECT belongs_to_02 FROM db_memory.target WHERE target.name=segment_id.name);
+```
+---
+**Step 05**:
+
+Cleanup/Remove the memory table/trigger
+
+```sql
+DETACH DATABASE db_memory;
+```
+---
+
+```
+182 	Nagelgasse  	Bezirk 6 - Rathhaus, Alt-Berlin 1-14 	10060 	10060001 1400-01-01 3000-01-01
+29 	Eiergasse (1500-1945) 	Bezirk 6 - Rathhaus, Alt-Berlin 1-4 	10060 	10060002 1500-01-01 	1945-05-08
+106 	Reezengasse (1600 - 1862-03-10, Parochialstraße 1862-03-11) 	Bezirk 6 - Rathhaus, Alt-Berlin 	1-16 	10060 	10060003 	1600-01-01 	1862-03-10
+---
 
 2015-05-02: Mark Johnson, Berlin Germany
 
