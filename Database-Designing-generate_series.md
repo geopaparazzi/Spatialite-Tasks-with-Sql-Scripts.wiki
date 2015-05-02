@@ -163,10 +163,14 @@ DETACH DATABASE db_memory;
 ```
 ---
 
+*Result**:
 ```
-182 	Nagelgasse  	Bezirk 6 - Rathhaus, Alt-Berlin 1-14 	10060 	10060001 1400-01-01 3000-01-01
-29 	Eiergasse (1500-1945) 	Bezirk 6 - Rathhaus, Alt-Berlin 1-4 	10060 	10060002 1500-01-01 	1945-05-08
-106 	Reezengasse (1600 - 1862-03-10, Parochialstraße 1862-03-11) 	Bezirk 6 - Rathhaus, Alt-Berlin 	1-16 	10060 	10060003 	1600-01-01 	1862-03-10
+# 10060 = 'Bezirk 6 - Rathhaus, Alt-Berlin'
+SELECT namebelongs_to_01 belongs_to_02, valid_since, valid_until FROM segment_id where belongs_to_01=10060
+182 	Nagelgasse (1400)     10060 	10060001 1400-01-01 3000-01-01
+29 	Eiergasse (1500-1945) 10060 	10060002 1500-01-01 1945-05-08
+106 	Reezengasse (1600)    10060 	10060003 1600-01-01 1862-03-10
+```
 ---
 
 2015-05-02: Mark Johnson, Berlin Germany
