@@ -69,8 +69,8 @@ Sample 02:
 
 We have created (in QGIS) a set of historical street geometries (Green line).
 
-The house number '1' (Red/Yellow Star) of each street belongs to a specific (historical) city districts
-* `belongs_to_01`: which is a number
+The house number '1' (Red/Yellow Star) of each street belongs to a specific (historical) city district
+* `belongs_to_01`: which is a number of the city district
 
  ![Berlin map of 1826 with streets as of 1789](images/1826.Berlin_Streets_1786.png)
 
@@ -90,6 +90,45 @@ SELECT id_segment,name, notes, text, belongs_to_01, 0 AS belongs_to_02, valid_si
 FROM berlin_segments_create
 GROUP BY name
 ORDER BY belongs_to_01, valid_since, valid_until,name;
+```
+
+**Step 02**:
+
+Create a temporary work-table in memory using `spatialite_gui`
+
+```sql
+ATTACH DATABASE ':memory:' AS db_memory;
+PRAGMA db_memory.recursive_triggers = on;
+
+DROP TABLE IF EXISTS db_memory.target;
+CREATE TABLE db_memory.target 
+(
+ id_segment INTEGER  PRIMARY KEY, 
+ name TEXT,
+ belongs_to_01 INTEGER NOT NULL,
+ belongs_to_02 INTEGER NOT NULL
+);
+```
+Create an **INSERT** `trigger` that will run **after** an INSERT has been done.
+
+```sql
+DROP TRIGGER IF EXISTS t_generate_series;
+CREATE TEMP TRIGGER t_generate_series
+ AFTER INSERT ON db_memory.target
+ WHEN
+  NEW.belongs_to_02 = 0
+  BEGIN
+   UPDATE target SET 
+    belongs_to_02 = 
+    (
+     (NEW.belongs_to_01*1000)+
+     (
+      SELECT count(belongs_to_01) 
+      FROM target 
+      WHERE target.belongs_to_01=NEW.belongs_to_01
+     )
+    ) WHERE id_segment = NEW.id_segment;
+  END;
 ```
 
 ---
