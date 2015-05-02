@@ -61,6 +61,8 @@ num_geometries
 ```
 
 ---
+
+<a name="generate_id_from_another_id"/>
 Sample 02:
 
 **What we have**:
@@ -68,6 +70,8 @@ Sample 02:
 We have created (in QGIS) a set of historical street geometries.
 The house number '1' of each street belongs to a specific (historical) city districts
 * `belongs_to_01`: which is a number
+
+ ![Berlin map of 1826 with streets as of 1789](images/1826.Berlin_Streets_1786.png)
 
 **Goal**:
 
