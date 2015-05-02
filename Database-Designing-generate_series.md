@@ -67,9 +67,9 @@ Sample 02 (Generate an id from another id-base):
 
 **What we have**:
 
-We have created (in QGIS) a set of historical street geometries (Green line).
+We have created (in QGIS) a set of historical street geometries (Green lines).
 
-The house number '1' (Red/Yellow Star) of each street belongs to a specific (historical) city district
+The house number '1' (Red/Yellow Stars) of each street belongs to a specific (historical) city district
 * `belongs_to_01`: which is a number of the city district
 
  ![Berlin map of 1826 with streets as of 1789](images/1826.Berlin_Streets_1786.png)
