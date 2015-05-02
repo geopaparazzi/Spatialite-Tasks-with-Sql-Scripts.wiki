@@ -76,13 +76,19 @@ The house number '1' (Red/Yellow Stars) of each street belongs to a specific (hi
 
 **Goal**:
 
-We want to generate a street-number based on the city district number.
+We want to generate a street-number based on the city district number
 * the oldest street coming first
+
+When there is a common date
+* `extinct` streets will come first and then sorted by name
+
+---
 
 **Step 01**:
 * create a temporary table with **unique** names, sorted by date (valid_since, valid_until, name)
    * `GROUP BY` will insure that **name** is unique
    * `belongs_to_02` is a placeholder for the street-number
+   * 289 rows from 302
 
 ```sql
 CREATE TABLE segment_id AS
@@ -91,6 +97,8 @@ FROM berlin_segments_create
 GROUP BY name
 ORDER BY belongs_to_01, valid_since, valid_until,name;
 ```
+
+---
 
 **Step 02**:
 
@@ -116,7 +124,7 @@ DROP TRIGGER IF EXISTS t_generate_series;
 CREATE TEMP TRIGGER t_generate_series
  AFTER INSERT ON db_memory.target
  WHEN
-  # when an INSERT is done with the value '0' only
+  # runs only when an INSERT is done with the value '0'
   NEW.belongs_to_02 = 0
   BEGIN
    UPDATE target SET 
@@ -135,6 +143,7 @@ CREATE TEMP TRIGGER t_generate_series
 **Note**:
 * this must be done **AFTER** a record has been INSERTed!
    * changing the given value (NEW.belongs_to_02) during a INSERT is **not** possible
+      * `BEFORE INSERT ON db_memory.target` **cannot** be used
 
 ---
 **Step 03**:
@@ -145,6 +154,8 @@ INSERT INTO db_memory.target
 SELECT id_segment,name, belongs_to_01,0 FROM segment_id;
 SELECT * FROM db_memory.target ORDER BY belongs_to_01,belongs_to_02; 
 ```
+The trigger will run after each INSERT (i.e 289 times).
+
 ---
 **Step 04**:
 Update the source-table
