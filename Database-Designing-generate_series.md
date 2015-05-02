@@ -135,6 +135,7 @@ CREATE TEMP TRIGGER t_generate_series
 **Note**:
 * this must be done **AFTER** a record has been INSERTed!
    * changing the given value (NEW.belongs_to_02) during a INSERT is **not** possible
+
 ---
 
 2015-05-02: Mark Johnson, Berlin Germany
