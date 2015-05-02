@@ -163,13 +163,13 @@ DETACH DATABASE db_memory;
 ```
 ---
 
-*Result**:
-```
+**Result**:
+```sql
 # 10060 = 'Bezirk 6 - Rathhaus, Alt-Berlin'
 SELECT namebelongs_to_01 belongs_to_02, valid_since, valid_until FROM segment_id where belongs_to_01=10060
-182 	Nagelgasse (1400)     10060 	10060001 1400-01-01 3000-01-01
-29 	Eiergasse (1500-1945) 10060 	10060002 1500-01-01 1945-05-08
-106 	Reezengasse (1600)    10060 	10060003 1600-01-01 1862-03-10
+182 	Nagelgasse  (1400)      10060 	10060001 1400-01-01 3000-01-01
+29 	Eiergasse   (1500-1945) 10060 	10060002 1500-01-01 1945-05-08
+106 	Reezengasse (1600)      10060 	10060003 1600-01-01 1862-03-10
 ```
 ---
 
