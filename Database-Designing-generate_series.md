@@ -61,7 +61,34 @@ num_geometries
 ```
 
 ---
+Sample 02:
 
-2014-05-08: Mark Johnson, Berlin Germany
+**What we have**:
+
+We have created (in QGIS) a set of historical street geometries.
+The house number '1' of each street belongs to a specific (historical) city districts
+* `belongs_to_01`: which is a number
+
+**Goal**:
+
+We want to generate a street-number based on the city district number.
+* the oldest street coming first
+
+**Step 01**:
+* create a temporary table with **unique** names, sorted by date (valid_since, valid_until, name)
+   * `GROUP BY` will insure that **name** is unique
+   * `belongs_to_02` is a placeholder for the street-number
+
+```sql
+CREATE TABLE segment_id AS
+SELECT id_segment,name, notes, text, belongs_to_01, 0 AS belongs_to_02, valid_since, valid_until
+FROM berlin_segments_create
+GROUP BY name
+ORDER BY belongs_to_01, valid_since, valid_until,name;
+```
+
+---
+
+2015-05-02: Mark Johnson, Berlin Germany
 
 ---
