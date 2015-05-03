@@ -124,13 +124,13 @@ DROP TRIGGER IF EXISTS t_generate_series;
 CREATE TEMP TRIGGER t_generate_series
  AFTER INSERT ON db_memory.target
  WHEN
-  # runs only when an INSERT is done with the value '0'
+  --- runs only when an INSERT is done with the value '0'
   NEW.belongs_to_02 = 0
   BEGIN
    UPDATE target SET 
     belongs_to_02 = 
     (
-     # make room for values 1-999 per district
+     --- make room for values 1-999 per district
      (NEW.belongs_to_01*1000)+
      ( # count the amount that have been INSERTed already
       SELECT count(belongs_to_01) 
