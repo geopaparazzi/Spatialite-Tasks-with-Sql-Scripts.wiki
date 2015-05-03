@@ -132,7 +132,7 @@ CREATE TEMP TRIGGER t_generate_series
     (
      --- make room for values 1-999 per district
      (NEW.belongs_to_01*1000)+
-     ( # count the amount that have been INSERTed already
+     ( --- count the amount that have been INSERTed already
       SELECT count(belongs_to_01) 
       FROM target 
       WHERE target.belongs_to_01=NEW.belongs_to_01
