@@ -143,8 +143,8 @@ Band 2 Block=2104x1 Type=Byte, ColorInterp=Green
 Band 3 Block=2104x1 Type=Byte, ColorInterp=Blue
   NoData Value=192
 ```
+Here you can see that the `NoData` value has been retained.
 
----
 ---
 <a name="qgis_output"/>
 
@@ -162,7 +162,7 @@ When `1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panoram
       * `red` from streets that existed in 1844
          * some streets have been added or extended
 
-![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.qgis.png)
+![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.area_rote_rathausturm_panorama.png.qgis.png)
 
 
 ---
