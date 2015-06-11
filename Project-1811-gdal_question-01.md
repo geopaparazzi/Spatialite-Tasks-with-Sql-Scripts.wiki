@@ -47,8 +47,8 @@ When completed, you should find 2 files:
   </Metadata>
 </PAMDataset>
 ```
-
 **Question**: why is there no `Nodata Value` ?
+
 ---
 
 ```bash
