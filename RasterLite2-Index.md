@@ -14,8 +14,12 @@ This is a collection of `RasterLite2` specific spatialite issues
 [--> 'Index Page for GeoPackage'] (GeoPackage-Index)
 
 ---
+<a name="projects"/>
+* [['1811.Neuester_Grundriss_von_Berlin '|Configuration-used-presently]]
+   * [['Spatialite only'|Configuration-used-presently#project_4.3.0]] 
+---
 <a name="commands"/>
-* `Commands`:
+* `Commands`: (Note 20150611: this is outdated die to changes in the api)
    * ['RL2_GetMapImage'] (RL2_GetMapImage)
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
@@ -46,6 +50,6 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 
-2014-06-11: Mark Johnson, Berlin Germany
+2015-06-11: Mark Johnson, Berlin Germany
 
 ---
