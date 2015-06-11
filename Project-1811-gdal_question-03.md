@@ -151,7 +151,7 @@ Here you can see that the `NoData` value has been retained.
 <a name="gimp_output"/>
 
 When `1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png` is opened in `gimp`
-* you can see the transparent portion in a gab of the image that remained while removing the folds in the original image
+* you can see the transparent portion in a gap of the image that remained while removing the folds in the original image
 
 ![Gimp : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.area_rote_rathausturm_panorama.png.gimp.png)
 ---
