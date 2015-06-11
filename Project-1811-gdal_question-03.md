@@ -51,7 +51,7 @@ Parameters:
 
 * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
    * `24800 21300 25800 20700`
-      * wms `BBOX`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)]
+      * `-te`, which is the same as a wms `BBOX`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)]
          * `24800,20700,25800,21300`
             * do not get confused (as I just did) at the different order
 
