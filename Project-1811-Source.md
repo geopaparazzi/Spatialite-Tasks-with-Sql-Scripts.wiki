@@ -77,7 +77,7 @@ Original Copyright from Wikimedia Commons:
 
 <table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
  <tr>
-  <td width="64">
+  <td width="75">
    <img alt="Public domain" src="images/PD-icon.svg.png" title="Public domain" width="64" height="64"/>
   </td>
   <td>
