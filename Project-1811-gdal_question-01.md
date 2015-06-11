@@ -146,10 +146,18 @@ gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 ---
 <a name="gimp_output"/>
 
+When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `gimp`
+* you can see the transparent portion
+
+![Gimp : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.gimp.png)
 
 ---
 <a name="qgis_output"/>
 
+When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `gimp`
+* you can see the transparent portion
+
+![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.qgis.png)
 ---
 2015-06-11: Mark Johnson, Berlin Germany
 
