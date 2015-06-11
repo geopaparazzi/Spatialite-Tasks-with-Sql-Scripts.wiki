@@ -147,15 +147,26 @@ gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 <a name="gimp_output"/>
 
 When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `gimp`
-* you can see the transparent portion
+* you can see the transparent portion in the top/left portion of the image
 
 ![Gimp : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.gimp.png)
 
 ---
 <a name="qgis_output"/>
 
-When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `gimp`
-* you can see the transparent portion
+When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `QGIS`
+* a simple `Drag and Drop` can be done
+* whereby the created file
+   * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml`
+      * must remain in the same directory as the png
+* In QGIS, I use `170, 170, 127` (goldish) as the default background colour
+   * since the default white of QGIS is, strangely enough, often used
+      * as apposed to my `goldish` colour
+* To insure that the position information is correct
+   * I have activated street geometries
+      * `green` from streets that existed in 1786
+      * `red` from streets that existed in 1844
+         * some streets have been added or extended
 
 ![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.qgis.png)
 ---
