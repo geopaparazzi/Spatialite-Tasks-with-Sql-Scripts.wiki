@@ -10,6 +10,8 @@
 
 [--> 'Result of gdalinfo'] (#gdalinfo_output)
 
+[--> 'Output of gdal_translate shown in gimp'] (#gimp_output)
+
 [--> 'Output of gdal_translate shown in QGIS'] (#qgis_output)
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
