@@ -7,10 +7,11 @@
 [--> 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
 
 [--> 'Answer to question 2: Can I used gdal_rasterize to draw shape over the GeoTIFF with
-tranparency'] (Project-1811-gdal_question-02)
+transparency'] (Project-1811-gdal_question-02)
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
 with the same transparency preserved.'] (Project-1811-gdal_question-03)
+
 ---
 <a name="gdal_question"/>
 ```
