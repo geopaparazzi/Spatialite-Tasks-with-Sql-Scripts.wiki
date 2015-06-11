@@ -12,7 +12,7 @@ Based on this source file, an attempt will be made to show how different tasks m
 ---
 <a name="source_original"/>
 `1811.Neuester_Grundriss_von_Berlin.5800.3068.tif`
-* [['1811.Neuester_Grundriss_von_Berlin - source Original Image '|Configuration-used-presently]]
+* [['1811.Neuester_Grundriss_von_Berlin - source Original Image '|Project-1811-Source]]
    * [['Spatialite only'|Configuration-used-presently#project_4.3.0]]
 
 ---
