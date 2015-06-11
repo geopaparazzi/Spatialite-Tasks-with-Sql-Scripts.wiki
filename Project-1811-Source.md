@@ -2,13 +2,24 @@
 
 [<-- 'Project 1811'] (Project-1811-Index)
 
+[--> 'Source: Zentral- und Landesbibliothek Berlin'] (#zlb_source)
+
+[--> 'Source: Wikimedia Commons'] (#wiki_source)
+
+[--> 'Description: Wikimedia Commons'] (#wiki_description)
+
+[--> 'Copyright: Wikimedia Commons'] (#wiki_copyright)
 
 ---
 
 There are 2 sources for this image
+
+<a name="zlb_source"/>
 * [['Zentral- und Landesbibliothek Berlin: Description'|http://opus.kobv.de/zlb/volltexte/2011/10430/]]
    * [['Download Image as Pdf (15.2 MB)'|http://opus.kobv.de/zlb/volltexte/2011/10430/pdf/B_54_1811_1_a.pdf]]
 
+
+<a name="wiki_source"/>
 * [['Wikimedia Commons: Selter_Grundriss_von_Berlin_1811.jpg'|https://commons.wikimedia.org/wiki/File:Selter_Grundriss_von_Berlin_1811.jpg]]
    * [['Interactive large-image-viewer'|http://tools.wmflabs.org/zoomviewer/index.php?f=Selter_Grundriss_von_Berlin_1811.jpg]]
       * **Note:** 20150611: this no longer works correctly
@@ -16,6 +27,7 @@ There are 2 sources for this image
 
 
 ---
+<a name="wiki_description"/>
 
 Original Description from Wikimedia Commons:
 
@@ -53,6 +65,9 @@ Original Description from Wikimedia Commons:
  </tr>
 </table>
 
+---
+<a name="wiki_copyright"/>
+
 Original Copyright from Wikimedia Commons:
 
 <table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
@@ -63,8 +78,6 @@ Original Copyright from Wikimedia Commons:
   <td>
    <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
    <p><span lang="en" class="description en"><i>This applies to Australia, the European Union and those countries with a copyright term of <b>life of the author plus 70 years</b>.</i></span></p>
-   <hr />
-   <p><img alt="Dialog-warning.svg" src="//upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/26px-Dialog-warning.svg.png" width="26" height="26" srcset="//upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/39px-Dialog-warning.svg.png 1.5x, //upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/52px-Dialog-warning.svg.png 2x" data-file-width="48" data-file-height="48" /> <small><span lang="en" class="description en">You must also include a <a href="/wiki/Commons:Copyright_tags#United_States" title="Commons:Copyright tags">United States public domain tag</a> to indicate why this work is in the public domain in the United States. Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Colombia has 80 years, and Guatemala and Samoa have 75 years, Russia has 74 years for some authors. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href="//en.wikipedia.org/wiki/rule_of_the_shorter_term" class="extiw" title="w:rule of the shorter term">rule of the shorter term</a>. Côte d'Ivoire has a general copyright term of 99 years and Honduras has 75 years, but they <i>do</i> implement the rule of the shorter term.</span></small></p>
    <hr />
   </td>
  </tr>
