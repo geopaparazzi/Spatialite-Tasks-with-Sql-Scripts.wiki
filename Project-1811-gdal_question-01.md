@@ -4,8 +4,20 @@
 
 [<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
 
----
+[--> 'Question 01'] (#gdal_question)
 
+[--> 'Result of gdal_translate'] (#gdal_translate_output)
+
+[--> 'Result of gdalinfo'] (#gdalinfo_output)
+
+[--> 'Usage of cutline with of gdalwarp'] (#gdalwarp_output)
+
+[--> 'Output of gdal_translate shown in gimp'] (#gimp_output)
+
+[--> 'Output of gdal_translate shown in QGIS'] (#qgis_output)
+
+---
+<a name="gdal_question"/>
 `1. Can I create a transparent GeoTIFF like PNG with alpha channel ?`
 * yes, for this you can use [['gdal_translate' | http://www.gdal.org/gdal_translate.html]]
 
@@ -26,6 +38,7 @@ Parameters:
 * `output-file`
 
 --
+<a name="gdal_translate_output"/>
 When completed, you should find 2 files:
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png`
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml`
@@ -50,7 +63,7 @@ When completed, you should find 2 files:
 **Question**: why is there no `Nodata Value` ?
 
 ---
-
+<a name="gdalinfo_output"/>
 Check the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
 ```bash
 gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
@@ -109,12 +122,13 @@ Band 3 Block=11767x1 Type=Byte, ColorInterp=Blue
 ```
 
 ---
+<a name="gdalwarp_output"/>
 When creating the geo-referenced image with [['gdalwarp' | http://www.gdal.org/gdalwarp.html]]
 * the outer portion of the map was cut out
    * the cut out portion, still remain in the image
       * will have the NoData value of `192`
 
-```
+```bash
 # Creating output file that is 11767P x 8826L.
 gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 -crop_to_cutline -cutline qgis/berlin_segments_qgis.db \
@@ -126,8 +140,16 @@ gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 -to 'TIFFTAG_DOCUMENTNAME=1811 Grundriss von Berlin mit Stadtbezirke - 1:5800' \
 -to 'TIFFTAG_ARTIST=mj10777.de.eu' \
 -to 'TIFFTAG_SOFTWARE=srid=3068;bbox=bbox=22513,18601,28105,22930;scale=1:5800;area=5592x4194=23452848' \
- -to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php 
+-to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php 
 ```
+
+---
+<a name="gimp_output"/>
+
+
+---
+<a name="qgis_output"/>
+
 ---
 2015-06-11: Mark Johnson, Berlin Germany
 
