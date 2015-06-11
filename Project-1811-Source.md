@@ -29,6 +29,7 @@ There are 2 sources for this image
 
 I downloaded the PDF and saved the image as a TIF file
 
+![Preview : 1811.Neuester_Grundriss_von_Berlin](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.600_435.png)
 
 ---
 <a name="wiki_description"/>
@@ -77,7 +78,7 @@ Original Copyright from Wikimedia Commons:
 <table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
  <tr>
   <td>
-   <img alt="Public domain" src="//upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/64px-PD-icon.svg.png" title="Public domain" width="64" height="64" srcset="//upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/96px-PD-icon.svg.png 1.5x, //upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/128px-PD-icon.svg.png 2x" data-file-width="196" data-file-height="196" />
+   <img alt="Public domain" src="images/PD-icon.svg.png" title="Public domain" width="64" height="64"/>
   </td>
   <td>
    <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
