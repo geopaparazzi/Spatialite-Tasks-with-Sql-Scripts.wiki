@@ -152,7 +152,7 @@ gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 ---
 <a name="gimp_output"/>
 
-When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `gimp`
+When `1811.Neuester_Grundriss_von_Berlin.5800.3068.png` is opened in `gimp`
 * you can see the transparent portion in the top/left portion of the image
 
 ![Gimp : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.gimp.png)
@@ -160,7 +160,7 @@ When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `gimp`
 ---
 <a name="qgis_output"/>
 
-When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `QGIS`
+When `1811.Neuester_Grundriss_von_Berlin.5800.3068.png` is opened in `QGIS`
 * a simple `Drag and Drop` can be done
 * whereby the created file
    * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml`
