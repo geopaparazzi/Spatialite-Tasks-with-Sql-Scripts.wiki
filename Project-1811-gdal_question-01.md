@@ -160,7 +160,7 @@ When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `QGIS`
    * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml`
       * must remain in the same directory as the png
 * In QGIS, I use `170, 170, 127` (goldish) as the default background colour
-   * since the default white of QGIS is, strangely enough, often used
+   * since the default `white` of QGIS is, strangely enough, often used in images
       * as apposed to my `goldish` colour
 * To insure that the position information is correct
    * I have activated street geometries
@@ -169,6 +169,8 @@ When `1811.Neuester_Grundriss_von_Berlin.5800.png` is opened in `QGIS`
          * some streets have been added or extended
 
 ![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.qgis.png)
+
+
 ---
 2015-06-11: Mark Johnson, Berlin Germany
 
