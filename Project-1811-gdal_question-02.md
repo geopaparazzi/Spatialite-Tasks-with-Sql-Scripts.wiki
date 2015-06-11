@@ -64,7 +64,8 @@ Parameters:
          * thus `SELECT soldner_segment FROM segments_berlin_1786`
             * `soldner_segment` will be used
                * **Warning**: this will cause the created line to be 1 pixel wide
-       * `ST_Buffer()`
+       * `ST_Buffer()`: this will set the width of the created line
+          * sample found here: [['Controlling output linewidth linestyle using gdal_rasterize shapefile shp to Geotiff'|http://gis.stackexchange.com/questions/80684/controlling-output-linewidth-linestyle-using-gdal-rasterize-shapefile-shp-to-geo]]
 * `ogr-source`
 * `output-file`
 
