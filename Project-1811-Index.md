@@ -17,8 +17,8 @@ Based on this source file, an attempt will be made to show how different tasks m
 
 ---
 <a name="gdal_question"/>
-* [['Gdal Question Creating a transparent GeoTIFF, writing shape data
-        over it, reading GeoTIFF writing as PNG with transparency.'|Project-1811-gdal_question]]
+
+* [['Gdal Question  from 2015-06-10'|Project-1811-gdal_question]]
 
 ---
 2015-06-11: Mark Johnson, Berlin Germany
