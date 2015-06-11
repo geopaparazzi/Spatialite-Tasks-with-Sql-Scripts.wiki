@@ -93,12 +93,12 @@ segments_berlin_1786_green.tif
 * the order is **important**
    * that that comes last, wins (i.e. will be shown)
       * in this case I want the 'younger/red/1844' streets 
-         * to over-painted by the 'older/green/1786' streets
+         * to be over-painted by the 'older/green/1786' streets
             * both should over-paint the map
 
 ```bash
 gdalbuildvrt -overwrite -b 1 -b 2 -b 3 -resolution highest -vrtnodata '192' -input_file_list 1811.Neuester_Grundriss_von_Berlin.streets.txt 1811.Neuester_Grundriss_von_Berlin.streets.vrt
-# create the final png
+# create the final png, after checking the .vrt file in QGIS
 gdal_translate -of PNG  1811.Neuester_Grundriss_von_Berlin.streets.vrt 1811.Neuester_Grundriss_von_Berlin.streets.3068.png
 ```
 
