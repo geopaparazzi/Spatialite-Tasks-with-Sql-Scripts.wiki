@@ -69,6 +69,7 @@ Parameters:
           * the exact meaning of the secon vlaue (`2.5`) is not clear to me
              * but the result a 10 pixels
 * `ogr-source`
+   * in this case I used a `spatialite` database
 * `output-file`
 
 **Note:**
@@ -76,6 +77,34 @@ Parameters:
    * and thus show up correctly in QGIS (otherwise the lines are black, Grayscale)
 
 ---
+Next step: combine the 3 images with:
+* [['gdalbuildvrt' | http://www.gdal.org/gdalbuildvrt.html]]
+   * first create a file with a list of the input-images
+      * `1811.Neuester_Grundriss_von_Berlin.streets.txt` 
+      * for use with the `-input_file_list` parameter
+
+```bash
+1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png
+segments_berlin_1844_red.tif
+segments_berlin_1786_green.tif
+```
+
+**Note**:
+* the order is **important**
+   * that that comes last, wins (i.e. will be shown)
+      * in this case I want the 'younger' street to over-paint- the 'older'
+         * both should over-paint the map
+
+```bash
+gdalbuildvrt -overwrite -b 1 -b 2 -b 3 -resolution highest -vrtnodata '192' -input_file_list 1811.Neuester_Grundriss_von_Berlin.streets.txt 1811.Neuester_Grundriss_von_Berlin.streets.vrt
+# create the final png
+gdal_translate -of PNG  1811.Neuester_Grundriss_von_Berlin.streets.vrt 1811.Neuester_Grundriss_von_Berlin.streets.3068.png
+```
+
+---
+The final result of `1811.Neuester_Grundriss_von_Berlin.streets.3068.png`:
+
+![PNG : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.streets.3068.png)
 
 ---
 
