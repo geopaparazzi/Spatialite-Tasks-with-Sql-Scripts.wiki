@@ -23,6 +23,7 @@ transparency`
 **Goal**:
 * create an png image 
    * which is a combination of the pgn-image created in [['Question 3' | Project-1811-gdal_question-03]]
+
 ![QGIS : ](1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png)
 
    * a rasterized image of the streets of 1786 (in green - 0,173,83)
@@ -42,9 +43,9 @@ Parameters:
 
  * `-te`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)]
          * `24800,20700,25800,21300`
-      * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
-         * `24800 21300 25800 20700`
-            * do not get confused at the different order between `-te` and `projwin`
+            * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
+               * `24800 21300 25800 20700`
+                  * do not get confused at the different order between `-te` and `projwin`
 * `-tr` (xres yres)
    * `0.475211759942328 0.475212956422887`
       * use the resolution found in the final png-image with `gdalinfo`
