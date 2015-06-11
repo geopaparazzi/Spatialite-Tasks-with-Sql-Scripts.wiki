@@ -6,11 +6,18 @@
 
 [--> 'Question 02'] (#gdal_question)
 
+[--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
+with the same transparency preserved.'] (Project-1811-gdal_question-03)
+
+[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
+
 ---
 
 <a name="gdal_question"/>
-`1. Can I create a transparent GeoTIFF like PNG with alpha channel ?`
-* yes, for this you can use [['gdal_translate' | http://www.gdal.org/gdal_translate.html]]
+`2. Can I used gdal_rasterize to draw shape over the GeoTIFF with
+transparency`
+* yes, you can use [['gdal_rasterize' | http://www.gdal.org/gdal_rasterize.html]]
+   * `TODO`: I myself rarely use this command, but will work it out
 
 ![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.qgis.png)
 
