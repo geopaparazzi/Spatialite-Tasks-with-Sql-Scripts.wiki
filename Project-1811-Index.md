@@ -3,6 +3,7 @@
 [--> 'Information about original source of Image'] (#source_original)
 
 [--> 'Question of 2015-06-10 from gdal-dev'] (#gdal_question)
+
 ---
 Based on this source file, an attempt will be made to show how diff rent tasks may be achieved
 * `gdal` commands
