@@ -17,6 +17,7 @@ There are 2 sources for this image
 
 ---
 
+Original Description from Wikimedia Commons:
 
 <table  style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
@@ -52,6 +53,27 @@ There are 2 sources for this image
  </tr>
 </table>
 
+Original Copyright from Wikimedia Commons:
+
+<table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
+ <tr>
+  <td>
+   <img alt="Public domain" src="//upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/64px-PD-icon.svg.png" title="Public domain" width="64" height="64" srcset="//upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/96px-PD-icon.svg.png 1.5x, //upload.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/128px-PD-icon.svg.png 2x" data-file-width="196" data-file-height="196" />
+  </td>
+  <td>
+   <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
+   <p><span lang="en" class="description en"><i>This applies to Australia, the European Union and those countries with a copyright term of <b>life of the author plus 70 years</b>.</i></span></p>
+   <hr />
+   <p><img alt="Dialog-warning.svg" src="//upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/26px-Dialog-warning.svg.png" width="26" height="26" srcset="//upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/39px-Dialog-warning.svg.png 1.5x, //upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Dialog-warning.svg/52px-Dialog-warning.svg.png 2x" data-file-width="48" data-file-height="48" /> <small><span lang="en" class="description en">You must also include a <a href="/wiki/Commons:Copyright_tags#United_States" title="Commons:Copyright tags">United States public domain tag</a> to indicate why this work is in the public domain in the United States. Note that a few countries have copyright terms longer than 70 years: Mexico has 100 years, Colombia has 80 years, and Guatemala and Samoa have 75 years, Russia has 74 years for some authors. This image may <i>not</i> be in the public domain in these countries, which moreover do <i>not</i> implement the <a href="//en.wikipedia.org/wiki/rule_of_the_shorter_term" class="extiw" title="w:rule of the shorter term">rule of the shorter term</a>. Côte d'Ivoire has a general copyright term of 99 years and Honduras has 75 years, but they <i>do</i> implement the rule of the shorter term.</span></small></p>
+   <hr />
+  </td>
+ </tr>
+ <tr>
+  <td colspan="2">
+   <center><span style="font-size:x-small;line-height:140%" class="plainlinks"><a rel="nofollow" class="external text" href="https://creativecommons.org/publicdomain/mark/1.0/deed.en">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a></span></center>
+  </td>
+ </tr>
+</table>
 
 ---
 2015-06-11: Mark Johnson, Berlin Germany
