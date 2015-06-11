@@ -29,7 +29,8 @@ Parameters:
 When completed, you should find 2 files:
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png`
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml`
-   * ```xml
+   * which contains the georefenced information from the GeoTiff
+```xml
 <PAMDataset>
   <SRS>PROJCS["DHDN / Soldner Berlin",GEOGCS["DHDN",DATUM["Deutsches_Hauptdreiecksnetz",SPHEROID["Bessel 1841",6377397.155,299.1528128000033,AUTHORITY["EPSG","7004"]],TOWGS84[598.1,73.7,418.2,0.202,0.045,-2.455,6.7],AUTHORITY["EPSG","6314"]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433],AUTHORITY["EPSG","4314"]],PROJECTION["Cassini_Soldner"],PARAMETER["latitude_of_origin",52.41864827777778],PARAMETER["central_meridian",13.62720366666667],PARAMETER["false_easting",40000],PARAMETER["false_northing",10000],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AUTHORITY["EPSG","3068"]]</SRS>
   <GeoTransform>  2.2513618545924408e+04,  4.7521175994232767e-01,  0.0000000000000000e+00,  2.2930571001377259e+04,  0.0000000000000000e+00, -4.7521295642288719e-01</GeoTransform>
