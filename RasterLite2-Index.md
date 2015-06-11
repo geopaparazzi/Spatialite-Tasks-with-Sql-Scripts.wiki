@@ -15,7 +15,7 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 <a name="projects"/>
-* [['1811.Neuester_Grundriss_von_Berlin '|Project-1811-Index]]
+* [['Project 1811: 1811.Neuester_Grundriss_von_Berlin '|Project-1811-Index]]
 
 ---
 <a name="commands"/>
