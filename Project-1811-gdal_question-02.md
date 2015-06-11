@@ -24,7 +24,7 @@ transparency`
 * create an png image 
    * which is a combination of the pgn-image created in [['Question 3' | Project-1811-gdal_question-03]]
 
-![QGIS : ](1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png)
+![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png)
 
    * a rasterized image of the streets of 1786 (in green - 0,173,83)
    * a rasterized image of the streets of 1844 (in red - 255,0,0)
