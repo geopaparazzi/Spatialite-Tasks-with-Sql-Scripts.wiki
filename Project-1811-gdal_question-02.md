@@ -17,7 +17,7 @@ with the same transparency preserved.'] (Project-1811-gdal_question-03)
 `2. Can I used gdal_rasterize to draw shape over the GeoTIFF with
 transparency`
 * yes, you can use [['gdal_rasterize' | http://www.gdal.org/gdal_rasterize.html]]
-   * `TODO`: I myself rarely use this command, but will work it out
+   * together with [['gdalbuildvrt' | http://www.gdal.org/gdalbuildvrt.html]] and [['gdal_translate' | http://www.gdal.org/gdal_translate.html]] 
 
 ---
 **Goal**:
