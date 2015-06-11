@@ -15,8 +15,8 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 <a name="projects"/>
-* [['1811.Neuester_Grundriss_von_Berlin '|Configuration-used-presently]]
-   * [['Spatialite only'|Configuration-used-presently#project_4.3.0]] 
+* [['1811.Neuester_Grundriss_von_Berlin '|Project-1811-Index]]
+
 ---
 <a name="commands"/>
 * `Commands`: (Note 20150611: this is outdated die to changes in the api)
