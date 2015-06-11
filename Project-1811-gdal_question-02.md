@@ -57,7 +57,7 @@ Parameters:
    * `red` : 255,0,0
 * `-init`:  Pre-initialize the output image bands
    * 192
-* `-ot`:  Pre-initialize the output image bands
+* `-ot`:  for an RGB Image
    * Byte
 * `-sql`
    * this is needed for 2 reasons:
