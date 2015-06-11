@@ -116,7 +116,17 @@ When creating the geo-referenced image with [['gdalwarp' | http://www.gdal.org/g
 
 ```
 # Creating output file that is 11767P x 8826L.
-gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 -crop_to_cutline -cutline qgis/berlin_segments_qgis.db  -csql "SELECT soldner_polygon FROM berlin_polygons_create WHERE (name = '1811.Neuester_Grundriss_von_Berlin');" -r lanczos  -co COMPRESS=DEFLATE -co PREDICTOR=2 -co ZLEVEL=9  -co BIGTIFF=IF_SAFER  -srcnodata 192 -dstnodata 192 -to 'TIFFTAG_DATETIME=1811' -to 'TIFFTAG_IMAGEDESCRIPTION=Grundriss von Berlin / von neuem aufgenommen und mit Genehmigung der Königl. Academie der Wissenschaften hrsg. von J. C. Selter. Gestochen von C. Mare, 1811' -to 'TIFFTAG_DOCUMENTNAME=1811 Grundriss von Berlin mit Stadtbezirke - 1:5800' -to 'TIFFTAG_ARTIST=mj10777.de.eu' -to 'TIFFTAG_SOFTWARE=srid=3068;bbox=bbox=22513,18601,28105,22930;scale=1:5800;area=5592x4194=23452848' -to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php 
+gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
+-crop_to_cutline -cutline qgis/berlin_segments_qgis.db \
+-csql "SELECT soldner_polygon FROM berlin_polygons_create WHERE (name = '1811.Neuester_Grundriss_von_Berlin');" \
+-r lanczos  -co COMPRESS=DEFLATE -co PREDICTOR=2 -co ZLEVEL=9  -co BIGTIFF=IF_SAFER \
+-srcnodata 192 -dstnodata 192 \
+-to 'TIFFTAG_DATETIME=1811' \
+-to 'TIFFTAG_IMAGEDESCRIPTION=Grundriss von Berlin / von neuem aufgenommen und mit Genehmigung der Königl. Academie der Wissenschaften hrsg. von J. C. Selter. Gestochen von C. Mare, 1811' \
+-to 'TIFFTAG_DOCUMENTNAME=1811 Grundriss von Berlin mit Stadtbezirke - 1:5800' \
+-to 'TIFFTAG_ARTIST=mj10777.de.eu' \
+-to 'TIFFTAG_SOFTWARE=srid=3068;bbox=bbox=22513,18601,28105,22930;scale=1:5800;area=5592x4194=23452848' \
+ -to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php 
 ```
 ---
 2015-06-11: Mark Johnson, Berlin Germany
