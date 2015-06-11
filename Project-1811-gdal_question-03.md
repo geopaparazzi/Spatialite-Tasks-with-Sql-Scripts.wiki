@@ -4,7 +4,7 @@
 
 [<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
 
-[--> 'Question 02'] (#gdal_question)
+[--> 'Question 03'] (#gdal_question)
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
 with the same transparency preserved.'] (Project-1811-gdal_question-03)
