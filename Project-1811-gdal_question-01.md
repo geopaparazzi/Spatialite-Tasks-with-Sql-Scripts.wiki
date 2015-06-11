@@ -107,6 +107,10 @@ Band 2 Block=11767x1 Type=Byte, ColorInterp=Green
 Band 3 Block=11767x1 Type=Byte, ColorInterp=Blue
   NoData Value=192
 ```
+
+---
+When creating the geo-referenced image with [['gdalwarp' | http://www.gdal.org/gdalwarp.html]]
+* the 
 ---
 2015-06-11: Mark Johnson, Berlin Germany
 
