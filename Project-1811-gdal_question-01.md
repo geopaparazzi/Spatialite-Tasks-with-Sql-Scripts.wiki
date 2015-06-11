@@ -64,7 +64,7 @@ When completed, you should find 2 files:
 
 ---
 <a name="gdalinfo_output"/>
-Check the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
+Checking the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
 ```bash
 gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
 ```
