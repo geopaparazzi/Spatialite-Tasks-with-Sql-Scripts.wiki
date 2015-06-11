@@ -3,8 +3,13 @@
 [<-- 'Project 1811'] (Project-1811-Index)
 
 
----
+[--> 'Full text of quetion'] (#gdal_question)
 
+[--> 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
+
+
+---
+<a name="gdal_question"/>
 ```
 Message: 1
 Date: Wed, 10 Jun 2015 07:48:15 +0530
