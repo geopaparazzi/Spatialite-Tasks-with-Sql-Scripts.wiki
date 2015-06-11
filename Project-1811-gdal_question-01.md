@@ -48,8 +48,64 @@ When completed, you should find 2 files:
 </PAMDataset>
 ```
 
+**Question**: why is there no `Nodata Value` ?
 ---
 
+```bash
+gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
+```
+
+will show the following:
+
+```bash
+Driver: PNG/Portable Network Graphics
+Files: 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
+       1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml
+Size is 11767, 8826
+Coordinate System is:
+PROJCS["DHDN / Soldner Berlin",
+    GEOGCS["DHDN",
+        DATUM["Deutsches_Hauptdreiecksnetz",
+            SPHEROID["Bessel 1841",6377397.155,299.1528128000033,
+                AUTHORITY["EPSG","7004"]],
+            TOWGS84[598.1,73.7,418.2,0.202,0.045,-2.455,6.7],
+            AUTHORITY["EPSG","6314"]],
+        PRIMEM["Greenwich",0],
+        UNIT["degree",0.0174532925199433],
+        AUTHORITY["EPSG","4314"]],
+    PROJECTION["Cassini_Soldner"],
+    PARAMETER["latitude_of_origin",52.41864827777778],
+    PARAMETER["central_meridian",13.62720366666667],
+    PARAMETER["false_easting",40000],
+    PARAMETER["false_northing",10000],
+    UNIT["metre",1,
+        AUTHORITY["EPSG","9001"]],
+    AUTHORITY["EPSG","3068"]]
+Origin = (22513.618545924407954,22930.571001377258654)
+Pixel Size = (0.475211759942328,-0.475212956422887)
+Metadata:
+  AREA_OR_POINT=Area
+  NODATA_VALUES=192 192 192
+  TIFFTAG_ARTIST=mj10777.de.eu
+  TIFFTAG_DATETIME=1811
+  TIFFTAG_DOCUMENTNAME=1811 Grundriss von Berlin mit Stadtbezirke - 1:5800
+  TIFFTAG_IMAGEDESCRIPTION=Grundriss von Berlin / von neuem aufgenommen und mit Genehmigung der Königl. Academie der Wissenschaften hrsg. von J. C. Selter. Gestochen von C. Mare, 1811
+  TIFFTAG_SOFTWARE=srid=3068;bbox=bbox=22513,18601,28105,22930;scale=1:5800;area=5592x4194=23452848
+Image Structure Metadata:
+  INTERLEAVE=PIXEL
+Corner Coordinates:
+Upper Left  (   22513.619,   22930.571) ( 13d22'10.12"E, 52d32' 4.50"N)
+Lower Left  (   22513.619,   18736.341) ( 13d22'10.91"E, 52d29'48.80"N)
+Upper Right (   28105.435,   22930.571) ( 13d27' 6.81"E, 52d32' 5.04"N)
+Lower Right (   28105.435,   18736.341) ( 13d27' 7.35"E, 52d29'49.34"N)
+Center      (   25309.527,   20833.456) ( 13d24'38.80"E, 52d30'56.94"N)
+Band 1 Block=11767x1 Type=Byte, ColorInterp=Red
+  NoData Value=192
+Band 2 Block=11767x1 Type=Byte, ColorInterp=Green
+  NoData Value=192
+Band 3 Block=11767x1 Type=Byte, ColorInterp=Blue
+  NoData Value=192
+```
 ---
 2015-06-11: Mark Johnson, Berlin Germany
 
