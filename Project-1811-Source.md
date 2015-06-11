@@ -82,7 +82,6 @@ Original Copyright from Wikimedia Commons:
   <td>
    <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
    <p><span lang="en" class="description en"><i>This applies to Australia, the European Union and those countries with a copyright term of <b>life of the author plus 70 years</b>.</i></span></p>
-   <hr />
   </td>
  </tr>
  <tr>
