@@ -17,7 +17,7 @@ There are 2 sources for this image
 
 ---
 
-```html
+
 <table  style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
   <td>Description<span>Selter Grundriss von Berlin 1811.jpg</span></td>
@@ -51,7 +51,7 @@ There are 2 sources for this image
   <td>Jean Chrétien Selter</td>
  </tr>
 </table>
-```
+
 
 ---
 2015-06-11: Mark Johnson, Berlin Germany
