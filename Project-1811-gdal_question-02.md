@@ -52,8 +52,9 @@ Parameters:
          * Pixel Size = (0.475211759942328,-0.475212956422887)
             * **Note:** the `yres` **must** be a positive value
 * `-burn` the RGB values desired
-   * `green (dark) : 0,173,83
-   * `red : 255,0,0
+   * `green (dark)` : 0,173,83
+      * `-burn 0 -burn 173 -burn 83`
+   * `red` : 255,0,0
 * `-init`:  Pre-initialize the output image bands
    * 192
 * `-ot`:  Pre-initialize the output image bands
