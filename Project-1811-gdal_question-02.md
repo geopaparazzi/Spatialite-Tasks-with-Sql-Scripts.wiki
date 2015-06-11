@@ -111,6 +111,9 @@ The final result of `1811.Neuester_Grundriss_von_Berlin.streets.3068.png`:
 
 ![PNG : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.streets.3068.png)
 
+All roads lead to Rome
+* this is one, of possibly, many
+
 ---
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
