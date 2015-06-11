@@ -25,6 +25,10 @@ There are 2 sources for this image
       * **Note:** 20150611: this no longer works correctly
          * which is a pity, because it was a very nice viewer
 
+---
+
+I downloaded the PDF and saved the image as a TIF file
+
 
 ---
 <a name="wiki_description"/>
