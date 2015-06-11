@@ -32,9 +32,9 @@ with the same transparency preserved.`
 * yes, you can use 
    * [['gdalwarp' | http://www.gdal.org/gdalwarp.html]] **or**
    * [['gdal_translate' | http://www.gdal.org/gdal_translate.html]] 
-      * since I have never done this with `gdal_translate`, I will us this
+      * since I have never done this with `gdal_translate`, I will use this
         * also since no **warping** is being done
-           * this should be considered as the correct tool
+           * this should be considered as the **correct** tool
 
 ```
 gdal_translate -of PNG -a_nodata 192 -projwin 24800 21300 25800 20700  ../sources/1811.Neuester_Grundriss_von_Berlin.5800.3068.tif 1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png
