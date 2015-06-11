@@ -75,7 +75,7 @@ Parameters:
 * `output-file`
 
 **Note:**
-* the combination of `-init` and `-ot` insure that the created image is an **RGB** image
+* the combination of `-init` and `-ot` seem to insure that the created image is an **RGB** image
    * and thus show up correctly in QGIS (otherwise the lines are black, Grayscale)
 
 ---
