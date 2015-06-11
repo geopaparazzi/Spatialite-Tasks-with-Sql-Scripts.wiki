@@ -66,12 +66,15 @@ Parameters:
                * **Warning**: this will cause the created line to be 1 pixel wide
        * `ST_Buffer()`: this will set the width of the created line
           * sample found here: [['Controlling output linewidth linestyle using gdal_rasterize shapefile shp to Geotiff'|http://gis.stackexchange.com/questions/80684/controlling-output-linewidth-linestyle-using-gdal-rasterize-shapefile-shp-to-geo]]
+          * the exact meaning of the secon vlaue (`2.5`) is not clear to me
+             * but the result a 10 pixels
 * `ogr-source`
 * `output-file`
 
 **Note:**
 * the combination of `-init` and `-ot` insure that the created image is an **RGB** image
    * and thus show up correctly in QGIS (otherwise the lines are black, Grayscale)
+
 ---
 
 ---
