@@ -19,8 +19,59 @@ transparency`
 * yes, you can use [['gdal_rasterize' | http://www.gdal.org/gdal_rasterize.html]]
    * `TODO`: I myself rarely use this command, but will work it out
 
-![QGIS : ](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.png.qgis.png)
+---
+**Goal**:
+* create an png image 
+   * which is a combination of the pgn-image created in [['Question 3' | Project-1811-gdal_question-03]]
+![QGIS : ](1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png)
 
+   * a rasterized image of the streets of 1786 (in green - 0,173,83)
+   * a rasterized image of the streets of 1844 (in red - 255,0,0)
+
+---
+With the exception of the given colour, the commands are the same:
+```bash
+gdal_rasterize -tr 0.475211759942328 0.475212956422887 -te 24800 20700 25800 21300 -ot Byte -init 192 -a_nodata 192 -burn 0 -burn 173 -burn 83 -sql "SELECT ST_Buffer(soldner_segment,2.5) FROM segments_berlin_1786" ../sources/berlin_segments_qgis.db segments_berlin_1786_green.tif
+```
+
+Parameters:
+
+* `-a_nodata`
+   * `192`
+      * read value from `gdalinfo`
+
+ * `-te`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)]
+         * `24800,20700,25800,21300`
+      * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
+         * `24800 21300 25800 20700`
+            * do not get confused at the different order between `-te` and `projwin`
+* `-tr` (xres yres)
+   * `0.475211759942328 0.475212956422887`
+      * use the resolution found in the final png-image with `gdalinfo`
+         * Pixel Size = (0.475211759942328,-0.475212956422887)
+            * **Note:** the `yres` **must** be a positive value
+* `-burn` the RGB values desired
+   * `green (dark) : 0,173,83
+   * `red : 255,0,0
+* `-init`:  Pre-initialize the output image bands
+   * 192
+* `-ot`:  Pre-initialize the output image bands
+   * Byte
+* `-sql`
+   * this is needed for 2 reasons:
+      * the used view has more than one field/column
+         * using `-l` with the view-name returns a blank image
+         * thus `SELECT soldner_segment FROM segments_berlin_1786`
+            * `soldner_segment` will be used
+               * **Warning**: this will cause the created line to be 1 pixel wide
+       * `ST_Buffer()`
+* `ogr-source`
+* `output-file`
+
+**Note:**
+* the combination of `-init` and `-ot` insure that the created image is an **RGB** image
+   * and thus show up correctly in QGIS (otherwise the lines are black, Grayscale)
+---
 
 ---
 
