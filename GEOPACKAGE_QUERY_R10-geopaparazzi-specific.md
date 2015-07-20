@@ -412,7 +412,7 @@ SELECT DISTINCT
   WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
   END||';'|| 
  REPLACE(identifier,';','-')||';'||
- REPLACE(description,';','-')||';' AS vector_key,
+ REPLACE(description,';','-')||';' AS vector_key
 FROM 
  gpkg_contents
 ORDER BY 
