@@ -386,7 +386,7 @@ WHERE
  (max_y IS NULL)  
 ORDER BY 
  table_name ASC, 
- identifier ASC
+ identifier ASC;
 ```
 
 --
@@ -427,6 +427,6 @@ This will return the first 2 fields above:
 
 ---
 
-2014-05-23: Mark Johnson, Berlin Germany
+2015-07-20: Mark Johnson, Berlin Germany
 
 ---
