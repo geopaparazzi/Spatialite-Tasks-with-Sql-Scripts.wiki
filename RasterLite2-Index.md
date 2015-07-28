@@ -32,10 +32,12 @@ This is a collection of `RasterLite2` specific spatialite issues
          * ['possible Command Script to call a Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
             * **I have no idea if this is the correct way to do this**
       * `Sql-Scripts`
-            * ['Sql-Script to load a Geo-Referenced Image'] (RL2_SQL_SCRIPT_POSTGRENZEN)
+            * ['Sql-Script to load a Geo-Referenced Image [OUTDATED]'] (RL2_SQL_SCRIPT_POSTGRENZEN)
+      * `Database Designing`
+         * ['Collection of "How To's"'] (RL2_DATABASE_DESIGNING_INDEX)
 
 <a name="database_test"/>
-* `Rasterlit2 Database with SpatialViews`: 
+* `Rasterlite2 Database with SpatialViews`: 
    * ['1910.berlin_karten.db'] (RL2_1910.berlin_karten.db)
 
 ---
@@ -50,6 +52,6 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 
-2015-06-11: Mark Johnson, Berlin Germany
+2015-07-28: Mark Johnson, Berlin Germany
 
 ---
