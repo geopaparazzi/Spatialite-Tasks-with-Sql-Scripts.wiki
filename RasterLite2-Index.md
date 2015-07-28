@@ -19,7 +19,7 @@ This is a collection of `RasterLite2` specific spatialite issues
 
 ---
 <a name="commands"/>
-* `Commands`: (Note 20150611: this is outdated die to changes in the api)
+* `Commands`: (Note 20150611: this is outdated due to changes in the api)
    * ['RL2_GetMapImage'] (RL2_GetMapImage)
    * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
 
