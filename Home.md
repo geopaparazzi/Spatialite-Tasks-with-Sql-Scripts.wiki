@@ -12,9 +12,10 @@ Most of these sample are based on experiences during an ongoing project
 
 ---
 <a name="commands"/>
+
 * `Commands`:
-   * [['ST_AddPoint'|ST_AddPoint]]
-   * [['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
+   * ['ST_AddPoint'](ST_AddPoint)
+   * ['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'](ST_Equals,IsClosed,IsRing,IsSimple)
    * [['ST_CollectionExtract'|ST_CollectionExtract]]
    * [['ST_Collect and ST_LineMerge'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['ST_Intersects,ST_Intersection'|ST_Intersects,ST_Intersection]]
@@ -28,6 +29,7 @@ Most of these sample are based on experiences during an ongoing project
 
 ---
 <a name="themes"/>
+
 * `Themes`: 
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
@@ -62,37 +64,39 @@ Most of these sample are based on experiences during an ongoing project
       * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
           * these can be used in `spatialite_gui`
       * [['Description of the record returned'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent]]
-         * [for spatialite 4.0 with a valid `vector_layers_statistics` view] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
-            * [VECTOR_LAYERS_QUERY_EXTENT_VALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
-            * [VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4)
-            * [VECTOR_LAYERS_QUERY_EXTENT_LIST_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_LIST_V4)
-         * [for spatialite 4.0 with non-working `vector_layers_statistics`] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
-            * [LAYERS_QUERY_EXTENT_VALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
-            * [LAYERS_QUERY_EXTENT_INVALID_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V4)
-            * [LAYERS_QUERY_EXTENT_LIST_V4] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_LIST_V4)
-         * [LAYERS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
+         * [for spatialite 4.0 with a valid `vector_layers_statistics` view](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+            * [VECTOR_LAYERS_QUERY_EXTENT_VALID_V4](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
+            * [VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4)
+            * [VECTOR_LAYERS_QUERY_EXTENT_LIST_V4](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_LIST_V4)
+         * [for spatialite 4.0 with non-working `vector_layers_statistics`](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#invalid-spatialite_40)
+            * [LAYERS_QUERY_EXTENT_VALID_V4](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
+            * [LAYERS_QUERY_EXTENT_INVALID_V4](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V4)
+            * [LAYERS_QUERY_EXTENT_LIST_V4](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_LIST_V4)
+         * [LAYERS_QUERY_EXTENT_VALID_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#pre-spatialite)
             * `tables`
-               * [LAYERS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
-               * [LAYERS_QUERY_EXTENT_INVALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)
-               * [LAYERS_QUERY_EXTENT_LIST_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_LIST_V3)
+               * [LAYERS_QUERY_EXTENT_VALID_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+               * [LAYERS_QUERY_EXTENT_INVALID_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)
+               * [LAYERS_QUERY_EXTENT_LIST_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_LIST_V3)
             * `views`
-               * [VIEWS_QUERY_EXTENT_VALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)
-               * [VIEWS_QUERY_EXTENT_INVALID_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_INVALID_V3)
-               * [VIEWS_QUERY_EXTENT_LIST_V3] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_LIST_V3)
-         * [for spatialite 4.2 with a valid `raster_coverages` table] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#valid-rasterlite2_42)
-            * [RASTER_COVERAGES_QUERY_EXTENT_VALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_VALID_V42)
-            * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
-            * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
+               * [VIEWS_QUERY_EXTENT_VALID_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)
+               * [VIEWS_QUERY_EXTENT_INVALID_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_INVALID_V3)
+               * [VIEWS_QUERY_EXTENT_LIST_V3](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_LIST_V3)
+         * [for spatialite 4.2 with a valid `raster_coverages` table](RASTER_COVERAGES_QUERYS-geopaparazzi-specific#valid-rasterlite2_42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_VALID_V42](RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_VALID_V42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42](RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_INVALID_V42)
+            * [RASTER_COVERAGES_QUERY_EXTENT_LIST_V42](RASTER_COVERAGES_QUERYS-geopaparazzi-specific#RASTER_COVERAGES_QUERY_EXTENT_LIST_V42)
+
 <a name="GEOPACKAGE_QUERY"/>
-         * [for GeoPackage R10 with a valid `geopackage_contents` table] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
-            * [GEOPACKAGE_QUERY_EXTENT_VALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R10)
-            * [GEOPACKAGE_QUERY_EXTENT_INVALID_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R10)
-            * [GEOPACKAGE_QUERY_EXTENT_LIST_R10] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R10)
+
+* [for GeoPackage R10 with a valid `geopackage_contents` table](GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
+   * [GEOPACKAGE_QUERY_EXTENT_VALID_R10](GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_VALID_R10)
+            * [GEOPACKAGE_QUERY_EXTENT_INVALID_R10](GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_INVALID_R10)
+            * [GEOPACKAGE_QUERY_EXTENT_LIST_R10](GEOPACKAGE_QUERY_R10-geopaparazzi-specific#GEOPACKAGE_QUERY_EXTENT_LIST_R10)
    * [['How geopaparazzi checks for valid geometries'|Spatialite-validity-checks-geopaparazzi-specific]]
    * [['Spatialite test Databases used to check for valid geometries'|Spatialite-test-databases-geopaparazzi-specific]]
 
 
 ---
-2014-06-07: Mark Johnson, Berlin Germany
+2017-03-30: Mark Johnson, Berlin Germany
 
 ---
