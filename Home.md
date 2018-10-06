@@ -34,7 +34,7 @@ Most of these sample are based on experiences during an ongoing project
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
-   * [['using a `:memory:` db in sql scripts'|using-a-memory-db-in-sql-scripts]] 
+   * ['using a `:memory:` db in sql scripts'](using-a-memory-db-in-sql-scripts) 
    * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]] 
       * with a sample for `MULTILINESTRING`s 
    * [['using VirtualText to import csv files'|using-VirtualText-to-import-csv-files]] 
