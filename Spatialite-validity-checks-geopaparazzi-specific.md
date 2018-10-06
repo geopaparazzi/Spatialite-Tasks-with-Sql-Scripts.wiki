@@ -1,10 +1,10 @@
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
-[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
 
-[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
 ---
 The intention of the Page to to explain the methods / reasons 
@@ -104,6 +104,7 @@ The intention of the Page to to explain the methods / reasons
 
 ---
 <a name="VECTOR_LAYERS_QUERY_MODE"/>
+
 * `getSpatialVectorMap_Correct` 
 
 **Possible error corrections**
