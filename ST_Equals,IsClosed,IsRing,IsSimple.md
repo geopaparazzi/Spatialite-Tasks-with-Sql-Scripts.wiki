@@ -1,16 +1,16 @@
 Compare Geometries
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
-Original Documentation [[`Spatialite-Functions SQL functions on type Curve [Linestring or Ring]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12]] 
+Original Documentation [`Spatialite-Functions SQL functions on type Curve [Linestring or Ring]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12)
    * ST_Equals( geom1 Geometry , geom2 Geometry ) : Integer 
 
-Original Documentation [[`Spatialite-Functions SQL functions that test spatial relationships`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6]] 
+Original Documentation [`Spatialite-Functions SQL functions that test spatial relationships`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6)
    * ST_IsClosed( c Curve ) : Integer 
    * ST_IsRing( c Curve ) : Integer
 
-Original Documentation [[`Spatialite-Functions SQL functions on type Geometry`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4]] 
+Original Documentation [`Spatialite-Functions SQL functions on type Geometry`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4)
    * ST_IsSimple( geom Geometry ) : Integer
 
 * `ST_IsRing` : is a combination of `ST_IsClosed` and `ST_IsSimple`
@@ -110,11 +110,11 @@ BLOB sz=1536 GEOMETRY 0 1 SRID=3068;POINT(35426.75747266755 14052.76416914919) S
 So the first problem was resolved and now I had to search the 35680.383315 meters long LINESTRING 
    * were I found this POINT about 33 cm over the LINESTRING:
 
-      * ![after ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.01.png)
+      * !['after ST_IsSimple return FALSE (0)'](images/20140403.ST_IsSimple.01.png)
 
    * So after the needed correction (blue line), this problem was also resolved.
 
-      * ![after correction ST_IsSimple return FALSE (0)](images/20140403.ST_IsSimple.02.png)
+      * !['after correction ST_IsSimple return FALSE (0)'](images/20140403.ST_IsSimple.02.png)
 
 ---
 Sample based on [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
