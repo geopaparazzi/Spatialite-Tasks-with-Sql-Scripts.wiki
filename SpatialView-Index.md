@@ -14,7 +14,7 @@ This is a collection of `SpatialView` specific spatialite issues
 [--> 'Index Page for GeoPackage'](GeoPackage-Index)
 
 ---
-['What is a 'SpatialView' and what it is not] (SpatialView-Introduction)
+['What is a 'SpatialView' and what it is not](SpatialView-Introduction)
 
 ---
 
