@@ -43,23 +43,23 @@ This Page will contain a list of test Spatialite Databases used to
 
 <a name="20131217.aurina.sqlite"/>
 
-      * `20131217.aurina.sqlite`
-         * pre-spatialite 4.*
-         * old format for `type` and `coord_dimension` fields in `geometry_columns`
-         * missing `layer_statistics` table
-               * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
-               * [the LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
-               * [the LAYERS_QUERY_EXTENT_VALID_V3 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
-         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_20131217.aurina.sqlite)
-      * `Tim_Howard.ADK_TestDB.sqlite` **and**
-      * `Eli_Adam.NGS_BM.sqlite`
-         * pre-spatialite 4.* that has been changed by a spatialite 4.* software
-            * still has a `layer_statistics` table with valid data
-               * which spatialite 4 Databases do **not** have
-            * `vector_layers_statistics` exists with `NULL` values
-               * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
-               * [the LAYERS_QUERY_EXTENT_VALID_V4 must be used](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
-         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_Tim_Howard.ADK_TestDB.sqlite)
+* `20131217.aurina.sqlite`
+   * pre-spatialite 4.*
+   * old format for `type` and `coord_dimension` fields in `geometry_columns`
+   * missing `layer_statistics` table
+      * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
+      * [the LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
+      * [the LAYERS_QUERY_EXTENT_VALID_V3 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+   * [the corrections that `geopaparazzi` will perform can be seen here] (#result_20131217.aurina.sqlite)
+* `Tim_Howard.ADK_TestDB.sqlite` **and**
+* `Eli_Adam.NGS_BM.sqlite`
+   * pre-spatialite 4.* that has been changed by a spatialite 4.* software
+      * still has a `layer_statistics` table with valid data
+         * which spatialite 4 Databases do **not** have
+      * `vector_layers_statistics` exists with `NULL` values
+         * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
+         * [the LAYERS_QUERY_EXTENT_VALID_V4 must be used](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
+      * [the corrections that `geopaparazzi` will perform can be seen here] (#result_Tim_Howard.ADK_TestDB.sqlite)
 
 ---
 ***SpatialiteDatabaseType***
