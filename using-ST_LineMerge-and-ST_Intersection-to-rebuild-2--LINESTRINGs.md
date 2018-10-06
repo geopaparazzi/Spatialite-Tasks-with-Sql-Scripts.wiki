@@ -1,8 +1,8 @@
 Scenario:
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
 ---
 While working on some older borders, two new LINESTRINGs were created from existing ones, where the border had shifted west.
