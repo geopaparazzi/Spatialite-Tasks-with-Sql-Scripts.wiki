@@ -1,4 +1,4 @@
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
 Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b]] 
