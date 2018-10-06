@@ -1,17 +1,17 @@
 This is a collection of `SpatialView` specific spatialite issues
 * which will, very soon, be supported by `geopaparazzi`
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
-[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
 
-[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
-[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+[--> 'Index Page for RasterLite2'](RasterLite2-Index)
 
-[--> 'Index Page for GeoPackage'] (GeoPackage-Index)
+[--> 'Index Page for GeoPackage'](GeoPackage-Index)
 
 ---
 ['What is a 'SpatialView' and what it is not] (SpatialView-Introduction)
