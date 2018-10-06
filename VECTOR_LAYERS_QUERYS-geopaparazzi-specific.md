@@ -1,17 +1,17 @@
 This is a collection of `geopaparazzi` specific sql-querys used to determine
 * if this a valid spatial database
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
-[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
 
-[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
-[--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
+[--> 'List of RasterLite2 Layers-Querys'](RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
 
-[--> 'List of GeoPackage R10 Layers-Querys'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
+[--> 'List of GeoPackage R10 Layers-Querys'](GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
 
 ---
 Note: when the term `view` is used : **only** spatial-views are meant by this
@@ -31,12 +31,12 @@ There a 3 categories:
 ---
 
 There are 3 Database types to support:
-* [for spatialite 4.0 with a `valid vector_layers_statistics` view] (#valid-spatialite_40)
+* [for spatialite 4.0 with a `valid vector_layers_statistics` view](#valid-spatialite_40)
    * not all of which have a `layers_statistics` table
       * mostly original 3.1.0 databases still have this table
       * 4.1.0 databases do ***not*** have this table anymore
 
-* [for spatialite 4.0 with non-working `vector_layers_statistics`] (#invalid-spatialite_40)
+* [for spatialite 4.0 with non-working `vector_layers_statistics`](#invalid-spatialite_40)
    *  but still has a valid `layers_statistics` table
       * mostly original 3.1.0 databases 
          * where `UpdateLayerStatistics` has ***not*** been called for each table
@@ -65,8 +65,10 @@ There are 3 Database types to support:
 ---
 
 <a name="valid-spatialite_40"/>
+
 * for spatialite 4.0 with a `valid vector_layers_statistics` view
 <a name="VECTOR_LAYERS_QUERY_EXTENT_VALID_V4"/>
+
    * **VECTOR_LAYERS_QUERY_EXTENT_VALID_V4**
       * this query will only return ***valid*** records
          * **Note**: `spatial_index_enabled` **must** be `1`
@@ -105,6 +107,7 @@ ORDER BY
 ```
 
 <a name="vector_key_data_extent"/>
+
 **Note:** 
 * all queries shown here return this format
 * each field uses `;` as a delimiter
@@ -139,6 +142,7 @@ This will return 3 fields:
       *  `date-time stamp` : not used by geopaparazzi
 
 <a name="VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4"/>
+
 * This query will attempt to analyze what error has occurred 
    * **VECTOR_LAYERS_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
@@ -211,6 +215,7 @@ This will return the same 3 fields above:
                   * thus need not be loaded into geopaparazzi
 
 <a name="VECTOR_LAYERS_QUERY_EXTENT_LIST_V4"/>
+
 * This query will attempt to return information that should never fail:
    * **VECTOR_LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
@@ -241,10 +246,12 @@ This will return the first 2 fields above:
 ---
 
 <a name="invalid-spatialite_40"/>
+
 * for spatialite 4.0 with non-working `vector_layers_statistics`
    * This should only be needed for cases where `UpdateLayerStatistics` has failed
 
 <a name="LAYERS_QUERY_EXTENT_VALID_V4"/>
+
    * **LAYERS_QUERY_EXTENT_VALID_V4**
       * * this query will only return ***valid*** records
          * **Note**: `spatial_index_enabled` **must** be `1`
@@ -284,6 +291,7 @@ ORDER BY
 ```
 
 <a name="LAYERS_QUERY_EXTENT_INVALID_V4"/>
+
 * This query will attempt to analyze what error has occurred 
    * **LAYERS_QUERY_EXTENT_INVALID_V4**
       * this query will only return ***invalid*** records
@@ -344,6 +352,7 @@ ORDER BY
 ```
 
 <a name="LAYERS_QUERY_EXTENT_LIST_V4"/>
+
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V4**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
@@ -376,6 +385,7 @@ ORDER BY
 ---
 
 <a name="pre-spatialite"/>
+
 * for pre-spatialite 4.0 Databases `tables`
    * **Notes**: 
       * these queries will **not** run on spatialite 4.* Databases
@@ -396,6 +406,7 @@ ORDER BY
 ---
 
 <a name="LAYERS_QUERY_EXTENT_VALID_V3"/>
+
    * **LAYERS_QUERY_EXTENT_VALID_V3**
       * * this query will only return ***valid*** records
          * **Note**: `spatial_index_enabled` **must** be `1`
@@ -441,6 +452,7 @@ ORDER BY
 ```
 
 <a name="LAYERS_QUERY_EXTENT_INVALID_V3"/>
+
 * This query will attempt to analyze what error has occurred 
    * **LAYERS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
@@ -508,6 +520,7 @@ ORDER BY
 ```
 
 <a name="LAYERS_QUERY_EXTENT_LIST_V3"/>
+
 * This query will attempt to return information that should never fail:
    * **LAYERS_QUERY_EXTENT_LIST_V3**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
@@ -546,6 +559,7 @@ ORDER BY
 ---
 
 <a name="VIEWS_QUERY_EXTENT_VALID_V3"/>
+
 * for pre-spatialite 4.0 Databases `views`
    * **Note**: `read_only` will be to `0` as default
 
@@ -597,6 +611,7 @@ ORDER BY
 ```
 
 <a name="VIEWS_QUERY_EXTENT_INVALID_V3"/>
+
 * This query will attempt to analyze what error has occurred 
    * **VIEWS_QUERY_EXTENT_INVALID_V3**
       * this query will only return ***invalid*** records
@@ -667,6 +682,7 @@ ORDER BY
 ```
 
 <a name="VIEWS_QUERY_EXTENT_LIST_V3"/>
+
 This will return the first 2 fields above:
    * **VIEWS_QUERY_EXTENT_LIST_V3**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
