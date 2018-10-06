@@ -1,44 +1,47 @@
 This is a collection of `RasterLite2` specific spatialite issues
 * which will, very soon, be supported by `geopaparazzi`
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
-[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
 
-[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
-[--> 'Index Page for SpatialView'] (SpatialView-Index)
+[--> 'Index Page for SpatialView'](SpatialView-Index)
 
-[--> 'Index Page for GeoPackage'] (GeoPackage-Index)
+[--> 'Index Page for GeoPackage'](GeoPackage-Index)
 
 ---
 <a name="projects"/>
-* [['Project 1811: 1811.Neuester_Grundriss_von_Berlin '|Project-1811-Index]]
+
+* ['Project 1811: 1811.Neuester_Grundriss_von_Berlin '](Project-1811-Index)
 
 ---
 <a name="commands"/>
+
 * `Commands`: (Note 20150611: this is outdated due to changes in the api)
-   * ['RL2_GetMapImage'] (RL2_GetMapImage)
-   * ['RL2_LoadRasterFromWMS'] (RL2_LoadRasterFromWMS)
+   * ['RL2_GetMapImage'](RL2_GetMapImage)
+   * ['RL2_LoadRasterFromWMS'](RL2_LoadRasterFromWMS)
 
 <a name="database_creation"/>
+
 * `Database creation and filling with Sql-Scripts`:
    * with `SPATIALITE_SECURITY=relaxed` 
       * `linux Bash-Script`
-         * ['Bash Script to call a Sql-Script'] (RL2_SQL_SCRIPT_BASH)
+         * ['Bash Script to call a Sql-Script'](RL2_SQL_SCRIPT_BASH)
       * `windows Command-Script`
-         * ['possible Command Script to call a Sql-Script'] (RL2_SQL_SCRIPT_WINDOWS)
+         * ['possible Command Script to call a Sql-Script'](RL2_SQL_SCRIPT_WINDOWS)
             * **I have no idea if this is the correct way to do this**
       * `Sql-Scripts`
-            * ['Sql-Script to load a Geo-Referenced Image [OUTDATED]'] (RL2_SQL_SCRIPT_POSTGRENZEN)
+            * ['Sql-Script to load a Geo-Referenced Image [OUTDATED]'](RL2_SQL_SCRIPT_POSTGRENZEN)
       * `Database Designing`
-         * ['Collection of "How To's"'] (RL2_DATABASE_DESIGNING_INDEX)
+         * ['Collection of "How To's"'](RL2_DATABASE_DESIGNING_INDEX)
 
 <a name="database_test"/>
 * `Rasterlite2 Database with SpatialViews`: 
-   * ['1910.berlin_karten.db'] (RL2_1910.berlin_karten.db)
+   * ['1910.berlin_karten.db'](RL2_1910.berlin_karten.db)
 
 ---
 
