@@ -1,6 +1,6 @@
 adding a POINT somewhere in a LINESTRING
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
 Original Documentation [[`Spatialite-Functions LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7]] 
