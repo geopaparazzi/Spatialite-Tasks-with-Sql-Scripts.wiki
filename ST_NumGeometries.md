@@ -1,10 +1,10 @@
 Returns the count of possible Geometries inside the Geometry
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
 
-Original Documentation [[`Spatialite-Functions SQL functions on type GeomCollection`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p10]] 
+Original Documentation [`Spatialite-Functions SQL functions on type GeomCollection`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p10) 
    * ST_GeometryN( geom GeomCollection , n Integer ) : Geometry
       * return `n` Geometry
          * 1-based (i.e. for the first : `1` must be used)
