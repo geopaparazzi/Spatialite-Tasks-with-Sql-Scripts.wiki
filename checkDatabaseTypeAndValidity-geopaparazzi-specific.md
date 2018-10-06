@@ -1,4 +1,4 @@
-[<-- 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[<-- 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
 ---
 
@@ -49,6 +49,7 @@ All code has now been removed for the extensive validity checks needed beforehan
 
 --
 <a name="repair_corrections"/>
+
 With the new android spatialite driver
 * **PERMANENT** corrections/repair of faulty tables are now possible
    * missing `SpatialIndex`
