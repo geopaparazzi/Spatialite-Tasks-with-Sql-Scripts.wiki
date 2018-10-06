@@ -1,16 +1,17 @@
 Determine if LINESTRINGs cross each other
 * with the goal to split the LINESTRINGs at the crossing / Intersection POINT
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
-Original Documentation [[`Spatialite-Functions SQL functions that test spatial relationships]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12]] 
+Original Documentation [`Spatialite-Functions SQL functions that test spatial relationships]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12) 
    * ST_Intersects( geom1 Geometry , geom2 Geometry ) : Integer
 
-Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14]] 
+Original Documentation [`Spatialite-Functions SQL functions that implement spatial operators]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14)
    * ST_Intersection( geom1 Geometry , geom2 Geometry ) : Geometry
 
 <a name="point"/>
+
 ```sql
 SELECT 
 ST_Intersects
