@@ -35,7 +35,7 @@ This Page will contain a list of test Spatialite Databases used to
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
          * this contains a `SpatialView` and `SpatialTable`'s 
             * possibly the first `SpatialView` ever
-               * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+               * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
             * there is no `VIRTUAL TABLE SpatialIndex` 
                * which often occurs in pre-spatialite 3 Databases
          * [the corrections that `geopaparazzi` will perform can be seen here](#result_spatialite_2-4.spatialview.sqlite)
@@ -81,7 +81,7 @@ This Page will contain a list of test Spatialite Databases used to
 * `ItalyRail.atlas.sqlite`
    * no corrections were needed
       * this Database had a valid Virtual `SpatialIndex` Table
-      * [the LAYERS_QUERY_EXTENT_VALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+      * [the LAYERS_QUERY_EXTENT_VALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
 
 ```
 TrueMarble_metadata;geometry;SpatialTable;ROWID;-1;3;2;4326;1;195;6.25,35.2520833333333,18.75,47.75;2014-04-20T06:56:28.146Z
@@ -105,11 +105,11 @@ towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05
 
 * `spatialite_2-4.spatialview.sqlite`
    * before
-      * [the LAYERS_QUERY_EXTENT_VALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
+      * [the LAYERS_QUERY_EXTENT_VALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
          * `capoluoghi;Geometry;SpatialTable;ROWID;-1	1;2;32632;1;	8101;321594.141241,3944616.10818,1306506.89062,5215372.27174;2014-04-20T03:26:20.593Z`
             * as **valid** 
  
-      * [the LAYERS_QUERY_EXTENT_INVALID_V3 shows] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)       
+      * [the LAYERS_QUERY_EXTENT_INVALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)       
          * `reg2008_s;Geometry;SpatialTable;ROWID;-1;6;2;32632;0; 20;313360.9997,3933878.6099,1312106.7174,5220491.2037;2014-04-20T03:46:04.459Z`
             * as **invalid** 
                * the `spatial_index_enabled` is `0`
