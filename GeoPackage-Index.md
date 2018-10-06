@@ -1,33 +1,35 @@
 This is a collection of `GeoPackage` specific spatialite issues
 * which will, very soon, be supported by `geopaparazzi`
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
-[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
 
-[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
-[--> 'Index Page for SpatialView'] (SpatialView-Index)
+[--> 'Index Page for SpatialView'](SpatialView-Index)
 
-[--> 'Index Page for RasterLite2'] (RasterLite2-Index)
+[--> 'Index Page for RasterLite2'](RasterLite2-Index)
 
 --
-from ' spatialite-users' forum: [[`GeoPackage (GPKG) support in 4.2.0`|https://groups.google.com/forum/#!topic/spatialite-users/D0MV4Z3k0-E]] 
+from ' spatialite-users' forum: [`GeoPackage (GPKG) support in 4.2.0`](https://groups.google.com/forum/#!topic/spatialite-users/D0MV4Z3k0-E) 
 
 ---
 <a name="commands"/>
+
 * `Commands`:
-   * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData)
-   * ['AutoGPKGStart / AutoGPKGStop'] (AutoGPKGStart-Stop)
-   * ['GeomFromGPB / CastAutomagic'] (GeomFromGPB-CastAutomagic)
-   * ['gpkgAddSpatialIndex'] (gpkgAddSpatialIndex)
+   * ['CheckGeoPackageMetaData'](CheckGeoPackageMetaData)
+   * ['AutoGPKGStart / AutoGPKGStop'](AutoGPKGStart-Stop)
+   * ['GeomFromGPB / CastAutomagic'](GeomFromGPB-CastAutomagic)
+   * ['gpkgAddSpatialIndex'](gpkgAddSpatialIndex)
 
 
 <a name="GEOPACKAGE_QUERY"/>
+
 * `Database reading with Geopaparazzi`:
-   * [--> 'List of Geopaparazzi Specific GeoPackage Queries'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific) 
+   * [--> 'List of Geopaparazzi Specific GeoPackage Queries'](GEOPACKAGE_QUERY_R10-geopaparazzi-specific) 
 
 
 ---
@@ -42,8 +44,8 @@ from ' spatialite-users' forum: [[`GeoPackage (GPKG) support in 4.2.0`|https://g
             * this may change with time, but at the moment it is **not** possible 
    * I propose the following:
       * implementation of
-         * ['AutoGPKGStart / AutoGPKGStop'] (AutoGPKGStart-Stop)
-         * ['gpkgAddSpatialIndex'] (gpkgAddSpatialIndex)
+         * ['AutoGPKGStart / AutoGPKGStop'](AutoGPKGStart-Stop)
+         * ['gpkgAddSpatialIndex'](gpkgAddSpatialIndex)
             * in `DaoSpatialite` which would be used in
                * `DaoSpatialite.getGeoPackageMap_R10`
                   * which would return a result to `SpatialiteDatabaseHandler`
