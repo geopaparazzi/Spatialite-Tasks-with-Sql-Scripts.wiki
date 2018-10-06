@@ -9,7 +9,7 @@ Original Documentation [`Spatialite-Functions SQL utility functions [non-standar
 Goal:
 * create a new LINESTRING Geometry, connection between 2 LINESTRINGs that already exist
 
-      * ![Showing the two LINESTRINGS to connect to](images/20140405.MakeLine.01.png)
+![Showing the two LINESTRINGS to connect to](images/20140405.MakeLine.01.png)
 
 ```sql
 INSERT INTO berlin_ortsteil_segments
@@ -42,7 +42,7 @@ VALUES
 
 * After which we only need to adapt the LINESTRING, since the **Start/EndPoint** has already been set.  
 
-      * ![Show new LINESTRING after MakeLine](images/20140405.MakeLine.02.png)
+ ![Show new LINESTRING after MakeLine](images/20140405.MakeLine.02.png)
 
 ---
 2014-04-05: Mark Johnson, Berlin Germany
