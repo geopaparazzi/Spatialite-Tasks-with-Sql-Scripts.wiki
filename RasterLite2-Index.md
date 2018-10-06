@@ -40,6 +40,7 @@ This is a collection of `RasterLite2` specific spatialite issues
          * ['Collection of "How To's"'](RL2_DATABASE_DESIGNING_INDEX)
 
 <a name="database_test"/>
+
 * `Rasterlite2 Database with SpatialViews`: 
    * ['1910.berlin_karten.db'](RL2_1910.berlin_karten.db)
 
