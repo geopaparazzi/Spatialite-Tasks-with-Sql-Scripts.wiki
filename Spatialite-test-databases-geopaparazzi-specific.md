@@ -29,7 +29,7 @@ This Page will contain a list of test Spatialite Databases used to
          * this exceeds the maximum size (50 MB) permitted by git and is not included
          * can be downloaded from
             * [[gaia-sins/libreatlas-resources/ItalyRail.zip|http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip]]
-         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_ItalyRail.atlas.sqlite)
+         * [the corrections that `geopaparazzi` will perform can be seen here](#result_ItalyRail.atlas.sqlite)
       * `spatialite_2-4.dogane.sqlite` [2009-10-29]
          * this contains only `SpatialTable`'s 
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
@@ -38,7 +38,7 @@ This Page will contain a list of test Spatialite Databases used to
                * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
             * there is no `VIRTUAL TABLE SpatialIndex` 
                * which often occurs in pre-spatialite 3 Databases
-         * [the corrections that `geopaparazzi` will perform can be seen here] (#result_spatialite_2-4.spatialview.sqlite)
+         * [the corrections that `geopaparazzi` will perform can be seen here](#result_spatialite_2-4.spatialview.sqlite)
    * spatialite test databases with known errors that may need correction
 
 <a name="20131217.aurina.sqlite"/>
@@ -50,7 +50,7 @@ This Page will contain a list of test Spatialite Databases used to
       * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
       * [the LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
       * [the LAYERS_QUERY_EXTENT_VALID_V3 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
-   * [the corrections that `geopaparazzi` will perform can be seen here] (#result_20131217.aurina.sqlite)
+   * [the corrections that `geopaparazzi` will perform can be seen here](#result_20131217.aurina.sqlite)
 * `Tim_Howard.ADK_TestDB.sqlite` **and**
 * `Eli_Adam.NGS_BM.sqlite`
    * pre-spatialite 4.* that has been changed by a spatialite 4.* software
@@ -59,7 +59,7 @@ This Page will contain a list of test Spatialite Databases used to
       * `vector_layers_statistics` exists with `NULL` values
          * [the VECTOR_LAYERS_QUERY_EXTENT_VALID_V4 fails](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VECTOR_LAYERS_QUERY_EXTENT_VALID_V4)
          * [the LAYERS_QUERY_EXTENT_VALID_V4 must be used](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V4)
-      * [the corrections that `geopaparazzi` will perform can be seen here] (#result_Tim_Howard.ADK_TestDB.sqlite)
+      * [the corrections that `geopaparazzi` will perform can be seen here](#result_Tim_Howard.ADK_TestDB.sqlite)
 
 ---
 ***SpatialiteDatabaseType***
