@@ -1,27 +1,29 @@
-[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+[<-- 'Index Page for RasterLite2'](RasterLite2-Index)
 
-[<-- 'Project 1811'] (Project-1811-Index)
+[<-- 'Project 1811'](Project-1811-Index)
 
-[--> 'Source: Zentral- und Landesbibliothek Berlin'] (#zlb_source)
+[--> 'Source: Zentral- und Landesbibliothek Berlin'](#zlb_source)
 
-[--> 'Source: Wikimedia Commons'] (#wiki_source)
+[--> 'Source: Wikimedia Commons'](#wiki_source)
 
-[--> 'Description: Wikimedia Commons'] (#wiki_description)
+[--> 'Description: Wikimedia Commons'](#wiki_description)
 
-[--> 'Copyright: Wikimedia Commons'] (#wiki_copyright)
+[--> 'Copyright: Wikimedia Commons'](#wiki_copyright)
 
 ---
 
 There are 2 sources for this image
 
 <a name="zlb_source"/>
-* [['Zentral- und Landesbibliothek Berlin: Description'|http://opus.kobv.de/zlb/volltexte/2011/10430/]]
-   * [['Download Image as Pdf (15.2 MB)'|http://opus.kobv.de/zlb/volltexte/2011/10430/pdf/B_54_1811_1_a.pdf]]
+
+* ['Zentral- und Landesbibliothek Berlin: Description'](http://opus.kobv.de/zlb/volltexte/2011/10430/)
+   * ['Download Image as Pdf (15.2 MB)'](http://opus.kobv.de/zlb/volltexte/2011/10430/pdf/B_54_1811_1_a.pdf)
 
 
 <a name="wiki_source"/>
-* [['Wikimedia Commons: Selter_Grundriss_von_Berlin_1811.jpg'|https://commons.wikimedia.org/wiki/File:Selter_Grundriss_von_Berlin_1811.jpg]]
-   * [['Interactive large-image-viewer'|http://tools.wmflabs.org/zoomviewer/index.php?f=Selter_Grundriss_von_Berlin_1811.jpg]]
+
+* ['Wikimedia Commons: Selter_Grundriss_von_Berlin_1811.jpg'](https://commons.wikimedia.org/wiki/File:Selter_Grundriss_von_Berlin_1811.jpg)
+   * ['Interactive large-image-viewer'](http://tools.wmflabs.org/zoomviewer/index.php?f=Selter_Grundriss_von_Berlin_1811.jpg)
       * **Note:** 20150611: this no longer works correctly
          * which is a pity, because it was a very nice viewer
 
@@ -29,7 +31,7 @@ There are 2 sources for this image
 
 I downloaded the PDF and saved the image as a TIF file
 
-![Preview : 1811.Neuester_Grundriss_von_Berlin](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.600_435.png)
+!['Preview : 1811.Neuester_Grundriss_von_Berlin'](images/Project_1811/1811.Neuester_Grundriss_von_Berlin.5800.600_435.png)
 
 ---
 <a name="wiki_description"/>
