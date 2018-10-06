@@ -1,9 +1,9 @@
 Setting a specific POINT in a LINESTRING
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
-Original Documentation [[`Spatialite-Functions SQL functions on type LineString]`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7]] 
+Original Documentation [`Spatialite-Functions SQL functions on type LineString]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7) 
    * ST_SetPoint( line LineString , position Integer , point Point ) : Linestring
 
 * Task:
