@@ -1,10 +1,10 @@
 Builds an RTree Spatial Index on a geometry column, creating any required trigger required in order to enforce full data coherency between the main table and Spatial Index
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
 ---
 
-Original Documentation [[`SQL functions for Spatial-MetaData and Spatial-Index handling`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16]] 
+Original Documentation [`SQL functions for Spatial-MetaData and Spatial-Index handling`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16)
    * CreateSpatialIndex( table String , column String ) : Integer
       * a return value of 1 for TRUE or 0 for FALSE
          * -1 will be returned if any physical column named "rowid" (caseless) 
