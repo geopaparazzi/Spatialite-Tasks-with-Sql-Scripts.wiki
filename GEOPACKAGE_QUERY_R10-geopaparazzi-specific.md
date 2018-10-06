@@ -20,19 +20,19 @@ ogr2ogr -s_srs EPSG:3068 -t_srs EPSG:3068 -f GPKG
 
 --
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands) 
 
-[--> 'List of Themes'] (Home#themes) 
+[--> 'List of Themes'](Home#themes) 
 
-[--> 'List of Database-Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
 
-[--> 'List of Geopaparazzi Specific Themes'] (Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
 
-[--> 'List of Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific) 
+[--> 'List of Geometry Layers-Querys'](VECTOR_LAYERS_QUERYS-geopaparazzi-specific) 
 
-[--> 'List of RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
+[--> 'List of RasterLite2 Layers-Querys'](RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
 
-[<-- 'Index Page for GeoPackage'] (GeoPackage-Index)
+[<-- 'Index Page for GeoPackage'](GeoPackage-Index)
 
 ---
 
@@ -48,6 +48,7 @@ There are 3 categories:
 ---
 
 <a name="valid-geopackage_R10"/>
+
 * for GeoPackage R10 with a valid `geopackage_contents` table
 <a name="GEOPACKAGE_QUERY_EXTENT_VALID_R10"/>
    * **GEOPACKAGE_QUERY_EXTENT_VALID_R10**
@@ -177,6 +178,7 @@ ORDER BY
 ```
 
 <a name="vector_key_data_extent"/>
+
 **Note:** 
 * all queries shown here return this format
 * each field uses `;` as a delimiter
@@ -234,6 +236,7 @@ This will return 3 fields:
       *  `date-time stamp` : not used by geopaparazzi
 
 <a name="GEOPACKAGE_QUERY_EXTENT_INVALID_R10"/>
+
 * This query will attempt to analyze what error has occurred 
    * **GEOPACKAGE_QUERY_EXTENT_INVALID_R10**
       * this query will only return ***invalid*** records
@@ -392,6 +395,7 @@ ORDER BY
 --
 
 <a name="GEOPACKAGE_QUERY_EXTENT_LIST_R10"/>
+
 * This query will attempt to return information that should never fail:
    * **GEOPACKAGE_QUERY_EXTENT_LIST_R10**
       * this query will retrieve minimal information on a ***valid*** or ***invalid*** database
