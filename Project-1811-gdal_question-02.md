@@ -75,9 +75,9 @@ Parameters:
                 * **2.5**=((1*5)/2)
            * linestring width 5.0 (pixels)
              * image resolution 970.429903115999991 (pixels per meter)
-                * 2426.07475779=((970.429903115999991*5)/2)
+                * **2426.07475779**=((970.429903115999991*5)/2)
       * the final sql used was
-         *  `SELECT ST_Buffer(soldner_segment,**2.5**) FROM segments_berlin_1786`
+         *  `SELECT ST_Buffer(soldner_segment,2.5) FROM segments_berlin_1786`
 * `ogr-source`
    * in this case I used a `spatialite` database
 * `output-file`
