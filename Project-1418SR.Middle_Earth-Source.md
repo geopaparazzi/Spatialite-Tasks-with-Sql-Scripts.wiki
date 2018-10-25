@@ -87,7 +87,7 @@ Description of image:
    <dl>
     <dt>Area shown</dt>
    </dl>
-   as compared to the first map (1953): <a href="http://tolkiengateway.net/wiki/General_Map_of_Middle-earth">**The General Map of Middle-earth**</a>
+   as compared to the first map (1953): <a href="http://tolkiengateway.net/wiki/General_Map_of_Middle-earth">The General Map of Middle-earth</a>
    <ul>
     <li>North: **Northern Waste** and coastline not shown</li>
     <li>South: Area south of **Umbar** not shown</li>
@@ -95,7 +95,7 @@ Description of image:
     <li>East: shows greater area east of the **Sea of Rhûn**</li>
    </ul>
    <hr>
-   as compared to the second map: <a href="http://tolkiengateway.net/wiki/The_West_of_Middle-earth_at_the_End_of_the_Third_Age">**The West of Middle-earth at the End of the Third Age**</a>
+   as compared to the second map: <a href="http://tolkiengateway.net/wiki/The_West_of_Middle-earth_at_the_End_of_the_Third_Age">The West of Middle-earth at the End of the Third Age</a>
    <ul>
     <li>North, south and West: ame area</li>
     <li>East: shows greater area east of the **Sea of Rhûn**</li>
@@ -113,7 +113,24 @@ Description of image:
  </tr>
  <tr style="vertical-align: top">
   <td>Projection used in geo-referencing</td>
-  <td>Projection: LAEA Europe, EPSG:3035</td>
+  <td>
+   Projection when used in geo-referencing
+   <ul>
+    <li>LAEA Europe, EPSG:3035</li>
+    <li>East: shows greater area east of the **Sea of Rhûn**</li>
+    <li>less contour lines radiating from the coasts</li>
+   </ul>
+  <hr>
+   Base on inner frame
+   <ul>
+    <li>West/North: 2796067.0,3818419.0</li>
+    <li>East/North: 5838318.092486634,4045812.578155939</li>
+    <li>East/South: 5959159.666021304,1716865.888215053</li>
+    <li>West/South: 2915200.0,1472956.0</li>
+    <li>Width around (in meters): 304300 meters</li>
+    <li>Height around (in meters): 2330000 meters</li>
+   </ul>
+  </td>
  </tr>
 </table>
 
