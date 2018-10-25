@@ -113,6 +113,22 @@ Description of image:
    </ul>
   </td>
  </tr>
+ <tr>
+  <td>Copyright</td>
+  <td>
+   To my knowledge, the 'Tolkien Estate' holds all rights to the 'Middle Earth' maps.<br>
+   A request for information about this specific map and the conditions for use of that map for
+   educational purposes of an Open-Source Project.<br>
+   16 December 2017 18:22 Tolkien Map request : JRR001-0006
+   <ul>
+    <li>Unfortunately, though your project sounds very interesting, I regret that the Tolkien maps are not
+available for licensing in the manner you pr
+opose.</li>
+   </ul>
+   No information was given about this specific map. A further request (19. December 2017 04:03) for more information about the image was not answered.<br>
+  !['Pdf of correspondence with Tolkien Estate '](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
+  </td>
+ </tr>
  <tr style="vertical-align: top">
   <td>Projection used in geo-referencing</td>
   <td>
