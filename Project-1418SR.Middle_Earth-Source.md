@@ -142,14 +142,12 @@ Description of image:
     <li>Resolution (meters per pixel): 970.429903115999991</li>
     <li>Scale Bar of 250 miles measured as : 250.235 miles</li>
    </ul>
-   (1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
   </td>
  </tr>
 </table>
-
+!['Preview : Scale-Bar showing measured 250.235 miles'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
 ---
-
-(1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.3035.png)
+!['Preview : 1418SR.Middle_Earth.Tolkien_Tree_Oxford, with European countries overlayed'](1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.3035.png)
 
 ---
 <a name="copyright_notice"/>
