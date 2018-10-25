@@ -114,11 +114,11 @@ Description of image:
    Projection when used in geo-referencing
    <ul>
     <li>LAEA Europe, EPSG:3035</li>
-    <li>East: shows greater area east of the **Sea of Rhûn**</li>
-    <li>less contour lines radiating from the coasts</li>
+    <li>West of Ireland to Istanbul</li>
+    <li>Southern Tips of Norway and Finland to Sicily</li>
    </ul>
   <hr>
-   Base on inner frame
+   Based on point along the inner frame:
    <ul>
     <li>West/North: 2796067.0,3818419.0</li>
     <li>East/North: 5838318.092486634,4045812.578155939</li>
