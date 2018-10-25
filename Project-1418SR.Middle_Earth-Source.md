@@ -118,7 +118,7 @@ Description of image:
     <li>Southern Tips of Norway and Finland to Sicily</li>
    </ul>
   <hr>
-   Based on point along the inner frame:
+   Based on points along the inner frame:
    <ul>
     <li>West/North: 2796067.0,3818419.0</li>
     <li>East/North: 5838318.092486634,4045812.578155939</li>
