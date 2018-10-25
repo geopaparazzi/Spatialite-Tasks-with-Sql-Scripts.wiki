@@ -172,9 +172,13 @@ The geo-referenced image, with European countries overlayed (shown here as a PNG
 
 ---
 
-The geo-referenced image (without the European countries overlayed) as GeoTiff:
+The geo-referenced image, to be used for the RasterLite2 tutoral can be downloaded with :
 
-!['Preview : 1418SR.Middle_Earth.Tolkien_Tree_Oxford'](1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif)
+   * [`1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif` - 26.9 MB as Geotiff](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif)
+
+```system
+wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif
+```
 
 ---
 <a name="copyright_notice"/>
