@@ -102,8 +102,8 @@ Description of image:
   <td>Zentral- und Landesbibliothek Berlin</td>
  </tr>
  <tr style="vertical-align: top">
-  <td id="fileinfotpl_aut" class="fileinfo-paramfield" lang="en">Author</td>
-  <td>Jean Chrétien Selter</td>
+  <td>Projection used in geo-referencing</td>
+  <td>Projection: LAEA Europe, EPSG:3035</td>
  </tr>
 </table>
 
