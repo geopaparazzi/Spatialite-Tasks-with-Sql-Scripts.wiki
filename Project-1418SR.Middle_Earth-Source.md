@@ -142,10 +142,9 @@ available for licensing in the manner you propose.</li>
     <li><a href="https://www.tor.com/2017/10/10/tolkiens-map-and-the-perplexing-river-systems-of-middle-earth/">Tolkien’s Map and the Perplexing River Systems of Middle-earth</a></li>
     <li><a href="http://www.stephenwigmore.com/2012/08/populations-of-middle-earth-lord-of.html">Populations of Middle Earth - Lord of the Rings Part 1</a></li>
     <li><a href="http://www.stephenwigmore.com/2012/08/populations-of-middle-earth-lord-of_19.html">Populations of Middle Earth - Lord of the Rings & The Hobbit: Eriador</a></li>
-    <li><a href=""></a></li>
-    <li><a href=""></a></li>
    </ul>
   <hr>
+  So it may be assumed that there are others who use the image,applying the <li><a href="https://en.wikipedia.org/wiki/Fair_use"><<b>Fair use</b></a> doctrine.
   </td>
  </tr>
 </table>
