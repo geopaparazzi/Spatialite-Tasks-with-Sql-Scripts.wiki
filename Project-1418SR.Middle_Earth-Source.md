@@ -98,8 +98,8 @@ Original Copyright from Wikimedia Commons:
 
 <table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
  <tr>
-  <td width="75">
-   <img alt="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cc-by-nc-sa_icon.svg/132px-Cc-by-nc-sa_icon.svg.png" title="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" width="132" height="46"/>
+  <td width="135">
+   <img alt="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" src="images/Cc-by-nc-sa_icon.svg.png" title="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" width="132" height="46"/>
   </td>
   <td>
    <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
