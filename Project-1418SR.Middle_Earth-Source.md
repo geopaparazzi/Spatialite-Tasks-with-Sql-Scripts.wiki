@@ -59,7 +59,23 @@ Description of image:
 
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
-  <td>Description<span>Selter Grundriss von Berlin 1811.jpg</span></td>
+  <td>Title of image</td>
+  <td>The Realm of Middle Earth<ul><li>with Scale Bar of 250 miles</li></ul></td>
+ </tr>
+ <tr>
+  <td>Date of Creation</td>
+  <td>unknown</td>
+ </tr>
+ <tr>
+  <td>Artist</td>
+  <td>unknown</td>
+ </tr>
+ <tr>
+  <td>Publication</td>
+  <td>unknown</td>
+ </tr>
+ <tr>
+  <td>Description</td>
   <td>
    <p><b>Grundriss von Berlin</b> von neuem aufgenommen und mit Genehmigung der Königl. Academie der Wissenschaften herausgegeben von I.C.Selter. im Jahr 1804. gestochen von C.Mare. Neue Auflage 1811.</p>
    <ul>
