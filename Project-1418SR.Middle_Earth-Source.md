@@ -140,7 +140,7 @@ Description of image:
   </td>
  </tr>
  <tr style="vertical-align: top">
-  <td>Gcp point</td>
+  <td>Gcp points</td>
   <td>
    <ul>
     <li>159 gcp_points 
