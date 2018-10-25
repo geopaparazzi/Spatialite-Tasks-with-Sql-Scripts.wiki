@@ -83,19 +83,23 @@ Description of image:
     <li>Orientierung: Nord</li>
     <li>Background Color: Parchment type</li>
    </ul>
+   <hr>
    <dl>
     <dt>Area shown</dt>
    </dl>
-   as compared to the first map: **The General Map of Middle-earth**
+   as compared to the first map (1953): <a href="http://tolkiengateway.net/wiki/General_Map_of_Middle-earth">**The General Map of Middle-earth**</a>
    <ul>
-    <li>North: Northern Waste and coastline not shown</li>
-    <li>South: Area south of Umbar not shown</li>
-    <li>West: Nord</li>
-    <li>East: Parchment type</li>
+    <li>North: **Northern Waste** and coastline not shown</li>
+    <li>South: Area south of **Umbar** not shown</li>
+    <li>West: shows less Ocean area west of **Forlindon**</li>
+    <li>East: shows greater area east of the **Sea of Rhûn**</li>
    </ul>
-   <p>Bei diesem Exemplar wurde links ein Papierstreifen mit einer Legende mit den 102 Bezirken (deren Grenzen im Plan eingezeichnet sind) angeklebt. Die ursprüngliche Legende am linken unteren Rand wurde ebf. überklebt mit einer Erläuterung der Polizei-Reviere und -Commissarien. Diese Zusätze wurden entsprechend bzw. anlässlich des 1810 erlassenen Berliner Polizeireglement angebracht.</p>
-   <p>In den Grundstücken sind die um die Jahrhundertwende eingeführten Hausnummern eingetragen.</p>
-   <p>Das Schindlersche Waisenhaus wurde in der Wilhelmstraße wegretuschiert und in der Friedrichs-Gracht neu eingezeichnet (es wurde 1812 übereignet).</p>
+   <hr>
+   as compared to the second map: <a href="http://tolkiengateway.net/wiki/The_West_of_Middle-earth_at_the_End_of_the_Third_Age">**The West of Middle-earth at the End of the Third Age**</a>
+   <ul>
+    <li>Same area</li>
+    <li>less contour lines radiating from the coasts</li>
+   </ul>
   </td>
  </tr>
  <tr>
