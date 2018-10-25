@@ -55,7 +55,7 @@ Description of image:
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
   <td>Title of image</td>
-  <td>The Realm of Middle Earth
+  <td><b>The Realm of Middle Earth</b>
    <ul>
     <li>with Scale Bar of 250 miles</li>
     <li>and a compass pointing to the north</li>
@@ -133,7 +133,24 @@ available for licensing in the manner you propose.</li>
 * [`2017 correspondence with the Tolkien Estate` - 177.9 MB as Pdf](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
 
 <table style="width: 100%; direction: ltr;" cellpadding="4">
- <tr>
+ <tr style="vertical-align: top">
+  <td>Usage of image elsewhere</td>
+  <td>
+   <b>The Realm of Middle Earth</b> is often used in other articles: 
+   <ul>
+    <li><a href=""></a></li>
+    <li><a href=""></a></li>
+    <li><a href="http://www.stephenwigmore.com/2012/08/populations-of-middle-earth-lord-of.html">Populations of Middle Earth - Lord of the Rings Part 1</a></li>
+    <li><a href=""></a></li>
+    <li><a href=""></a></li>
+    <li><a href=""></a></li>
+   </ul>
+  <hr>
+  </td>
+ </tr>
+</table>
+
+<table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr style="vertical-align: top">
   <td>Projection used in geo-referencing</td>
   <td>
@@ -183,10 +200,9 @@ available for licensing in the manner you propose.</li>
 !['Preview : Scale-Bar showing measured 250.235 miles'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
 
 <table style="width: 100%; direction: ltr;" cellpadding="4">
- <tr>
- <tr style="vertical-align: top">
-  <td>World-file</td>
-  <td>
+ <tr style="width: 100%;vertical-align: top">
+  <td style="width:25%;">World-file</td>
+  <td style="width:74%;">
 970.4299031160<br>
 0.0000000000<br>
 0.0000000000<br>
