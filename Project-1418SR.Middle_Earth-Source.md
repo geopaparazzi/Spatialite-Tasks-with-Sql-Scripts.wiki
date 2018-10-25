@@ -140,10 +140,16 @@ Description of image:
    <ul>
     <li>159 gcp_points based on overlayed geometries of countries of Europe</li>
     <li>Resolution (meters per pixel): 970.429903115999991</li>
+    <li>Scale Bar of 250 miles measured as : 250.235 miles</li>
    </ul>
+   (1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
   </td>
  </tr>
 </table>
+
+---
+
+(1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.3035.png)
 
 ---
 <a name="copyright_notice"/>
