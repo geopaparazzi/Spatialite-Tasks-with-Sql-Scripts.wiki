@@ -178,12 +178,12 @@ The geo-referenced image, with European countries overlayed (shown here as a PNG
 ---
 <a name="download_geotiff"/>
 
-The geo-referenced image, to be used for the RasterLite2 tutoral can be downloaded with :
+The geo-referenced image, to be used for the RasterLite2 tutorial can be downloaded with :
 
-   * [`1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif` - 26.9 MB as Geotiff](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif)
+   * [`1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif` - 26.9 MB as Geotiff](https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif)
 
 ```system
-wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif
+wget https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif
 ```
 
 
@@ -192,10 +192,10 @@ wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/
 
 The Database with geometries and RasterLite2-Styles, to be used for the RasterLite2 tutoral can be downloaded with :
 
-   * [`middle_earth.3035.db` - 7.3 MB as Spatialite-Database](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db)
+   * [`middle_earth.3035.db` - 7.3 MB as Spatialite-Database](https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db)
 
 ```system
-wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db
+wget https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db
 ```
 and looks like this in **QGis**:
 
