@@ -31,6 +31,7 @@ I downloaded the 3200x1600 jpg version and saved the image as a TIF file (shown 
 
 !['Preview : 1418SR.Middle_Earth.Tolkien_Tree_Oxford'](1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.png)
 
+with the following command: 
 ```c
 gdal_translate "https://www.donsmaps.com/images29/middleearthlargelargerstill.jpg" -of GTiff \
  -mo 'TIFFTAG_DOCUMENTNAME=Map of Middle Earth, Hobbiton based on position Tolkien Tree, Oxford' \
