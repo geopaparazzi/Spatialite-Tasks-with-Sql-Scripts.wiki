@@ -41,16 +41,6 @@ gdal_translate "https://www.donsmaps.com/images29/middleearthlargelargerstill.jp
  -mo 'TIFFTAG_ARTIST=mj10777.de.eu' \
  1418SR.Middle_Earth.Tolkien_Tree_Oxford.tif
 ```
-```html
-<div style="margin:10px auto 10px auto;width:80%;height:auto;background-color:#FFD8D7;border:2px solid #BFA9A8;padding:0px 10px 0px 10px;font-size:100%;text-align:left;">
-<p>It is believed that the use of this map which relates to <a href="/wiki/J.R.R._Tolkien" title="J.R.R. Tolkien">J.R.R. Tolkien's</a> <a href="/wiki/Legendarium" title="Legendarium">legendarium</a>,
-</p>
-<ul><li><b>on the not-for-profit educational  <a href="http://tolkiengateway.net" class="external text" rel="nofollow">Tolkien Gateway</a> website,</b>
-</li></ul>
-<p>qualifies as <a href="http://www.copyright.gov/title17/92chap1.html#107" class="external text" rel="nofollow"><b>fair use</b> under copyright law in the United States of America</a>.
-</p>
-</div>
-```
 
 ---
 <a name="image_description"/>
@@ -77,12 +67,12 @@ Description of image:
  <tr>
   <td>Description</td>
   <td>
-   <p><b>Grundriss von Berlin</b> von neuem aufgenommen und mit Genehmigung der Königl. Academie der Wissenschaften herausgegeben von I.C.Selter. im Jahr 1804. gestochen von C.Mare. Neue Auflage 1811.</p>
+   <p><b>Map of Middle Earth</b> with a background colour given the impression of a old stained parchment.</p>
    <ul>
-    <li>Format: 93,5 x 69,5 cm (nur der Plan)</li>
-    <li>Maßstab: 1:5.800</li>
+    <li>Size: 3200 x 1600</li>
+    <li>Maßstab: 1:100000</li>
     <li>Orientierung: Nord</li>
-    <li>Kupferstich, koloriert</li>
+    <li>Background Color: Parchment type</li>
    </ul>
    <p>Der Titel steht rechts oben in einer ovalen Umrandung. Der Rahmen enthält Längen- und Breitengrade (nach Ferro) - die Position des alten Observatoriums auf dem Marstall ist besonders hervorgehoben. In der inneren Rahmenleiste ist ein fortlaufender Maßstab eingebettet Die Teilstädte sind durch unterschiedliche Farben grafisch unterschieden.</p>
    <dl>
