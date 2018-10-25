@@ -103,14 +103,6 @@ Description of image:
    </ul>
   </td>
  </tr>
- <tr>
-  <td id="fileinfotpl_date" class="fileinfo-paramfield" lang="en">Date</td>
-  <td lang="en"><span style="white-space:nowrap"><time class="dtstart" datetime="1811">1811</time></span> (überarbeitete Version von 1804)</td>
- </tr>
- <tr style="vertical-align: top">
-  <td id="fileinfotpl_src" class="fileinfo-paramfield" lang="en">Source</td>
-  <td>Zentral- und Landesbibliothek Berlin</td>
- </tr>
  <tr style="vertical-align: top">
   <td>Projection used in geo-referencing</td>
   <td>
@@ -130,6 +122,21 @@ Description of image:
     <li>Width around (in meters): 304300 meters</li>
     <li>Height around (in meters): 2330000 meters</li>
    </ul>
+  </td>
+ </tr>
+ <tr>
+  <td>Base point</td>
+  <td>
+   <a href="https://commons.wikimedia.org/wiki/File:Tolkien%27s_Favorite_Tree,_Oxford_Botanical_Garden.jpg">Tolkien Tree, Oxford</a> as **Hobbiton** (Tree, Party Field)
+   <ul>
+    <li>Wsg84, EPSG:4326:  x=-1.247575, y=51.750493</li>
+    <li>LAEA Europe, EPSG:3035: x=3547808.585257804, y=3242030.511268596</li>
+   </ul>
+  </td>
+ </tr>
+ <tr style="vertical-align: top">
+  <td>Base point</td>
+  <td>
   </td>
  </tr>
 </table>
