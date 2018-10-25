@@ -97,7 +97,8 @@ Description of image:
    <hr>
    as compared to the second map: <a href="http://tolkiengateway.net/wiki/The_West_of_Middle-earth_at_the_End_of_the_Third_Age">**The West of Middle-earth at the End of the Third Age**</a>
    <ul>
-    <li>Same area</li>
+    <li>North, south and West: ame area</li>
+    <li>East: shows greater area east of the **Sea of Rhûn**</li>
     <li>less contour lines radiating from the coasts</li>
    </ul>
   </td>
