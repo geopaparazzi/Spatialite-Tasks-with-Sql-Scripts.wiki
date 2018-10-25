@@ -146,6 +146,11 @@ available for licensing in the manner you propose.</li>
   <hr>
   So it may be assumed that there are others who use the image,<br>
   applying the <a href="https://en.wikipedia.org/wiki/Fair_use"><b>Fair use</b></a> doctrine.
+  <hr>
+   <ul>
+    <li><a href="https://www.etsy.com/de/listing/629929696/mittelerde-lotr-karte-filmplakat-bunte">Etsy Ireland UC, sells the image as a 'film' poster</a></li>
+    <li><a href="https://www.amazon.com/Tolkien-Fridge-Magnets-rectangular-magnets/dp/B013JT4SMY">MAGNET Fridge Classic sells it as a Fridge Magnets</a></li>
+   </ul>
   </td>
  </tr>
 </table>
