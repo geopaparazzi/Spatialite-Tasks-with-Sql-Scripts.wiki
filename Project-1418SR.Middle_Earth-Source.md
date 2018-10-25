@@ -130,7 +130,7 @@ opose.</li>
  </tr>
 </table>
 
-!['Pdf of correspondence with Tolkien Estate '](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
+* [`Pdf of correspondence with the Tolkien Estate` - 177.9 MB as Pdf](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
 
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
