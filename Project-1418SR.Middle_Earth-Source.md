@@ -138,10 +138,10 @@ available for licensing in the manner you propose.</li>
   <td>
    <b>The Realm of Middle Earth</b> is often used in other articles: 
    <ul>
-    <li><a href=""></a></li>
-    <li><a href=""></a></li>
+    <li><a href="https://www.tor.com/2017/08/01/tolkiens-map-and-the-messed-up-mountains-of-middle-earth/">Tolkien’s Map and The Messed Up Mountains of Middle-earth</a></li>
+    <li><a href="https://www.tor.com/2017/10/10/tolkiens-map-and-the-perplexing-river-systems-of-middle-earth/">Tolkien’s Map and the Perplexing River Systems of Middle-earth</a></li>
     <li><a href="http://www.stephenwigmore.com/2012/08/populations-of-middle-earth-lord-of.html">Populations of Middle Earth - Lord of the Rings Part 1</a></li>
-    <li><a href=""></a></li>
+    <li><a href="http://www.stephenwigmore.com/2012/08/populations-of-middle-earth-lord-of_19.html">Populations of Middle Earth - Lord of the Rings & The Hobbit: Eriador</a></li>
     <li><a href=""></a></li>
     <li><a href=""></a></li>
    </ul>
