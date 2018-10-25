@@ -13,22 +13,22 @@ This is a collection of `geopaparazzi` specific sql-querys used to determine
 * `gdal-command` to import a `shape` to a GeoPackage R10
    * April 2014 GDAL/OGR 1.11.0 release
 ```sql
-ogr2ogr -s_srs EPSG:3068 -t_srs EPSG:3068 -f GPKG 
- Berlin_Postleitzahlen.gpkg 
+ogr2ogr -s_srs EPSG:3068 -t_srs EPSG:3068 -f GPKG
+ Berlin_Postleitzahlen.gpkg
  postleitzahlen_shape/20121010.Postleitzahlen/Plz201208.shp
 ```
 
 --
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Themes'](Home#themes) 
+[--> 'List of Themes'](Home#themes)
 
-[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes)
 
-[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific)
 
-[--> 'List of Geometry Layers-Querys'](VECTOR_LAYERS_QUERYS-geopaparazzi-specific) 
+[--> 'List of Geometry Layers-Querys'](VECTOR_LAYERS_QUERYS-geopaparazzi-specific)
 
 [--> 'List of RasterLite2 Layers-Querys'](RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
 
@@ -57,88 +57,88 @@ There are 3 categories:
 ```sql
 SELECT DISTINCT
  table_name||';'||
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   (
-   SELECT column_name FROM gpkg_geometry_columns 
+   SELECT column_name FROM gpkg_geometry_columns
    WHERE table_name = ''||table_name||''
   )
-  WHEN data_type = 'tiles' THEN 'tile_data' 
-  END||';'|| 
- CASE 
-  WHEN data_type = 'features' THEN 'GeoPackage_features' 
-  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
-  END||';'|| 
+  WHEN data_type = 'tiles' THEN 'tile_data'
+  END||';'||
+ CASE
+  WHEN data_type = 'features' THEN 'GeoPackage_features'
+  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles'
+  END||';'||
  REPLACE(identifier,';','-')||';'||
  REPLACE(description,';','-')||';' AS vector_key,
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   ( -- and now the horror begins ...
-   CASE 
-    WHEN 
+   CASE
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'GEOMETRY' THEN '0'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'POINT' THEN '1'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'LINESTRING' THEN '2'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'POLYGON' THEN '3'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'MULTIPOINT' THEN '4'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'MULTILINESTRING' THEN '5'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'MULTIPOLYGON' THEN '6'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'GEOMETRYCOLLECTION' THEN '7'
    END
    -- ... to be continued ...
-  ) 
-  WHEN data_type = 'tiles' THEN 
+  )
+  WHEN data_type = 'tiles' THEN
   (
-   SELECT min(zoom_level) FROM gpkg_tile_matrix 
+   SELECT min(zoom_level) FROM gpkg_tile_matrix
    WHERE table_name = ''||table_name||''
-  ) 
+  )
   END||';'||
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   ( -- ... and now for something completely different ...
-   CASE 
-    WHEN 
+   CASE
+    WHEN
     (
      SELECT z||','||m FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = '0,0' THEN '2'
-    WHEN 
+    WHEN
     (
      SELECT z||','||m FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = '1,0' THEN '3'
-    WHEN 
+    WHEN
     (
      SELECT z||','||m FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
@@ -146,15 +146,15 @@ SELECT DISTINCT
    END
    -- ... ich habe fertig.
   )
-  WHEN data_type = 'tiles' THEN 
+  WHEN data_type = 'tiles' THEN
   (
-   SELECT max(zoom_level) FROM gpkg_tile_matrix 
+   SELECT max(zoom_level) FROM gpkg_tile_matrix
    WHERE table_name = ''||table_name||''
   )
   END||';'||
- CASE 
-  WHEN srs_id = '1' THEN '4326' 
-  WHEN srs_id = '2' THEN '3857' 
+ CASE
+  WHEN srs_id = '1' THEN '4326'
+  WHEN srs_id = '2' THEN '3857'
   ELSE srs_id
   END||';'||
  '0'||';' AS vector_data,
@@ -163,26 +163,26 @@ SELECT DISTINCT
  min_y||';'||
  max_x||';'||
  max_y||';'||
- last_change AS vector_extent 
-FROM 
+ last_change AS vector_extent
+FROM
  gpkg_contents
-WHERE 
+WHERE
  (last_change IS NOT NULL) AND
  (min_x IS NOT NULL) AND
  (min_y IS NOT NULL) AND
  (max_x IS NOT NULL) AND
- (max_y IS NOT NULL)  
-ORDER BY 
- table_name ASC, 
+ (max_y IS NOT NULL)
+ORDER BY
+ table_name ASC,
  identifier ASC;
 ```
 
 <a name="vector_key_data_extent"/>
 
-**Note:** 
+**Note:**
 * all queries shown here return this format
 * each field uses `;` as a delimiter
-* this is the same format as used for [--> 'Geometry Layers-Querys'] (VECTOR_LAYERS_QUERYS-geopaparazzi-specific)
+* this is the same format as used for [--> 'Geometry Layers-Querys'](VECTOR_LAYERS_QUERYS-geopaparazzi-specific)
    * the `parsing logic` will be the same, even if many of the fields are only informational
 
 This will return 3 fields:
@@ -190,34 +190,34 @@ This will return 3 fields:
    * `fromosm_tiles;tile_data;GeoPackage_tiles;OSM Tiles;© OpenStreetMap contributors, See http://www.openstreetmap.org/copyright;`
    * `geonames;geometry;GeoPackage_features;Geonames;Data from http://www.geonames.org/, under Creative Commons Attribution 3.0 License;`
 
-      * `table_name` 
-      * `geometry_field` 
+      * `table_name`
+      * `geometry_field`
          * for  `features`
-            * the name of the geometry-field returned from 
+            * the name of the geometry-field returned from
          * for `tiles`
-            * always `tile_data` 
-      * `data_type` 
+            * always `tile_data`
+      * `data_type`
          * `features` will be replaced with `GeoPackage_features`
          * `tiles` will be replaced with `GeoPackage_tiles`
-      * `identifier` : 
+      * `identifier` :
          * any `;` will be replaced with `-`
-      * `description` : 
+      * `description` :
          * any `;` will be replaced with `-`
 * `vector_data`
    * `0;10;3857;0;`
    * `1;2;4326;0;`
 
-      * `geometry_type`: 
+      * `geometry_type`:
          * for  features`
             * the geometry_type
          * for  `tiles`
             * the **min** Zoom-level
-      * `coordinate dimension`: 
+      * `coordinate dimension`:
          * for  `features`
             * value as use with `spatialite`
          * for  `tiles`
             * the **max** Zoom-level
-      *  `srid` : the set srid 
+      *  `srid` : the set srid
          * if `1` was used: will set as `4326`
          * if `2` was used: will set as `3857`
          * otherwise given `srid`
@@ -229,110 +229,110 @@ This will return 3 fields:
    * `-1;-75.5;18.0;-71.06667;20.08333;2013-12-24T16:32:14.000000Z`
       *  `-1` : row_count [cannot be sub-queried]
       *  `bounds` : separated with a  `,`
-         * `x_min` 
-         * `y_min` 
-         * `x_max` 
-         * `y_max` 
+         * `x_min`
+         * `y_min`
+         * `x_max`
+         * `y_max`
       *  `date-time stamp` : not used by geopaparazzi
 
 <a name="GEOPACKAGE_QUERY_EXTENT_INVALID_R10"/>
 
-* This query will attempt to analyze what error has occurred 
+* This query will attempt to analyze what error has occurred
    * **GEOPACKAGE_QUERY_EXTENT_INVALID_R10**
       * this query will only return ***invalid*** records
 
 --
 This will return the same 3 fields above:
 * only those fields have no ***valid*** value
-   * will return the `field-name` 
+   * will return the `field-name`
       * in this way we can attempt why it is invalid
       * thus need not be loaded into geopaparazzi
 
 ```sql
 SELECT DISTINCT
  table_name||';'||
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   (
-   SELECT column_name FROM gpkg_geometry_columns 
+   SELECT column_name FROM gpkg_geometry_columns
    WHERE table_name = ''||table_name||''
   )
-  WHEN data_type = 'tiles' THEN 'tile_data' 
-  END||';'|| 
- CASE 
-  WHEN data_type = 'features' THEN 'GeoPackage_features' 
-  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
-  END||';'|| 
+  WHEN data_type = 'tiles' THEN 'tile_data'
+  END||';'||
+ CASE
+  WHEN data_type = 'features' THEN 'GeoPackage_features'
+  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles'
+  END||';'||
  REPLACE(identifier,';','-')||';'||
  REPLACE(description,';','-')||';' AS vector_key,
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   ( -- and now the horror begins ...
-   CASE 
-    WHEN 
+   CASE
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'GEOMETRY' THEN '0'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'POINT' THEN '1'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'LINESTRING' THEN '2'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'POLYGON' THEN '3'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'MULTIPOINT' THEN '4'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'MULTILINESTRING' THEN '5'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'MULTIPOLYGON' THEN '6'
-    WHEN 
+    WHEN
     (
      SELECT geometry_type_name FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = 'GEOMETRYCOLLECTION' THEN '7'
    END
    -- ... to be continued ...
-  ) 
-  WHEN data_type = 'tiles' THEN 
+  )
+  WHEN data_type = 'tiles' THEN
   (
-   SELECT min(zoom_level) FROM gpkg_tile_matrix 
+   SELECT min(zoom_level) FROM gpkg_tile_matrix
    WHERE table_name = ''||table_name||''
-  ) 
+  )
   END||';'||
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   ( -- ... and now for something completely different ...
-   CASE 
-    WHEN 
+   CASE
+    WHEN
     (
      SELECT z||','||m FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = '0,0' THEN '2'
-    WHEN 
+    WHEN
     (
      SELECT z||','||m FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
     ) = '1,0' THEN '3'
-    WHEN 
+    WHEN
     (
      SELECT z||','||m FROM gpkg_geometry_columns
      WHERE table_name = ''||table_name||''
@@ -340,55 +340,55 @@ SELECT DISTINCT
    END
    -- ... ich habe fertig.
   )
-  WHEN data_type = 'tiles' THEN 
+  WHEN data_type = 'tiles' THEN
   (
-   SELECT max(zoom_level) FROM gpkg_tile_matrix 
+   SELECT max(zoom_level) FROM gpkg_tile_matrix
    WHERE table_name = ''||table_name||''
   )
   END||';'||
- CASE 
-  WHEN srs_id = '1' THEN '4326' 
-  WHEN srs_id = '2' THEN '3857' 
+ CASE
+  WHEN srs_id = '1' THEN '4326'
+  WHEN srs_id = '2' THEN '3857'
   ELSE srs_id
   END||';'||
  '0'||';' AS vector_data,
  '-1'||';'||
- CASE 
-  WHEN min_x IS NULL 
-   THEN 'min_x' 
+ CASE
+  WHEN min_x IS NULL
+   THEN 'min_x'
    ELSE min_x
-  END||','|| 
- CASE 
-  WHEN min_y IS NULL 
-   THEN 'min_y' 
-   ELSE min_y 
-  END||','|| 
- CASE 
-  WHEN max_x IS NULL 
-   THEN 'max_x' 
+  END||','||
+ CASE
+  WHEN min_y IS NULL
+   THEN 'min_y'
+   ELSE min_y
+  END||','||
+ CASE
+  WHEN max_x IS NULL
+   THEN 'max_x'
    ELSE max_x
-  END||','|| 
- CASE 
-  WHEN max_y IS NULL 
-   THEN 'max_y' 
-   ELSE max_y 
-  END||';'|| 
- CASE 
-  WHEN last_change IS NULL 
-   THEN 'last_change' 
+  END||','||
+ CASE
+  WHEN max_y IS NULL
+   THEN 'max_y'
+   ELSE max_y
+  END||';'||
+ CASE
+  WHEN last_change IS NULL
+   THEN 'last_change'
    ELSE last_change
   END
- AS vector_extent 
-FROM 
+ AS vector_extent
+FROM
  gpkg_contents
-WHERE 
- (last_change IS NULL) OR 
- (min_x IS NULL) OR 
- (min_y IS NULL) OR 
+WHERE
+ (last_change IS NULL) OR
+ (min_x IS NULL) OR
+ (min_y IS NULL) OR
  (max_x IS NULL) OR
- (max_y IS NULL)  
-ORDER BY 
- table_name ASC, 
+ (max_y IS NULL)
+ORDER BY
+ table_name ASC,
  identifier ASC;
 ```
 
@@ -403,24 +403,24 @@ ORDER BY
 ```sql
 SELECT DISTINCT
  table_name||';'||
- CASE 
-  WHEN data_type = 'features' THEN 
+ CASE
+  WHEN data_type = 'features' THEN
   (
-   SELECT column_name FROM gpkg_geometry_columns 
+   SELECT column_name FROM gpkg_geometry_columns
    WHERE table_name = ''||table_name||''
   )
-  WHEN data_type = 'tiles' THEN 'tile_data' 
-  END||';'|| 
- CASE 
-  WHEN data_type = 'features' THEN 'GeoPackage_features' 
-  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles' 
-  END||';'|| 
+  WHEN data_type = 'tiles' THEN 'tile_data'
+  END||';'||
+ CASE
+  WHEN data_type = 'features' THEN 'GeoPackage_features'
+  WHEN data_type = 'tiles' THEN 'GeoPackage_tiles'
+  END||';'||
  REPLACE(identifier,';','-')||';'||
  REPLACE(description,';','-')||';' AS vector_key
-FROM 
+FROM
  gpkg_contents
-ORDER BY 
- table_name ASC, 
+ORDER BY
+ table_name ASC,
  identifier ASC;
 ```
 

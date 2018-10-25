@@ -1,37 +1,38 @@
-[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+[<-- 'Index Page for RasterLite2'](RasterLite2-Index)
 
-[<-- 'Project 1811'] (Project-1811-Index)
+[<-- 'Project 1811'](Project-1811-Index)
 
-[<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
+[<-- 'Question of 2015-06-10 from gdal-dev'](Project-1811-gdal_question)
 
-[--> 'Question 03'] (#gdal_question)
+[--> 'Question 03'](#gdal_question)
 
-[--> 'Result of gdal_translate'] (#gdal_translate_output)
+[--> 'Result of gdal_translate'](#gdal_translate_output)
 
-[--> 'Result of gdalinfo'] (#gdalinfo_output)
+[--> 'Result of gdalinfo'](#gdalinfo_output)
 
-[--> 'Output of gdal_translate shown in gimp'] (#gimp_output)
+[--> 'Output of gdal_translate shown in gimp'](#gimp_output)
 
-[--> 'Output of gdal_translate shown in QGIS'] (#qgis_output)
+[--> 'Output of gdal_translate shown in QGIS'](#qgis_output)
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
-with the same transparency preserved.'] (Project-1811-gdal_question-03)
+with the same transparency preserved.'](Project-1811-gdal_question-03)
 
-[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
+[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'](Project-1811-gdal_question-01)
 
 [<-- 'Answer to question 2: Can I used gdal_rasterize to draw shape over the GeoTIFF with
-transparency.'] (Project-1811-gdal_question-02)
+transparency.'](Project-1811-gdal_question-02)
 
-[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
+[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'](Project-1811-gdal_question-01)
 
 ---
 
 <a name="gdal_question"/>
+
 `3. Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
 with the same transparency preserved.`
-* yes, you can use 
+* yes, you can use
    * [['gdalwarp' | http://www.gdal.org/gdalwarp.html]] **or**
-   * [['gdal_translate' | http://www.gdal.org/gdal_translate.html]] 
+   * [['gdal_translate' | http://www.gdal.org/gdal_translate.html]]
       * since I have never done this with `gdal_translate`, I will use this
         * also since no **warping** is being done
            * this should be considered as the **correct** tool
@@ -65,6 +66,7 @@ Computed -srcwin 4811 3431 2104 1263 from projected window.
 
 --
 <a name="gdal_translate_output"/>
+
 When completed, you should find 2 files:
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png`
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png.aux.xml`
@@ -89,6 +91,7 @@ When completed, you should find 2 files:
 
 ---
 <a name="gdalinfo_output"/>
+
 Checking the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
 ```bash
 gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png
@@ -177,11 +180,11 @@ When `1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panoram
 ---
 
 [<-- 'Answer to question 2: Can I used gdal_rasterize to draw shape over the GeoTIFF with
-transparency.'] (Project-1811-gdal_question-02)
+transparency.'](Project-1811-gdal_question-02)
 
-[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
+[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'](Project-1811-gdal_question-01)
 
-[<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
+[<-- 'Question of 2015-06-10 from gdal-dev'](Project-1811-gdal_question)
 
 ---
 2015-06-11: Mark Johnson, Berlin Germany

@@ -1,12 +1,12 @@
 Loading a RasterLite2 Image from a Geo-Referenced File
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
+[<-- 'Index Page for RasterLite2 - Commands'](RasterLite2-Index#commands)
 
 ---
 
-Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]] 
+Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]]
    * RL2_GetMapImage ( coverageName String , boundingBox BLOB-Geometry , width Integer , height Integer ) : BLOB
 
 ...
@@ -40,7 +40,7 @@ SELECT 'Brandenburger Tor Zoom 18',
   'image/jpeg',
  );
 --OR simplified as
-SELECT 
+SELECT
  'Brandenburger Tor Zoom 18',
  RL2_GetMapImage
  (
@@ -75,7 +75,7 @@ SELECT
 --
    * as `Geometry`
      * the Geometry of the Stadtteil Alt-Cölln will be used
-        * to define the area to retrieve    
+        * to define the area to retrieve
 
 
 ```sql
@@ -108,34 +108,34 @@ SELECT 'Alt-Cölln',
    * as `Random area`
       *  this is the `geopaparazzi` command to retrieve the active geometries of that area
          * at Zoom-Level 18 and further down Zoom 14
-         * the query is against a `SpatialView` 
+         * the query is against a `SpatialView`
 
 ```sql
 getGeometryIteratorInBounds query[
 SELECT
- -- geometry for JTS Topology Suite Library 
+ -- geometry for JTS Topology Suite Library
  ST_AsBinary(CastToXY(ST_Transform(soldner_linestring,4326))),
  -- label if active
- name 
-FROM 
+ name
+FROM
  -- table/viewname
- ortsteile_1912 
-WHERE 
+ ortsteile_1912
+WHERE
 ST_Intersects
 (
  soldner_linestring,
  ST_Transform
  (
   BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),3068)
- ) = 1 AND 
- id_geometry IN 
+ ) = 1 AND
+ id_geometry IN
  (
-  SELECT id_geometry 
-  FROM Spatialindex 
-  WHERE 
-   f_table_name ='ortsteile_1912' AND 
-   f_geometry_column = 'soldner_linestring' AND 
-   search_frame = 
+  SELECT id_geometry
+  FROM Spatialindex
+  WHERE
+   f_table_name ='ortsteile_1912' AND
+   f_geometry_column = 'soldner_linestring' AND
+   search_frame =
    ST_Transform
    (
     BuildMBR(13.376376,52.518039,13.379595,52.515144,4326),
@@ -176,7 +176,7 @@ SELECT 'Brandenburger Tor Zoom 18',
       * `1.270 seconds`
 
 * ![Brandenburger_Tor_Zoom_14](images/RasterLite2/20140511.Brandenburger_Tor_Zoom_14.jpg)
-     
+
 ---
 
 2014-05-11: Mark Johnson, Berlin Germany

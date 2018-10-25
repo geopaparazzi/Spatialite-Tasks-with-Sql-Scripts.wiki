@@ -1,13 +1,13 @@
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Themes'](Home#themes) 
+[--> 'List of Themes'](Home#themes)
 
-[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes)
 
-[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific)
 
 ---
-The intention of the Page to to explain the methods / reasons 
+The intention of the Page to to explain the methods / reasons
 * for a valid geometry to be shown
 * for a invalid geometry not to be shown
 * what types of repairs (where practical) will be done
@@ -19,7 +19,7 @@ The intention of the Page to to explain the methods / reasons
 ---
 * `SpatialiteDatabaseHandler`
    * is the container for a spatialite, but also for a mbtiles, Database
-   * during construction it will call 
+   * during construction it will call
       * `DaoSpatialite.checkDatabaseTypeAndValidity`
          * the Database connection will be given **and*
          * 2 `HashMap<String,String>` to store the results
@@ -27,7 +27,7 @@ The intention of the Page to to explain the methods / reasons
                * will contain all information about all the **valid** geometries of this Database
                   * each entry can be used to create a `SpatialVectorTable`
                      * a long term goal should be, to change that constructor to receive a
-                        * `Map.Entry<String, String> vector_entry` 
+                        * `Map.Entry<String, String> vector_entry`
                            * where the needed parsing can be done
             * `spatialVectorMapErrors`
                * will contain all information about all the **invalid** geometries of this Database
@@ -54,14 +54,14 @@ The intention of the Page to to explain the methods / reasons
         * will take care of the pre-spatialite collection of the geometry information
            * after which it will return with `SpatialiteDatabaseType.SPATIALITE3`
      * `SPATIALITE4`: `getSpatialVectorMap_V4` will be called
-        * will take care of the spatialite 4.* collection of the geometry information    
-        * if a `raster_coverages` was found 
-           * ['RasterLite2 Layers-Querys'] (RASTER_COVERAGES_QUERYS-geopaparazzi-specific) 
+        * will take care of the spatialite 4.* collection of the geometry information
+        * if a `raster_coverages` was found
+           * ['RasterLite2 Layers-Querys'](RASTER_COVERAGES_QUERYS-geopaparazzi-specific)
               * information will be colletted for a possible future `RasterLite2` support
            * after which it will return with `SpatialiteDatabaseType.SPATIALITE4`
      * `GEOPACKAGE`: `getGeoPackageMap_R10` will be called
-        * will take care of the GeoPackage R10 collection of the geometry/tiles information    
-           * [--> 'GeoPackage R10 Layers-Querys'] (GEOPACKAGE_QUERY_R10-geopaparazzi-specific)  
+        * will take care of the GeoPackage R10 collection of the geometry/tiles information
+           * [--> 'GeoPackage R10 Layers-Querys'](GEOPACKAGE_QUERY_R10-geopaparazzi-specific)
            * after which it will return with `SpatialiteDatabaseType.GEOPACKAGE`
   * if no **valid** entries were found for a Database
      * SpatialiteDatabaseType.UNKNOWN will be returned
@@ -96,7 +96,7 @@ The intention of the Page to to explain the methods / reasons
          * replace `ROWID;-1` with (in this case) `id_segment;1`
       * a check is done if `vector_extent` is not `NULL` (the only portion of the query that could fail)
          * if correct these values will be added to `spatialVectorMap` with
-            * `spatialVectorMap.put(vector_key,vector_data+vector_extent);` 
+            * `spatialVectorMap.put(vector_key,vector_data+vector_extent);`
 
 * the last task is to check if `spatialVectorMapErrors` is not empty
    * if `VECTOR_LAYERS_QUERY_MODE` > 0
@@ -105,12 +105,12 @@ The intention of the Page to to explain the methods / reasons
 ---
 <a name="VECTOR_LAYERS_QUERY_MODE"/>
 
-* `getSpatialVectorMap_Correct` 
+* `getSpatialVectorMap_Correct`
 
 **Possible error corrections**
 * for this a global static var has been created
-   * `VECTOR_LAYERS_QUERY_MODE` 
-      * `0` = strict 
+   * `VECTOR_LAYERS_QUERY_MODE`
+      * `0` = strict
          * will only use the `valid` entries
       * `1` = tolerant
          * the `bounds` will be queried with `DaoSpatialite.SpatialiteRetrieveBounds()`
@@ -122,7 +122,7 @@ The intention of the Page to to explain the methods / reasons
                   * only when `> 0`: will **any** recovery attempt be made
 
 --
-* a `User-Setting` should be created for the setting of 
+* a `User-Setting` should be created for the setting of
    * `DaoSpatialite.VECTOR_LAYERS_QUERY_MODE`
       * default = `0`: no checking, only valid geometries will be returned
    * the user should set this to
@@ -130,20 +130,20 @@ The intention of the Page to to explain the methods / reasons
          * a new Database has been added ***and*** it does ***not*** show up
          * when the Application is restarted, recoveries - where possible -  will be attempted during
             * `SpatialDatabasesManager.init()`
-               * after which `MapsDirManager.init()` should set 
+               * after which `MapsDirManager.init()` should set
                   * `DaoSpatialite.VECTOR_LAYERS_QUERY_MODE` back to `0`
             * if a problem is not resolved the first time around
                * it will ***never*** be resolved
 
 ---
-* `SpatialiteRetrieveBounds` 
-   * it is possible that all geometries of a table are `NULL` 
+* `SpatialiteRetrieveBounds`
+   * it is possible that all geometries of a table are `NULL`
       * a table column has been prepared, but not filled
          * this is to be considered invalid
             * `vector_extent` is empty
-   * called from 
+   * called from
       * `getSpatialiteUpdateLayerStatistics`
-      * `getSpatialVectorMap_Correct` 
+      * `getSpatialVectorMap_Correct`
          * where the `spatialVectorMap.put(vector_key,vector_data+vector_extent);` is done
 
 ---

@@ -1,7 +1,7 @@
 Welcome to the Spatialite-Tasks-with-Sql-Scripts wiki!
 
 * Goals:
-   * Expand on the Sql-Syntax used with Spatialite 
+   * Expand on the Sql-Syntax used with Spatialite
       * specially with the 0-base and 1-based parameters
    * Completion of specific Tasks using a **combination** of different commands
    * Use of Sql-Scripts build Databases with Geometries
@@ -30,15 +30,15 @@ Most of these sample are based on experiences during an ongoing project
 ---
 <a name="themes"/>
 
-* `Themes`: 
+* `Themes`:
    * [['cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?'|What-could-be-the-cause(es)-of-a-ST_Collect(LINESTRING)-not-creating-a-valid-POLYGON]]
    * [['difference in the usage of ST_Collect(LINESTRING) and ST_LineMerge(ST_Collect(LINESTRING))'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]]
    * [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
-   * ['using a `:memory:` db in sql scripts'](using-a-memory-db-in-sql-scripts) 
-   * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]] 
-      * with a sample for `MULTILINESTRING`s 
-   * [['using VirtualText to import csv files'|using-VirtualText-to-import-csv-files]] 
-      * with a sample for `MULTILINESTRING`s 
+   * ['using a `:memory:` db in sql scripts'](using-a-memory-db-in-sql-scripts)
+   * [['using ST_Line_Substring to retrieve center of a LINESTRING'|using-ST_Line_Substring-to-retrieve-center-of-LINESTRING]]
+      * with a sample for `MULTILINESTRING`s
+   * [['using VirtualText to import csv files'|using-VirtualText-to-import-csv-files]]
+      * with a sample for `MULTILINESTRING`s
 * `SpatialView Themes`:
    * [['Index Page for SpatialView'|SpatialView-Index]]
 * `RasterLite2 Themes`:
@@ -52,16 +52,18 @@ Most of these sample are based on experiences during an ongoing project
 
 ---
 <a name="database-designing"/>
+
 * `Database Designing Themes`:
    * [['Index Page for Database Designing Issues'|Database-Designing-Index]]
 
 ---
 <a name="geopaparazzi-specific"/>
-* `geopaparazzi-specific`: 
+
+* `geopaparazzi-specific`:
 
    * [['Changes in geopaparazzi spatialite support '|checkDatabaseTypeAndValidity-geopaparazzi-specific]]
    * [['Sql used to retrieve Spatialite Geometries'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific]]
-      * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi` 
+      * the sql shown can be used to test the validity of the Database that are to be used with `geopaparazzi`
           * these can be used in `spatialite_gui`
       * [['Description of the record returned'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent]]
          * [for spatialite 4.0 with a valid `vector_layers_statistics` view](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)

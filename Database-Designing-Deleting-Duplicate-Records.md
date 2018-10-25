@@ -2,9 +2,9 @@ There are many solutions as to how to `delete` duplicate records
 * this, however, was the only one that worked for me in this situation
    *  [['Igor Tandetnik  --> You don't need a separate table at all. Try this: ' | http://sqlite.1065341.n5.nabble.com/Deleting-duplicate-records-td45658.html]]
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Database Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database Designing'](Database-Designing-Index#themes)
 
 ---
 
@@ -18,15 +18,15 @@ There are many solutions as to how to `delete` duplicate records
    * and therefore can judge if it will bring the expected result
 
 ```sql
-SELECT ROWID,* 
+SELECT ROWID,*
 FROM
  temp_geometries
 WHERE EXISTS
 (
- SELECT 1 
+ SELECT 1
  FROM
   temp_geometries AS temp_geometries_tmp_02
- WHERE 
+ WHERE
  (
   -- compare if the geometries are the same (ST_Equals is NOT needed)
   (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
@@ -44,7 +44,7 @@ AND (temp_geometries.belongs_to_01||','||temp_geometries.belongs_to_02 LIKE '%'|
 ```
 
 **Amount of records beforehand**:
-* `1187` 
+* `1187`
 
 ---
 
@@ -56,10 +56,10 @@ FROM
  temp_geometries
 WHERE EXISTS
 (
- SELECT 1 
+ SELECT 1
  FROM
   temp_geometries AS temp_geometries_tmp_02
- WHERE 
+ WHERE
  (
   -- compare if the geometries are the same (ST_Equals is NOT needed)
   (temp_geometries.soldner_segment = temp_geometries_tmp_02.soldner_segment) AND
@@ -76,7 +76,7 @@ WHERE EXISTS
 ```
 
 **Amount of records afterwords**:
-* `565` 
+* `565`
 
 ---
 

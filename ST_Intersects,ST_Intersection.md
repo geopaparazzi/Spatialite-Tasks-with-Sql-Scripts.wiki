@@ -1,10 +1,10 @@
 Determine if LINESTRINGs cross each other
 * with the goal to split the LINESTRINGs at the crossing / Intersection POINT
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
 ---
-Original Documentation [`Spatialite-Functions SQL functions that test spatial relationships]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12) 
+Original Documentation [`Spatialite-Functions SQL functions that test spatial relationships]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12)
    * ST_Intersects( geom1 Geometry , geom2 Geometry ) : Integer
 
 Original Documentation [`Spatialite-Functions SQL functions that implement spatial operators]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14)
@@ -13,7 +13,7 @@ Original Documentation [`Spatialite-Functions SQL functions that implement spati
 <a name="point"/>
 
 ```sql
-SELECT 
+SELECT
 ST_Intersects
 (
  -- first LINESTRING
@@ -63,6 +63,7 @@ It is important that a ***POINT*** is received.
 
 ---
 <a name="linestring"/>
+
 In this second sample, it is important that a ***LINESTRING*** is received.
 * if a `MULTILINESTRING` is returned
    * then there may be `holes` between the two geometries
@@ -110,11 +111,11 @@ SELECT
       * there was 1 hole, even if VERY small
 
 ```
-// 608	 Biesdorf (Gebietsreform - 1938-04-01)  
+// 608	 Biesdorf (Gebietsreform - 1938-04-01)
 36767.2092860448 22049.49130925448,
-// 615 Hellersdorf (Gründung von Groß Berlin - 1920-10-01) 
+// 615 Hellersdorf (Gründung von Groß Berlin - 1920-10-01)
 //          [4478 instead of 448]
-36767.20928604478 22049.49130925448, 
+36767.20928604478 22049.49130925448,
 // !! an extremely small hole, but still a hole !!
 ```
 

@@ -1,10 +1,10 @@
 creating a routing/network database using `spatialite_gui`
 * using the Shortest Path algorithms (Dijkstra)
 
-[<-- 'Network Tools Index'] (Network-Tools-Index) 
+[<-- 'Network Tools Index'](Network-Tools-Index)
 
 ---
-Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html]] 
+Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html]]
 * `toscana.osm.bz2` : 108.0 MB
 * `toscana.osm` : 1.5 GB
 * `tuscany.sqlite`
@@ -34,7 +34,7 @@ Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gai
 
 
 ---
-* ['Download OpenStreetMap data for Berlin'] (http://download.geofabrik.de/europe/germany/berlin.html) 
+* ['Download OpenStreetMap data for Berlin'](http://download.geofabrik.de/europe/germany/berlin.html)
    * [2014-06-26]: 53.3 MB
 ```
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.bz2
@@ -71,8 +71,8 @@ To test the network functionality, we look for valid node numbers:
 ```sql
 SELECT * FROM berlin WHERE name='Nollendorfstraße';
 node_from: 24493 :
-node_to:   25259 : 
-geometry: 
+node_to:   25259 :
+geometry:
 'SRID=4326;LINESTRING(13.3495848 52.49735419999999,13.3542424 52.4982211)'
 ```
 * `node_from`is the first `POINT` of the `LINESTRING`
@@ -81,8 +81,8 @@ geometry:
 
 ```sql
 SELECT * FROM berlin_nodes WHERE ((node_id=24493) OR (node_id=25259));
-'SRID=4326;POINT(13.3495848 52.49735419999999)' 
-'SRID=4326;POINT(13.3542424 52.4982211)' 
+'SRID=4326;POINT(13.3495848 52.49735419999999)'
+'SRID=4326;POINT(13.3542424 52.4982211)'
 ```
 ---
 * Query the network from `Nollendorfstraße` to `Pariser Platz`

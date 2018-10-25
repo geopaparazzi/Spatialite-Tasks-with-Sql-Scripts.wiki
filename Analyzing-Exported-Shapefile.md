@@ -3,11 +3,11 @@ Analyzing a `Shape` File
    * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
       * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
-[<-- 'Index Page for Importing Shapefiles'] (Importing-Shapefiles-Index) 
+[<-- 'Index Page for Importing Shapefiles'](Importing-Shapefiles-Index)
 
-[<-- 'creating a Shapefile from spatialite database from using QGIS'] (QGIS-berlin-plz-segments)
+[<-- 'creating a Shapefile from spatialite database from using QGIS'](QGIS-berlin-plz-segments)
 
-[--> 'Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
+[--> 'Using spatialite_gui for Shapefiles'](spatialite_gui-Shapefile)
 
 ---
 As we all know, all roads leads toward Rome
@@ -33,8 +33,8 @@ As we all know, all roads leads toward Rome
                *  and starts with `0`
                * `'fid' is a special field recognized by OGR SQL.`
 
-Since our goal is to find out 
-* how the Shapefile is structures (i.e. which fields it has) 
+Since our goal is to find out
+* how the Shapefile is structures (i.e. which fields it has)
    * we use this general solution on **any** `ogr` source
 
 ```sh
@@ -98,16 +98,16 @@ Later we will show a way how to import a shape-file
 ---
 
 `QGIS`
-* to load a `Shape-Files` all you need to do is to 
+* to load a `Shape-Files` all you need to do is to
    * `Drag and Drop` the `berlin_plz_segments.shp` into `QGIS`
       * I believe, `gdal` (to which `ogr` is a part of) Drivers
          * are used with `Drag and Drop` as default
 
-* Select `berlin_plz_segments` : right-Mouse: select `Open Attribute Table` 
+* Select `berlin_plz_segments` : right-Mouse: select `Open Attribute Table`
    * will show the following
  ![QGIS Save AS ](images/Shapefiles_import/20140722.qgis_shp_attribute.png)
 
-* Select `berlin_plz_segments` : right-Mouse: select `Propetries` 
+* Select `berlin_plz_segments` : right-Mouse: select `Propetries`
    * select `Fields`
       * will show the following
  ![QGIS Save AS Shape](images/Shapefiles_import/20140722.qgis_shp_fields.png)
@@ -118,7 +118,7 @@ You can download the Shape file used in this sample here:
 
 ---
 
-[--> 'Using spatialite_gui for Shapefiles'] (spatialite_gui-Shapefile)
+[--> 'Using spatialite_gui for Shapefiles'](spatialite_gui-Shapefile)
 
 ---
 2014-07-22: Mark Johnson, Berlin Germany

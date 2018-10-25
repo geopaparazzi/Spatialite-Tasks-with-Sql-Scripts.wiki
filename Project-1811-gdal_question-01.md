@@ -1,29 +1,30 @@
-[<-- 'Index Page for RasterLite2'] (RasterLite2-Index)
+[<-- 'Index Page for RasterLite2'](RasterLite2-Index)
 
-[<-- 'Project 1811'] (Project-1811-Index)
+[<-- 'Project 1811'](Project-1811-Index)
 
-[<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
+[<-- 'Question of 2015-06-10 from gdal-dev'](Project-1811-gdal_question)
 
-[--> 'Question 01'] (#gdal_question)
+[--> 'Question 01'](#gdal_question)
 
-[--> 'Result of gdal_translate'] (#gdal_translate_output)
+[--> 'Result of gdal_translate'](#gdal_translate_output)
 
-[--> 'Result of gdalinfo'] (#gdalinfo_output)
+[--> 'Result of gdalinfo'](#gdalinfo_output)
 
-[--> 'Usage of cutline with of gdalwarp'] (#gdalwarp_output)
+[--> 'Usage of cutline with of gdalwarp'](#gdalwarp_output)
 
-[--> 'Output of gdal_translate shown in gimp'] (#gimp_output)
+[--> 'Output of gdal_translate shown in gimp'](#gimp_output)
 
-[--> 'Output of gdal_translate shown in QGIS'] (#qgis_output)
+[--> 'Output of gdal_translate shown in QGIS'](#qgis_output)
 
 [--> 'Answer to question 2: Can I used gdal_rasterize to draw shape over the GeoTIFF with
-transparency'] (Project-1811-gdal_question-02)
+transparency'](Project-1811-gdal_question-02)
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
-with the same transparency preserved.'] (Project-1811-gdal_question-03)
+with the same transparency preserved.'](Project-1811-gdal_question-03)
 
 ---
 <a name="gdal_question"/>
+
 `1. Can I create a transparent GeoTIFF like PNG with alpha channel ?`
 * yes, for this you can use [['gdal_translate' | http://www.gdal.org/gdal_translate.html]]
 
@@ -45,6 +46,7 @@ Parameters:
 
 --
 <a name="gdal_translate_output"/>
+
 When completed, you should find 2 files:
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png`
 * `1811.Neuester_Grundriss_von_Berlin.5800.3068.png.aux.xml`
@@ -70,6 +72,7 @@ When completed, you should find 2 files:
 
 ---
 <a name="gdalinfo_output"/>
+
 Checking the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
 ```bash
 gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
@@ -129,6 +132,7 @@ Band 3 Block=11767x1 Type=Byte, ColorInterp=Blue
 
 ---
 <a name="gdalwarp_output"/>
+
 When creating the geo-referenced image with [['gdalwarp' | http://www.gdal.org/gdalwarp.html]]
 * the outer portion of the map was cut out
    * the cut out portion, still remain in the image
@@ -146,7 +150,7 @@ gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 -to 'TIFFTAG_DOCUMENTNAME=1811 Grundriss von Berlin mit Stadtbezirke - 1:5800' \
 -to 'TIFFTAG_ARTIST=mj10777.de.eu' \
 -to 'TIFFTAG_SOFTWARE=srid=3068;bbox=bbox=22513,18601,28105,22930;scale=1:5800;area=5592x4194=23452848' \
--to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php 
+-to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php
 ```
 
 ---
@@ -179,12 +183,12 @@ When `1811.Neuester_Grundriss_von_Berlin.5800.3068.png` is opened in `QGIS`
 ---
 
 [--> 'Answer to question 2: Can I used gdal_rasterize to draw shape over the GeoTIFF with
-transparency'] (Project-1811-gdal_question-02)
+transparency'](Project-1811-gdal_question-02)
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
-with the same transparency preserved.'] (Project-1811-gdal_question-03)
+with the same transparency preserved.'](Project-1811-gdal_question-03)
 
-[<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
+[<-- 'Question of 2015-06-10 from gdal-dev'](Project-1811-gdal_question)
 ---
 2015-06-11: Mark Johnson, Berlin Germany
 

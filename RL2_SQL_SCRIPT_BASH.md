@@ -1,11 +1,11 @@
 Calling a Sql-Script
 * setting `SPATIALITE_SECURITY=relaxed` properly
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
+[<-- 'Index Page for RasterLite2 - Commands'](RasterLite2-Index#commands)
 
-[<-- 'Index Page for RasterLite2 - Database Creation'] (RasterLite2-Index#database_creation)
+[<-- 'Index Page for RasterLite2 - Database Creation'](RasterLite2-Index#database_creation)
 
 ---
 

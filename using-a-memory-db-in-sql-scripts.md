@@ -1,6 +1,6 @@
 The goal of this script is a new or existing database:
 
-* from one or more tables, also from different, `development` databases, into 
+* from one or more tables, also from different, `development` databases, into
    * a `production` database
 
 **Usage**:
@@ -131,7 +131,7 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
    * `faulty` sql
       * instead of the vague sql-error report
          * a `no such table` error came
-   * a `SELECT * FROM db_memory.berlin_geometries`  after a `COMMIT;` 
+   * a `SELECT * FROM db_memory.berlin_geometries`  after a `COMMIT;`
       * a `no such table` error came
 
 ---
@@ -153,10 +153,10 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
       * this is mostly the cause of the problem
 
 **Editors** that can `read/write` all 3 formats
-* [['notepad++'|http://notepad-plus-plus.org/]] (Windows only)
+* [['notepad++'|http://notepad-plus-plus.org/]](Windows only)
    * is a good, **free**, editor
       * that can
-         * `read` and `save` 
+         * `read` and `save`
             * all 3 formats
 * for `unix` users
     * `gedit`

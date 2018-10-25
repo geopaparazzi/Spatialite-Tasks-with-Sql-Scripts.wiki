@@ -1,21 +1,22 @@
 Loading a RasterLite2 Image from a WMS-Server
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
+[<-- 'Index Page for RasterLite2 - Commands'](RasterLite2-Index#commands)
 
 ---
 
 <a name="database_designing_index"/>
+
 * `What does RasterLite2 offer (Basics - Terminology)`:
-   * `Raster Coverages` 
+   * `Raster Coverages`
          * Images / maps can be imported
          * where **Raster** specific Style can be applied
-   * `Vector Coverages` 
+   * `Vector Coverages`
       * uses **normal** Spatialite-Geometries
          * for use with `Raster Coverages`
          * where **Vector** specific Style can be applied
-   * `Styling (SLD / SE (Version 1.1.0)` 
+   * `Styling (SLD / SE (Version 1.1.0)`
       * Older versions of SLD and SE are **not** supported
       * The QGIS SLD 1.1.0 **cannot** be used
          * QGIS creates a SLD-Style for a specific Layer (Vectors only)
@@ -34,7 +35,7 @@ Loading a RasterLite2 Image from a WMS-Server
            * `Group`-Style (Raster/Vector)
               * is created to achieve **more** than **one** task
                  * is a **Collection** of `Single`-Styles
-     
+
 ---
 
 2015-07-28: Mark Johnson, Berlin Germany

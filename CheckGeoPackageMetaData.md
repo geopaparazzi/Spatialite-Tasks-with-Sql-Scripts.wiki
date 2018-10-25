@@ -1,12 +1,12 @@
 Checking for valid GeoPackage metadata
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for GeoPackage - Commands'] (GeoPackage-Index#commands)
+[<-- 'Index Page for GeoPackage - Commands'](GeoPackage-Index#commands)
 
 ---
 
-Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg]] 
+Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg]]
 
    * CheckGeoPackageMetaData( void ) : Integer
 
@@ -25,7 +25,7 @@ SELECT CheckGeoPackageMetaData();
 
 * for Revision 9 GeoPackages
   * returns 0
-     
+
 ---
 
 2014-05-23: Mark Johnson, Berlin Germany

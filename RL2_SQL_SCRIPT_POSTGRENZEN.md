@@ -1,11 +1,11 @@
 Calling a Sql-Script
 * setting `SPATIALITE_SECURITY=relaxed` properly
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
+[<-- 'Index Page for RasterLite2 - Commands'](RasterLite2-Index#commands)
 
-[<-- 'Index Page for RasterLite2 - Database Creation'] (RasterLite2-Index#database_creation)
+[<-- 'Index Page for RasterLite2 - Database Creation'](RasterLite2-Index#database_creation)
 
 ---
 
@@ -105,7 +105,7 @@ SELECT DateTime('now'),'with WEBP compression [tif=271.0.MB, db=19.9 MB]';
 SELECT RL2_LoadRaster
 (
   -- coverageName = Table-Name
- 'berlin_stadtteilgrenzen.1880', 
+ 'berlin_stadtteilgrenzen.1880',
   -- image input-file
  '1880.Berlin_Stadteilgrenzen.14500.3068.tif'
 );
@@ -125,7 +125,7 @@ SELECT RL2_LoadRaster
 (
   -- coverageName = Table-Name
  'berlin_postgrenzen.1890',
-  -- image input-file 
+  -- image input-file
  '1890.Berlin_Postbezirksgrenzen.17777.3068.tif'
 );
 ---

@@ -1,12 +1,12 @@
 Reading a GeoPackage Geometry
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for GeoPackage - Commands'] (GeoPackage-Index#commands)
+[<-- 'Index Page for GeoPackage - Commands'](GeoPackage-Index#commands)
 
 ---
 
-Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg]] 
+Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg]]
 
    * GeomFromGPB( geom GPKG Blob Geometry ) : BLOB encoded geometry
       * This function will convert a GeoPackage format geometry blob into a SpatiaLite geometry blob.
@@ -19,10 +19,10 @@ Original Documentation [[`SQL functions implementing OGC GeoPackage compatibilit
 ---
 
 * sample `20140101.world_Haiti.gpkg`
-  * a valid R10 GeoPackage 
-     * ['CheckGeoPackageMetaData'] (CheckGeoPackageMetaData) returns `1`
+  * a valid R10 GeoPackage
+     * ['CheckGeoPackageMetaData'](CheckGeoPackageMetaData) returns `1`
         * 1 `features` [**Geometry**] table called `geonames`
-     * ['AutoGPKGStart'] (AutoGPKGStart-Stop) returns `1`
+     * ['AutoGPKGStart'](AutoGPKGStart-Stop) returns `1`
         * `1` new table called `vgpkg_geonames` now exists
 
 ```sql
@@ -36,7 +36,7 @@ SELECT ST_Collect(geometry) FROM vgpkg_geonames;
 
  ![spatialite-gui CastAutomagic_Haiti](images/GeoPackage/20140523.CastAutomagic_Haiti.png)
 
-     
+
 ---
 
 2014-05-23: Mark Johnson, Berlin Germany

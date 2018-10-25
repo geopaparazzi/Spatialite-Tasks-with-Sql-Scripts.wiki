@@ -1,12 +1,12 @@
 Loading a RasterLite2 Image from a WMS-Server
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[<-- 'Index Page for RasterLite2 - Commands'] (RasterLite2-Index#commands)
+[<-- 'Index Page for RasterLite2 - Commands'](RasterLite2-Index#commands)
 
 ---
 
-Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]] 
+Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]]
    * RL2_LoadRasterFromWMS ( coverageName String , sectionName String , getMapUrl String , boundingBox BLOB-Geometry , wmsVersion String , wmsLayerName String , wmsLayerStyle String , wmsImageFormat String , wmsPixelResolution Double ) : Integer
 
 ...
@@ -78,11 +78,11 @@ SELECT DateTime('now'),'with WEBP compression [tif=271.0.MB, db=19.9 MB]';
 SELECT RL2_LoadRasterFromWMS
 (
   -- coverageName = Table-Name
- 'toscana.1830', 
+ 'toscana.1830',
   -- sectionName
   --- A NULL sectionName always implies processing the whole Coverage
   '',
-  -- getMapUrl 
+  -- getMapUrl
   'http://www502.regione.toscana.it:80/wmsraster/com.rt.wms.RTmap/wms?map=wmscastore#r_toscan_cst_inghirami',
   -- boundingBox
   ---
@@ -100,13 +100,13 @@ SELECT RL2_LoadRasterFromWMS
   ( -- minx="545379" miny="4.67315e+06" maxx="776461" maxy="4.92794e+06"/>
    545379,4673150,776461,4927940,25832
   ),
-  -- wmsVersion 
+  -- wmsVersion
   '1.3.0',
   -- wmsLayerName
   'r_toscan_cst_inghirami',
   -- wmsLayerStyle
   'default',
-  -- wmsImageFormat 
+  -- wmsImageFormat
   'image/jpeg',
   -- wmsHorzPixelResolution
   56.0,
@@ -124,7 +124,7 @@ SELECT RL2_LoadRasterFromWMS
 -- 12:24:25-12:27:58 - 213 sec = 3 minutes 33 seconds
 ---
 
-     
+
 ---
 
 2014-05-11: Mark Johnson, Berlin Germany

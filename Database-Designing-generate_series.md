@@ -1,12 +1,12 @@
 An attempt to **emulate** PostgreSQL's `generate_series` with Sqlite
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Database Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database Designing'](Database-Designing-Index#themes)
 
 ---
 * based on a message from Doug Currie, last answer from 2011-09-10
-   * [sqlite-loop-statements] (http://stackoverflow.com/questions/7370761/sqlite-loop-statements)
+   * [sqlite-loop-statements](http://stackoverflow.com/questions/7370761/sqlite-loop-statements)
 
 ---
 
@@ -15,9 +15,9 @@ SELECT DateTime('now'),'ATTACH DATABASE '':memory:'' AS db_memory';
 ATTACH DATABASE ':memory:' AS db_memory;
 PRAGMA db_memory.recursive_triggers = on;
 DROP TABLE IF EXISTS db_memory.generate_series;
-CREATE TABLE db_memory.generate_series 
+CREATE TABLE db_memory.generate_series
 (
- startrange INTEGER NOT NULL, 
+ startrange INTEGER NOT NULL,
  endrange INTEGER NOT NULL
 );
 INSERT INTO db_memory.generate_series VALUES(1,10);
@@ -32,7 +32,7 @@ startrange     endrange
 ```sql
 
 DROP TABLE IF EXISTS db_memory.target;
-CREATE TABLE db_memory.target 
+CREATE TABLE db_memory.target
 (
  num_geometries INTEGER NOT NULL
 );
@@ -40,20 +40,20 @@ DROP TRIGGER IF EXISTS t_generate_series;
 CREATE TEMP TRIGGER t_generate_series
  BEFORE INSERT ON db_memory.target
  WHEN
-  NEW.num_geometries > 
+  NEW.num_geometries >
    (SELECT generate_series.startrange FROM db_memory.generate_series)
   BEGIN
    INSERT INTO target VALUES(NEW.num_geometries-1);
   END;
-INSERT INTO db_memory.target 
+INSERT INTO db_memory.target
  VALUES((SELECT generate_series.endrange FROM db_memory.generate_series));
 SELECT * FROM db_memory.target;
 ```
 
 Shows:
 ```
-num_geometries     
-1 
+num_geometries
+1
 2
 ...
 9
@@ -109,9 +109,9 @@ ATTACH DATABASE ':memory:' AS db_memory;
 PRAGMA db_memory.recursive_triggers = on;
 
 DROP TABLE IF EXISTS db_memory.target;
-CREATE TABLE db_memory.target 
+CREATE TABLE db_memory.target
 (
- id_segment INTEGER  PRIMARY KEY, 
+ id_segment INTEGER  PRIMARY KEY,
  name TEXT,
  belongs_to_01 INTEGER NOT NULL,
  belongs_to_02 INTEGER NOT NULL
@@ -127,14 +127,14 @@ CREATE TEMP TRIGGER t_generate_series
   --- runs only when an INSERT is done with the value '0'
   NEW.belongs_to_02 = 0
   BEGIN
-   UPDATE target SET 
-    belongs_to_02 = 
+   UPDATE target SET
+    belongs_to_02 =
     (
      --- make room for values 1-999 per district
      (NEW.belongs_to_01*1000)+
      ( --- count the amount that have been INSERTed already
-      SELECT count(belongs_to_01) 
-      FROM target 
+      SELECT count(belongs_to_01)
+      FROM target
       WHERE target.belongs_to_01=NEW.belongs_to_01
      )
     ) WHERE id_segment = NEW.id_segment;
@@ -150,9 +150,9 @@ CREATE TEMP TRIGGER t_generate_series
 Fill the temporary work-table
 
 ```sql
-INSERT INTO db_memory.target 
+INSERT INTO db_memory.target
 SELECT id_segment,name, belongs_to_01,0 FROM segment_id;
-SELECT * FROM db_memory.target ORDER BY belongs_to_01,belongs_to_02; 
+SELECT * FROM db_memory.target ORDER BY belongs_to_01,belongs_to_02;
 ```
 The trigger will run after each INSERT (i.e 289 times).
 
@@ -177,8 +177,8 @@ DETACH DATABASE db_memory;
 **Result**:
 ```sql
 # 10060 = 'Bezirk 6 - Rathhaus, Alt-Berlin'
-SELECT id_segment, name,belongs_to_01 belongs_to_02, valid_since, valid_until 
-FROM segment_id 
+SELECT id_segment, name,belongs_to_01 belongs_to_02, valid_since, valid_until
+FROM segment_id
 WHERE belongs_to_01=10060;
 
 182 Nagelgasse  (1400)      10060  10060001 1400-01-01 3000-01-01

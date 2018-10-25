@@ -1,18 +1,18 @@
 Creating LINESTRING segments from existing POLYGONS
 
-[--> 'List of Sql-Commands'] (Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Database Designing'] (Database-Designing-Index#themes) 
+[--> 'List of Database Designing'](Database-Designing-Index#themes)
 
 ---
 **Task**:
-* take all existing `Ortsteil` geometries from `berlin_geometries` 
+* take all existing `Ortsteil` geometries from `berlin_geometries`
    * create a table of `LINESTRING`s of where the Ortsteile have a common Border
 
 **Known Problems**:
 * this logic will not work for Ortsteile that share a common Border with the city limits
 * the first script will create `2` records for each Ortsteil segment
-   * we must build a script to [delete duplicate Records] (Database-Designing-Deleting-Duplicate-Records)
+   * we must build a script to [delete duplicate Records](Database-Designing-Deleting-Duplicate-Records)
 * we must create a script to complete the Ortsteile that share a common border with the city limits
 
 ---
@@ -30,18 +30,18 @@ SELECT
  -- so that we know where it comes from
  polygon.id_geometry AS id_geometry,
  ( -- read name of the first POLYGON
-  SELECT admin.name 
-  FROM berlin_admin AS admin 
-  WHERE 
-   (admin.changed_type = 2) AND 
+  SELECT admin.name
+  FROM berlin_admin AS admin
+  WHERE
+   (admin.changed_type = 2) AND
    (polygon.id_admin=admin.id_admin) AND
    (polygon.valid_since BETWEEN admin.valid_since AND admin.valid_until)
  )||','||
  ( -- read name of the second POLYGON
-  SELECT admin.name 
-  FROM berlin_admin AS admin 
-  WHERE 
-   (admin.changed_type = 2) AND 
+  SELECT admin.name
+  FROM berlin_admin AS admin
+  WHERE
+   (admin.changed_type = 2) AND
    (segments.id_admin=admin.id_admin) AND
    (segments.valid_since BETWEEN segments.valid_since AND admin.valid_until)
   )||' - '||
@@ -50,7 +50,7 @@ SELECT
  -- the id of the first POLYGON
  polygon.id_admin AS belongs_to_01,
  -- the id of the second POLYGON
- segments.id_admin AS belongs_to_02, 
+ segments.id_admin AS belongs_to_02,
  polygon.valid_since,
  polygon.valid_until,
  ST_LineMerge
@@ -75,18 +75,18 @@ SELECT
  )
  AS geometry_type,
  0 AS linestring_count
-FROM 
+FROM
  berlin_geometries AS polygon
- INNER JOIN 
- berlin_geometries AS segments 
-WHERE 
+ INNER JOIN
+ berlin_geometries AS segments
+WHERE
 (
  -- skip the POLYGON being splitted (would otherwise return itsself)
- (polygon.id_geometry <> segments.id_geometry) AND 
+ (polygon.id_geometry <> segments.id_geometry) AND
  -- check for Date - only used POLYGONS valid for the timeframe
  (polygon.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
  -- Ortsteil Geometries only
- (segments.admin_level = 10) AND 
+ (segments.admin_level = 10) AND
  -- skip known Geometries not needed (City Overviews)
  (segments.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
  -- skip any non-existing POLYGONs
@@ -104,12 +104,12 @@ WHERE
     (polygon.soldner_polygon),
     (segments.soldner_polygon)
    )
-   -- avoid creating LINSTRINGs with 1 POINT - 
+   -- avoid creating LINSTRINGs with 1 POINT -
   ) <> 'POINT'
  )
 ) AND
 (
- (polygon.admin_level = 10) AND 
+ (polygon.admin_level = 10) AND
  (polygon.id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
  (polygon.soldner_polygon NOT NULL)
 )
@@ -122,10 +122,10 @@ FROM
  temp_segments
 WHERE EXISTS
 (
- SELECT 1 
+ SELECT 1
  FROM
   temp_segments AS temp_segments_tmp_02
- WHERE 
+ WHERE
  (
   -- compare if the geometries are the same (ST_Equals is NOT needed)
   (temp_segments.soldner_segment = temp_segments_tmp_02.soldner_segment) AND
@@ -159,7 +159,7 @@ UPDATE temp_segments SET linestring_count=0 WHERE linestring_count IS NULL;
       * `ST_Equals` returns `1`
 <ul>
 ```sql
-SELECT 
+SELECT
 ST_Equals
 (
  (SELECT soldner_segment FROM temp_segments WHERE ROWID=98),
@@ -168,19 +168,19 @@ ST_Equals
 ```
 </ul>
 
-* [['After deleting the duplicate records'|Database-Designing-Deleting-Duplicate-Records]] there were 
+* [['After deleting the duplicate records'|Database-Designing-Deleting-Duplicate-Records]] there were
    * `565` records left
       * this was less than half of the total, but never the less expected
          * since there where no records for the Ortsteile with a common border to the city limits
    * 5 rows with `MULTILINESTRING`s
-   * 6 rows with `NULL` 
+   * 6 rows with `NULL`
 
 ---
 * We will start preparing the results for the final table
-   * if the LINESTRING count of each result is `1` 
+   * if the LINESTRING count of each result is `1`
       * we can assume that the result is **correct**
       * otherwise we must look into the reason why
-         * so this data will be stored in a `error_geometry` 
+         * so this data will be stored in a `error_geometry`
 
 ```sql
 DROP TABLE IF EXISTS temp_segments_error;
@@ -200,7 +200,7 @@ Now we will create a table to store the geometries:
 
 ```sql
 DROP TABLE IF EXISTS berlin_geometries_segments;
-CREATE TABLE berlin_geometries_segments 
+CREATE TABLE berlin_geometries_segments
 (
  id_geometry INTEGER PRIMARY KEY,
  id_admin INTEGER DEFAULT 0,
@@ -234,9 +234,9 @@ INSERT INTO berlin_geometries_segments
  SELECT
   id_geometry,id_admin,name,admin_level,valid_since,valid_until,id_belongs_to,belongs_to
  FROM berlin_geometries
- WHERE 
+ WHERE
  (
-  (admin_level = 10) AND 
+  (admin_level = 10) AND
   (id_admin NOT IN (1911000001,1911000004,1911000005,1911000006,1911000007)) AND
   (soldner_polygon NOT NULL)
  );
@@ -259,16 +259,16 @@ UPDATE berlin_geometries_segments SET soldner_segments=
   ( -- Merge the Collected LINESTRING's into 1 LINESTRING where possible
    ST_Collect(segments.soldner_segment)
   )
- ) 
- FROM temp_segments AS segments INNER JOIN 
- berlin_geometries_segments AS geometries 
- WHERE  
+ )
+ FROM temp_segments AS segments INNER JOIN
+ berlin_geometries_segments AS geometries
+ WHERE
  ( -- skip geometries that we are not (yet) updating
-  (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND 
+  (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND
   ( -- check if segment has the same valid date as the intended geometry
    (geometries.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
     -- check if this segment belongs to this geometry
-   (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
+   (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%')
   )
  )
 );
@@ -277,7 +277,7 @@ UPDATE berlin_geometries_segments SET soldner_segments=
 ```sql
 UPDATE berlin_geometries_segments SET soldner_polygon =
  CastToMultiPolygon
- ( -- we must store this as a MULTIPOLYGON, even if it is a POLYGON - since some really are MULTIPOLYGON's 
+ ( -- we must store this as a MULTIPOLYGON, even if it is a POLYGON - since some really are MULTIPOLYGON's
   ST_BuildArea(soldner_segments)
  );
 ```
@@ -290,7 +290,7 @@ Of the 262 possible geometries
 ---
 Now the fun will start, to figure out the best way to retrieve the missing segments
 * After a first look at the possible commands
-   * a combination of 
+   * a combination of
       * [['ST_SplitLeft and ST_SplitRight'|ST_SplitLeft--Right]]
 
 * to receive a list of what can be corrected:
@@ -299,23 +299,23 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
 ---
 -- INSERT into [attempt to resolve City Limits]
 ---
--- INSERT INTO temp_segments 
+-- INSERT INTO temp_segments
  SELECT
  -- so that we know where it comes from
  polygon.id_geometry AS id_geometry,
  ( -- read name of the first POLYGON
-  SELECT admin.name 
-  FROM berlin_admin AS admin 
-  WHERE 
-   (admin.changed_type = 2) AND 
+  SELECT admin.name
+  FROM berlin_admin AS admin
+  WHERE
+   (admin.changed_type = 2) AND
    (polygon.id_admin=admin.id_admin) AND
    (polygon.valid_since BETWEEN admin.valid_since AND admin.valid_until)
  )||','||
  ( -- read name of the second POLYGON
-  SELECT admin.name 
-  FROM berlin_admin AS admin 
-  WHERE 
-   (admin.changed_type = 2) AND 
+  SELECT admin.name
+  FROM berlin_admin AS admin
+  WHERE
+   (admin.changed_type = 2) AND
    -- hard code with Berlin-City Limits
    ('1911000001'=admin.id_admin) AND
    (segments.valid_since BETWEEN segments.valid_since AND admin.valid_until)
@@ -325,20 +325,20 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
  -- the id of the first POLYGON
  polygon.id_admin AS belongs_to_01,
  -- hard code with Berlin-City Limits
- '1911000001' AS belongs_to_02, 
+ '1911000001' AS belongs_to_02,
  polygon.valid_since,
  polygon.valid_until,
  (
   SELECT
-   CASE 
-    WHEN 
+   CASE
+    WHEN
      (ST_Equals
       ( -- check if the portions that we have are the SAME as the Left half
        ( -- split the given POLYGON, as LINESTRING) into a Left half
         ST_SplitLeft
         ( -- the geometry to split [from the original table]
          (
-          SELECT ST_LinesFromRings(soldner_ring) 
+          SELECT ST_LinesFromRings(soldner_ring)
           FROM berlin_geometries WHERE id_geometry=polygon.id_geometry
          ),
          ( -- create a LINESTRING from 2 POINTs
@@ -355,14 +355,14 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
        (polygon.soldner_segments)
       ) = 1
       -- 0 = it is NOT the same - 1 = it is the same
-     ) 
-     THEN 
-      -- split the given POLYGON, as LINESTRING into a Right half, 
+     )
+     THEN
+      -- split the given POLYGON, as LINESTRING into a Right half,
       ---that is what we want - that which is missing
       ST_SplitRight
       ( -- the geometry to split [from the original table]
        (
-        SELECT ST_LinesFromRings(soldner_ring) 
+        SELECT ST_LinesFromRings(soldner_ring)
         FROM berlin_geometries WHERE id_geometry=polygon.id_geometry
        ),
        ( -- create a LINESTRING from 2 POINTs
@@ -374,13 +374,13 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
         )
        )
       )
-     ELSE 
-      -- split the given POLYGON, as LINESTRING into a Left half, 
+     ELSE
+      -- split the given POLYGON, as LINESTRING into a Left half,
       --- that is what we want - that which is missing
       ST_SplitLeft
       ( -- the geometry to split [from the original table]
        (
-        SELECT ST_LinesFromRings(soldner_ring) 
+        SELECT ST_LinesFromRings(soldner_ring)
         FROM berlin_geometries WHERE id_geometry=polygon.id_geometry
        ),
        ( -- create a LINESTRING from 2 POINTs
@@ -398,11 +398,11 @@ Now the fun will start, to figure out the best way to retrieve the missing segme
  -- will be done later
  '' AS geometry_type,
  0 AS linestring_count
-FROM 
+FROM
  berlin_geometries_segments AS polygon
- INNER JOIN 
- berlin_geometries_segments AS segments 
-WHERE 
+ INNER JOIN
+ berlin_geometries_segments AS segments
+WHERE
 (
  (polygon.ROWID=segments.ROWID) AND
  (polygon.soldner_segments IS NOT NULL) AND
@@ -410,7 +410,7 @@ WHERE
 )
 ORDER BY polygon.id_geometry;
 ---
-UPDATE temp_segments SET geometry_type=ST_GeometryType(soldner_segment) 
+UPDATE temp_segments SET geometry_type=ST_GeometryType(soldner_segment)
 WHERE geometry_type IS NULL;
 UPDATE temp_segments SET linestring_count=ST_NumGeometries(soldner_segment);
 UPDATE temp_segments SET linestring_count=0 WHERE linestring_count IS NULL;
@@ -430,15 +430,15 @@ UPDATE berlin_geometries_segments SET soldner_segments=
   (
    ST_Collect(segments.soldner_segment)
   )
- ) 
- FROM temp_segments AS segments INNER JOIN 
- berlin_geometries_segments AS geometries 
- WHERE  
+ )
+ FROM temp_segments AS segments INNER JOIN
+ berlin_geometries_segments AS geometries
+ WHERE
  (
-  (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND 
+  (berlin_geometries_segments.id_geometry=geometries.id_geometry) AND
   (
    (geometries.valid_since BETWEEN segments.valid_since AND segments.valid_until) AND
-   (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
+   (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%')
   )
  )
 );
@@ -453,7 +453,7 @@ First we will complete the other fields
 * the Exterior Ring of the Polygon
 ```sql
 UPDATE berlin_geometries_segments SET soldner_ring=
- CastToMultiPolygon(ST_UnaryUnion(soldner_polygon)) 
+ CastToMultiPolygon(ST_UnaryUnion(soldner_polygon))
 WHERE soldner_polygon IS NOT NULL;
 ```
 
@@ -480,13 +480,13 @@ WHERE soldner_polygon IS NOT NULL;
 * Now we will start to store the segment records we believe to be correct
    * conditions
      * `berlin_geometries_segments` has a valid POLYGON
-     * `temp_segments` has a valid LINESTRING 
+     * `temp_segments` has a valid LINESTRING
         * MULTILINESTRING is to be considered, at this point, invalid
 
 ```sql
 DROP TABLE IF EXISTS temp_segments_correct;
 CREATE TABLE temp_segments_correct AS
- SELECT 
+ SELECT
   segments.id_geometry,
   segments.name,
   segments.comment,
@@ -496,8 +496,8 @@ CREATE TABLE temp_segments_correct AS
   segments.valid_until,
   segments.soldner_segment,
   segments.geometry_type,
-  segments.linestring_count 
- FROM 
+  segments.linestring_count
+ FROM
   temp_segments AS segments
   INNER JOIN berlin_geometries_segments AS polygon ON
   segments.id_geometry=polygon.id_geometry
@@ -510,11 +510,11 @@ CREATE TABLE temp_segments_correct AS
 ---
 -- DELETE records stored in temp_segments_correct
 ---
-DELETE FROM temp_segments 
+DELETE FROM temp_segments
 WHERE ROWID IN
 (
  SELECT segments.ROWID
- FROM 
+ FROM
   temp_segments AS segments
   INNER JOIN berlin_geometries_segments AS polygon ON
   segments.id_geometry=polygon.id_geometry
@@ -557,7 +557,7 @@ WHERE
   SELECT
    id_geometry
   FROM
-   berlin_geometries_segments 
+   berlin_geometries_segments
   WHERE
   ( -- returns 20 records
    (soldner_polygon IS NOT NULL) AND
