@@ -145,8 +145,12 @@ Description of image:
   </td>
  </tr>
 </table>
+
 !['Preview : Scale-Bar showing measured 250.235 miles'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
+
 ---
+<a name="image_georeferenced"/>
+
 !['Preview : 1418SR.Middle_Earth.Tolkien_Tree_Oxford, with European countries overlayed'](1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.3035.png)
 
 ---
