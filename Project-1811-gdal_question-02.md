@@ -48,10 +48,10 @@ For creation of **new image** only:
       * read value from `gdalinfo`
 
  * `-te`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)] 
-         * `24800,20700,25800,21300`
-            * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
-               * `24800 21300 25800 20700`
-                  * do not get confused at the different order between `-te` and `projwin`
+   * `24800,20700,25800,21300`
+      * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
+         * `24800 21300 25800 20700`
+            * do not get confused at the different order between `-te` and `projwin`
 * `-tr` (xres yres)
    * `0.475211759942328 0.475212956422887`
       * use the resolution found in the final png-image with `gdalinfo`
@@ -82,7 +82,6 @@ For creation of both **new image** and existing image:
              * linestring width 5.0 (pixels)
              * image resolution 1.0 (pixels per meter)
                 * **2.5**=((1*5)/2)
-           * linestring width 5.0 (pixels)
              * image resolution 970.429903115999991 (pixels per meter)
                 * **2426.07475779**=((970.429903115999991*5)/2)
       * the final sql used was
