@@ -102,13 +102,30 @@ Original Copyright from Wikimedia Commons:
    <img alt="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" src="images/Cc-by-nc-sa_icon.svg.png" title="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" width="132" height="46"/>
   </td>
   <td>
-   <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
-   <p><span lang="en" class="description en"><i>This applies to Australia, the European Union and those countries with a copyright term of <b>life of the author plus 70 years</b>.</i></span></p>
+   <p><span lang="en" class="description en">This work is copyrighted and owned by the <a href="http://www.tolkienestate.com/">Tolkien Estate</a>.</i></span></p>
+   <p><span lang="en" class="description en">It is believed that the use of this image,
+</p>
+<ul><li><b>on this not-for-profit educational website,</b>
+</li></ul>
+<p>qualifies as <a href="http://www.copyright.gov/fls/fl102.html" class="external text" rel="nofollow"><b>fair use</b> under copyright law in the United States of America</a>.
+</p></i></span></p>
   </td>
  </tr>
+</table>
+
+<table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
  <tr>
-  <td colspan="2">
-   <center><span style="font-size:x-small;line-height:140%" class="plainlinks"><a rel="nofollow" class="external text" href="https://creativecommons.org/publicdomain/mark/1.0/deed.en">This file has been identified as being free of known restrictions under copyright law, including all related and neighboring rights.</a></span></center>
+  <td width="135">
+   <img alt="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" src="images/Cc-by-nc-sa_icon.svg.png" title="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" width="132" height="46"/>
+  </td>
+  <td>
+   <p><span lang="en" class="description en">It is believed that the use of this map which relates to <a href="https://en.wikipedia.org/wiki/J._R._R._Tolkien" title="J.R.R. Tolkien">J.R.R. Tolkien's</a> <a href="https://en.wikipedia.org/wiki/Tolkien%27s_legendarium" title="Legendarium">legendarium</a>,.</i></span></p>
+   <p><span lang="en" class="description en">It is believed that the use of this image,
+</p>
+<ul><li><b>on this not-for-profit educational website,</b>
+</li></ul>
+<p>qualifies as <a href="http://www.copyright.gov/fls/fl102.html" class="external text" rel="nofollow"><b>fair use</b> under copyright law in the United States of America</a>.
+</p></i></span></p>
   </td>
  </tr>
 </table>
