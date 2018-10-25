@@ -127,7 +127,7 @@ Description of image:
  <tr>
   <td>Base point</td>
   <td>
-   <a href="https://commons.wikimedia.org/wiki/File:Tolkien%27s_Favorite_Tree,_Oxford_Botanical_Garden.jpg">Tolkien Tree, Oxford</a> as **Hobbiton** (Tree, Party Field)
+   <a href="https://commons.wikimedia.org/wiki/File:Tolkien%27s_Favorite_Tree,_Oxford_Botanical_Garden.jpg">Tolkien Tree, Oxford</a> as Hobbiton (Tree, Party Field)
    <ul>
     <li>Wsg84, EPSG:4326:  x=-1.247575, y=51.750493</li>
     <li>LAEA Europe, EPSG:3035: x=3547808.585257804, y=3242030.511268596</li>
@@ -135,8 +135,12 @@ Description of image:
   </td>
  </tr>
  <tr style="vertical-align: top">
-  <td>Base point</td>
+  <td>Gcp point</td>
   <td>
+   <ul>
+    <li>159 gcp_points based on overlayed geometries of countries of Europe</li>
+    <li>Resolution (meters per pixel): 970.429903115999991</li>
+   </ul>
   </td>
  </tr>
 </table>
