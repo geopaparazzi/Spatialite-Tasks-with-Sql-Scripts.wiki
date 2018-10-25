@@ -8,7 +8,12 @@
 
 [--> 'Description: '](#image_description)
 
+[--> 'GeoTiff to be used in tutorial '](#download_geotiff)
+
+[--> 'Spatialite-Database to be used in tutorial'](#download_database)
+
 [--> 'A (hopefully correct) Copyright notice'](#copyright_notice)
+
 
 ---
 
@@ -171,6 +176,7 @@ The geo-referenced image, with European countries overlayed (shown here as a PNG
 !['Preview : 1418SR.Middle_Earth.Tolkien_Tree_Oxford, with European countries overlayed'](1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.3035.png)
 
 ---
+<a name="download_geotiff"/>
 
 The geo-referenced image, to be used for the RasterLite2 tutoral can be downloaded with :
 
@@ -179,6 +185,21 @@ The geo-referenced image, to be used for the RasterLite2 tutoral can be download
 ```system
 wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/scripts/1418SR.Middle_Earth.Tolkien_Tree_Oxford.3035.tif
 ```
+
+
+---
+<a name="download_database"/>
+
+The Database with geometries and RasterLite2-Styles, to be used for the RasterLite2 tutoral can be downloaded with :
+
+   * [`middle_earth.3035.db` - 7.3 MB as Spatialite-Database](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db)
+
+```system
+wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db
+```
+and looks like this in **QGis**:
+
+!['Preview : Spatialite with geometries and RasterLite2-Styles, shown in QGis'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Styles.png)
 
 ---
 <a name="copyright_notice"/>
@@ -216,19 +237,6 @@ A (hopefully correct) Copyright notice:
   </td>
  </tr>
 </table>
-
----
-
-The Database with geometries and RasterLite2-Styles, to be used for the RasterLite2 tutoral can be downloaded with :
-
-   * [`middle_earth.3035.db` - 7.3 MB as Spatialite-Database](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db)
-
-```system
-wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db
-```
-and looks like this in **QGis**:
-
-!['Preview : Spatialite with geometries and RasterLite2-Styles, shown in QGis'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Styles.png)
 
 ---
 2018-10-25: Mark Johnson, Berlin Germany
