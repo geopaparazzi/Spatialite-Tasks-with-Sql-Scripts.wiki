@@ -6,9 +6,9 @@
 
 [--> 'Source: Blog Reference'](#stackexchange_source)
 
-[--> 'Description: Wikimedia Commons'](#wiki_description)
+[--> 'Description: '](#image_description)
 
-[--> 'Copyright: Wikimedia Commons'](#stackexchange_source)
+[--> 'A (hopefully correct) Copyright notice'](#copyright_notice)
 
 ---
 
@@ -53,9 +53,9 @@ gdal_translate "https://www.donsmaps.com/images29/middleearthlargelargerstill.jp
 ```
 
 ---
-<a name="wiki_description"/>
+<a name="image_description"/>
 
-Original Description from Wikimedia Commons:
+Description of image:
 
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
@@ -92,9 +92,9 @@ Original Description from Wikimedia Commons:
 </table>
 
 ---
-<a name="wiki_copyright"/>
+<a name="copyright_notice"/>
 
-Original Copyright from Wikimedia Commons:
+A (hopefully correct) Copyright notice:
 
 <table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
  <tr>
