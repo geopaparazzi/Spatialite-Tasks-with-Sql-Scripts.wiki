@@ -38,11 +38,16 @@ gdal_rasterize -tr 0.475211759942328 0.475212956422887 -te 24800 20700 25800 213
 
 Parameters:
 
-* `-a_nodata`
+Use of the following parameters **only** for new images
+   *  **-a_nodata**, **-a_srs**, **-co**, **-init**, **-of**, **-ot**, **-tap**, **-te**, **-tr** and  **-ts** 
+
+For creation of **new image** only:
+
+* `-a_nodata` 
    * `192`
       * read value from `gdalinfo`
 
- * `-te`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)]
+ * `-te`: [ulx (**min_x**) lry (**min_y**) lrx (**max_x**) uly (**max_y**)] 
          * `24800,20700,25800,21300`
             * `--projwin` [ulx (**min_x**) uly (**max_y**) lrx (**max_x**) lry (**min_y**)]
                * `24800 21300 25800 20700`
@@ -52,14 +57,18 @@ Parameters:
       * use the resolution found in the final png-image with `gdalinfo`
          * Pixel Size = (0.475211759942328,-0.475212956422887)
             * **Note:** the `yres` **must** be a positive value
+* `-init`:  Pre-initialize the output image bands
+   * 192
+* `-ot`:  for an RGB Image 
+   * Byte
+
+For creation of both **new image** and existing image:
+
 * `-burn` the RGB values desired
    * `green (dark)` : 0,173,83
       * `-burn 0 -burn 173 -burn 83`
    * `red` : 255,0,0
-* `-init`:  Pre-initialize the output image bands
-   * 192
-* `-ot`:  for an RGB Image
-   * Byte
+
 * `-sql`
    * this is needed for 2 reasons:
       * the used view has more than one field/column
