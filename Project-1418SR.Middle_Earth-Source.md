@@ -50,7 +50,12 @@ Description of image:
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
   <td>Title of image</td>
-  <td>The Realm of Middle Earth<ul><li>with Scale Bar of 250 miles</li></ul></td>
+  <td>The Realm of Middle Earth
+   <ul>
+    <li>with Scale Bar of 250 miles</li>
+    <li>and compass pointing to north</li>
+   </ul>
+  </td>
  </tr>
  <tr>
   <td>Date of Creation</td>
@@ -67,7 +72,11 @@ Description of image:
  <tr>
   <td>Description</td>
   <td>
-   <p><b>Map of Middle Earth</b> with a background colour given the impression of a old stained parchment.</p>
+   <p><b>Map of Middle Earth</b> with a background colour 
+   <ul>
+    <li>giving the impression of a old stained parchment.</li>
+   </ul>
+   </p>
    <ul>
     <li>Size: 3200 x 1600</li>
     <li>Maßstab: 1:100000</li>
