@@ -218,6 +218,19 @@ A (hopefully correct) Copyright notice:
 </table>
 
 ---
+
+The Database with geometries and RasterLite2-Styles, to be used for the RasterLite2 tutoral can be downloaded with :
+
+   * [`middle_earth.3035.db` - 7.3 MB as Spatialite-Database](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db)
+
+```system
+wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/wiki/1418SR.Middle_Earth/database/middle_earth.3035.db
+```
+and looks like this in **QGis**:
+
+!['Preview : Spatialite with geometries and RasterLite2-Styles, shown in QGis'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Styles.png)
+
+---
 2018-10-25: Mark Johnson, Berlin Germany
 
 ---
