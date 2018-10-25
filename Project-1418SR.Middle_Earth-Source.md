@@ -136,7 +136,7 @@ available for licensing in the manner you propose.</li>
  <tr style="vertical-align: top">
   <td>Usage of image elsewhere</td>
   <td>
-   <b>The Realm of Middle Earth</b> is often used in other articles: 
+   <b>The Realm of Middle Earth</b> is often used in other articles:<br><br>
    <ul>
     <li><a href="https://www.tor.com/2017/08/01/tolkiens-map-and-the-messed-up-mountains-of-middle-earth/">Tolkien’s Map and The Messed Up Mountains of Middle-earth</a></li>
     <li><a href="https://www.tor.com/2017/10/10/tolkiens-map-and-the-perplexing-river-systems-of-middle-earth/">Tolkien’s Map and the Perplexing River Systems of Middle-earth</a></li>
