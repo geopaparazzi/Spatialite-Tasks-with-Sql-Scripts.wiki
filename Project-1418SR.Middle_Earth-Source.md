@@ -126,9 +126,12 @@ available for licensing in the manner you pr
 opose.</li>
    </ul>
    No information was given about this specific map. A further request (19. December 2017 04:03) for more information about the image was not answered.<br>
-  !['Pdf of correspondence with Tolkien Estate '](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
   </td>
  </tr>
+</table>
+  !['Pdf of correspondence with Tolkien Estate '](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
+<table style="width: 100%; direction: ltr;" cellpadding="4">
+ <tr>
  <tr style="vertical-align: top">
   <td>Projection used in geo-referencing</td>
   <td>
@@ -173,6 +176,10 @@ opose.</li>
    </ul>
   </td>
  </tr>
+</table
+!['Preview : Scale-Bar showing measured 250.235 miles'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
+<table style="width: 100%; direction: ltr;" cellpadding="4">
+ <tr>
  <tr style="vertical-align: top">
   <td>World-file</td>
   <td>
@@ -185,8 +192,6 @@ opose.</li>
   </td>
  </tr>
 </table>
-
-!['Preview : Scale-Bar showing measured 250.235 miles'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
 
 ---
 <a name="image_georeferenced_europe"/>
