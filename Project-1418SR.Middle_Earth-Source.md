@@ -83,10 +83,16 @@ Description of image:
     <li>Orientierung: Nord</li>
     <li>Background Color: Parchment type</li>
    </ul>
-   <p>Der Titel steht rechts oben in einer ovalen Umrandung. Der Rahmen enthält Längen- und Breitengrade (nach Ferro) - die Position des alten Observatoriums auf dem Marstall ist besonders hervorgehoben. In der inneren Rahmenleiste ist ein fortlaufender Maßstab eingebettet Die Teilstädte sind durch unterschiedliche Farben grafisch unterschieden.</p>
    <dl>
-    <dt>Besonderheiten</dt>
+    <dt>Area shown</dt>
    </dl>
+   as compared to the first map: **The General Map of Middle-earth**
+   <ul>
+    <li>North: Northern Waste and coastline not shown</li>
+    <li>South: Area south of Umbar not shown</li>
+    <li>West: Nord</li>
+    <li>East: Parchment type</li>
+   </ul>
    <p>Bei diesem Exemplar wurde links ein Papierstreifen mit einer Legende mit den 102 Bezirken (deren Grenzen im Plan eingezeichnet sind) angeklebt. Die ursprüngliche Legende am linken unteren Rand wurde ebf. überklebt mit einer Erläuterung der Polizei-Reviere und -Commissarien. Diese Zusätze wurden entsprechend bzw. anlässlich des 1810 erlassenen Berliner Polizeireglement angebracht.</p>
    <p>In den Grundstücken sind die um die Jahrhundertwende eingeführten Hausnummern eingetragen.</p>
    <p>Das Schindlersche Waisenhaus wurde in der Wilhelmstraße wegretuschiert und in der Friedrichs-Gracht neu eingezeichnet (es wurde 1812 übereignet).</p>
