@@ -119,9 +119,7 @@ Original Copyright from Wikimedia Commons:
    <img alt="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" src="images/Cc-by-nc-sa_icon.svg.png" title="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" width="132" height="46"/>
   </td>
   <td>
-   <p><span lang="en" class="description en">It is believed that the use of this map which relates to <a href="https://en.wikipedia.org/wiki/J._R._R._Tolkien" title="J.R.R. Tolkien">J.R.R. Tolkien's</a> <a href="https://en.wikipedia.org/wiki/Tolkien%27s_legendarium" title="Legendarium">legendarium</a>,.</i></span></p>
-   <p><span lang="en" class="description en">It is believed that the use of this image,
-</p>
+   <p><span lang="en" class="description en">It is believed that the use of this map which relates to <a href="https://en.wikipedia.org/wiki/J._R._R._Tolkien" title="J.R.R. Tolkien">J.R.R. Tolkien's</a> <a href="https://en.wikipedia.org/wiki/Tolkien%27s_legendarium" title="Legendarium">legendarium</a>,</i></span></p>
 <ul><li><b>on this not-for-profit educational website,</b>
 </li></ul>
 <p>qualifies as <a href="http://www.copyright.gov/fls/fl102.html" class="external text" rel="nofollow"><b>fair use</b> under copyright law in the United States of America</a>.
