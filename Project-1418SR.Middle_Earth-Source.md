@@ -129,7 +129,9 @@ opose.</li>
   </td>
  </tr>
 </table>
-  !['Pdf of correspondence with Tolkien Estate '](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
+
+!['Pdf of correspondence with Tolkien Estate '](1418SR.Middle_Earth/docu/20171218.Tolkien_EstateThe_Realm_of_Middle_Earth_image.pdf)
+
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
  <tr style="vertical-align: top">
@@ -177,7 +179,9 @@ opose.</li>
   </td>
  </tr>
 </table
+
 !['Preview : Scale-Bar showing measured 250.235 miles'](1418SR.Middle_Earth/images/1418SR.Middle_Earth.Tolkien_Tree_Oxford.ScalBar_250.png)
+
 <table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
  <tr style="vertical-align: top">
