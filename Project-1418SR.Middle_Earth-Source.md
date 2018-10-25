@@ -83,7 +83,7 @@ Description of image:
    </ul>
    </p>
    <ul>
-    <li>Size: 3200 x 1600</li>
+    <li>Size: 3200 x 1600 pixels</li>
     <li>Maßstab: 1:100000</li>
     <li>Orientierung: Nord</li>
     <li>Background Color: Parchment type</li>
@@ -126,6 +126,7 @@ Description of image:
     <li>West/South: 2915200.0,1472956.0</li>
     <li>Width around (in meters): 304300 meters</li>
     <li>Height around (in meters): 2330000 meters</li>
+    <li>Area (in meters): 7140635848234.942383</li>
    </ul>
   </td>
  </tr>
