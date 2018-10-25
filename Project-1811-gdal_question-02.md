@@ -131,11 +131,11 @@ All roads lead to Rome
 ---
 
 [--> 'Answer to question 3: Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
-with the same transparency preserved.'] (Project-1811-gdal_question-03)
+with the same transparency preserved.'](Project-1811-gdal_question-03)
 
-[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'] (Project-1811-gdal_question-01)
+[<-- 'Answer to question 1: Can I create a transparent GeoTIFF like PNG with alpha channel ?'](Project-1811-gdal_question-01)
 
-[<-- 'Question of 2015-06-10 from gdal-dev'] (Project-1811-gdal_question)
+[<-- 'Question of 2015-06-10 from gdal-dev'](Project-1811-gdal_question)
 
 ---
 2015-06-11: Mark Johnson, Berlin Germany
