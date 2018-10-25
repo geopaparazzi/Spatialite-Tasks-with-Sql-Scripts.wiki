@@ -41,13 +41,23 @@ gdal_translate "https://www.donsmaps.com/images29/middleearthlargelargerstill.jp
  -mo 'TIFFTAG_ARTIST=mj10777.de.eu' \
  1418SR.Middle_Earth.Tolkien_Tree_Oxford.tif
 ```
+```html
+<div style="margin:10px auto 10px auto;width:80%;height:auto;background-color:#FFD8D7;border:2px solid #BFA9A8;padding:0px 10px 0px 10px;font-size:100%;text-align:left;">
+<p>It is believed that the use of this map which relates to <a href="/wiki/J.R.R._Tolkien" title="J.R.R. Tolkien">J.R.R. Tolkien's</a> <a href="/wiki/Legendarium" title="Legendarium">legendarium</a>,
+</p>
+<ul><li><b>on the not-for-profit educational  <a href="http://tolkiengateway.net" class="external text" rel="nofollow">Tolkien Gateway</a> website,</b>
+</li></ul>
+<p>qualifies as <a href="http://www.copyright.gov/title17/92chap1.html#107" class="external text" rel="nofollow"><b>fair use</b> under copyright law in the United States of America</a>.
+</p>
+</div>
+```
 
 ---
 <a name="wiki_description"/>
 
 Original Description from Wikimedia Commons:
 
-<table  style="width: 100%; direction: ltr;" cellpadding="4">
+<table style="width: 100%; direction: ltr;" cellpadding="4">
  <tr>
   <td>Description<span>Selter Grundriss von Berlin 1811.jpg</span></td>
   <td>
@@ -89,7 +99,7 @@ Original Copyright from Wikimedia Commons:
 <table style="width:100%; clear:both; margin:0.5em auto; background-color:#f7f8ff; border:2px solid #8888aa; direction: ltr; border-spacing: 8px; padding: 0px;" class="layouttemplate mw-content-ltr" lang="en">
  <tr>
   <td width="75">
-   <img alt="Public domain" src="images/PD-icon.svg.png" title="Public domain" width="64" height="64"/>
+   <img alt="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cc-by-nc-sa_icon.svg/132px-Cc-by-nc-sa_icon.svg.png" title="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License" width="132" height="46"/>
   </td>
   <td>
    <span lang="en" class="description en"><i>This image (or other media file) is in the <b><a href="//en.wikipedia.org/wiki/public_domain" class="extiw" title="w:public domain">public domain</a></b> because its copyright has <b>expired</b>.</i><br /></span>
