@@ -145,7 +145,7 @@ available for licensing in the manner you propose.</li>
    </ul>
   <hr>
   So it may be assumed that there are others who use the image,<br>
-  applying the <ahref="https://en.wikipedia.org/wiki/Fair_use"><<b>Fair use</b></a> doctrine.
+  applying the <a href="https://en.wikipedia.org/wiki/Fair_use"><b>Fair use</b></a> doctrine.
   </td>
  </tr>
 </table>
