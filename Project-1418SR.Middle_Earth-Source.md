@@ -138,10 +138,25 @@ Description of image:
   <td>Gcp point</td>
   <td>
    <ul>
-    <li>159 gcp_points based on overlayed geometries of countries of Europe</li>
+    <li>159 gcp_points 
+     <ul>
+      <li>based on overlayed geometries of countries of Europe</li>
+     </ul>
+    </li>
     <li>Resolution (meters per pixel): 970.429903115999991</li>
     <li>Scale Bar of 250 miles measured as : 250.235 miles</li>
    </ul>
+  </td>
+ </tr>
+ <tr style="vertical-align: top">
+  <td>Workd-file</td>
+  <td>
+970.4299031160<br>
+0.0000000000<br>
+0.0000000000<br>
+-970.4299029040<br>
+2771918.2269515581<br>
+4066776.8490922488<br>
   </td>
  </tr>
 </table>
@@ -150,6 +165,8 @@ Description of image:
 
 ---
 <a name="image_georeferenced"/>
+
+The geo-referenced image, with with European countries overlayed (shown here as a PNG)
 
 !['Preview : 1418SR.Middle_Earth.Tolkien_Tree_Oxford, with European countries overlayed'](1418SR.Middle_Earth/1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.3035.png)
 
