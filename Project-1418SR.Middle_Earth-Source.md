@@ -149,7 +149,7 @@ Description of image:
   </td>
  </tr>
  <tr style="vertical-align: top">
-  <td>Workd-file</td>
+  <td>World-file</td>
   <td>
 970.4299031160<br>
 0.0000000000<br>
