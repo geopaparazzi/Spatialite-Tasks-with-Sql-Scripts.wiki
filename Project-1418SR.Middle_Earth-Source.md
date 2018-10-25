@@ -94,16 +94,16 @@ Description of image:
    </dl>
    as compared to the first map (1953): <a href="http://tolkiengateway.net/wiki/General_Map_of_Middle-earth">The General Map of Middle-earth</a>
    <ul>
-    <li>North: **Northern Waste** and coastline not shown</li>
-    <li>South: Area south of **Umbar** not shown</li>
-    <li>West: shows less Ocean area west of **Forlindon**</li>
-    <li>East: shows greater area east of the **Sea of Rhûn**</li>
+    <li>North: <b>Northern Waste</b> and coastline not shown</li>
+    <li>South: Area south of <b>Umbar</b> not shown</li>
+    <li>West: shows less Ocean area west of <b>Forlindon</b></li>
+    <li>East: shows greater area east of the <b>Sea of Rhûn</b></li>
    </ul>
    <hr>
    as compared to the second map: <a href="http://tolkiengateway.net/wiki/The_West_of_Middle-earth_at_the_End_of_the_Third_Age">The West of Middle-earth at the End of the Third Age</a>
    <ul>
-    <li>North, south and West: ame area</li>
-    <li>East: shows greater area east of the **Sea of Rhûn**</li>
+    <li>North, South and West: same area</li>
+    <li>East: shows greater area east of the <b>Sea of Rhûn</b></li>
     <li>less contour lines radiating from the coasts</li>
    </ul>
   </td>
