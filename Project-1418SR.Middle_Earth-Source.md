@@ -58,7 +58,7 @@ Description of image:
   <td>The Realm of Middle Earth
    <ul>
     <li>with Scale Bar of 250 miles</li>
-    <li>and compass pointing to north</li>
+    <li>and a compass pointing to the north</li>
    </ul>
   </td>
  </tr>
