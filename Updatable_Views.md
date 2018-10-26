@@ -13,9 +13,9 @@ How to create a writable `SpatialView` from a sql-script
 [<-- 'SpatialView-Introduction'](SpatialView-Introduction)
 
 ---
-This is a sql script based on the sample shown at : [[`spatialite - writable-view`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view]]
+This is a sql script based on the sample shown at : [`spatialite - writable-view`](https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view)
 * the full script is in the repository at
-   * [['Updatable_Views.sql' | https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/blob/master/spatialite_versions/Updatable_Views.sql]]
+   * ['Updatable_Views.sql'](https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/blob/master/spatialite_versions/Updatable_Views.sql)
 
 ---
 * there are 3 main points that should be remembered

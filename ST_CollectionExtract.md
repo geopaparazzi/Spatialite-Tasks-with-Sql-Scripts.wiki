@@ -1,10 +1,10 @@
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
 ---
-Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b]] 
+Original Documentation [[`Spatialite-Functions SQL functions that implement spatial operators (GEOS advanced features)`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b]]
    * ST_CollectionExtract( geom Geometry , type Integer ) : Geometry
 
-* While using  [['ST_Intersection'|ST_Intersects,ST_Intersection]] I received a `GEOMETRYCOLLECTION`
+* While using  ['ST_Intersection'](ST_Intersects,ST_Intersection) I received a `GEOMETRYCOLLECTION`
    * it had 1 POINT and LINESTRINGs
       * the red LINESTRING crosses the blue LINESTRING and merges later into the blue LINESTRING
          * Goal: is to cut the red LINESTRING where it crosses the blue LINESTRING
@@ -15,7 +15,7 @@ Original Documentation [[`Spatialite-Functions SQL functions that implement spat
 So we will adapt the sql to use ST_CollectionExtract to extract from the `GEOMETRYCOLLECTION` the needed `POINT`
 
 ```sql
-SELECT 
+SELECT
 ST_Intersects
 (
  -- first LINESTRING
@@ -71,7 +71,7 @@ The following sql was used to UPDATE the red LINESTRING with the portion that we
 
 
 ```sql
-UPDATE berlin_ortsteil_segments SET soldner_segment = 
+UPDATE berlin_ortsteil_segments SET soldner_segment =
  SanitizeGeometry
  (
   ST_Line_Substring
@@ -103,7 +103,7 @@ UPDATE berlin_ortsteil_segments SET soldner_segment =
    -- to the end of the LINESTRING
    1.0
   )
- ) 
+ )
 WHERE id_segment IN (680);
 ```
 

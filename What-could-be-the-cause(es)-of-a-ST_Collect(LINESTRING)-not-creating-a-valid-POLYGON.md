@@ -1,8 +1,8 @@
 What could be the cause(es) of a ST_Collect(LINESTRING) not creating a valid POLYGON?
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Themes'](Home#themes) 
+[--> 'List of Themes'](Home#themes)
 
 ---
 * to understand why the creation of a POLYGON from LINESTRINGs fail
@@ -10,7 +10,7 @@ What could be the cause(es) of a ST_Collect(LINESTRING) not creating a valid POL
 
 Some of these conditions are:
 * the `ExternalRing` of a POLYGON must be
-   * closed 
+   * closed
       * the `Start/EndPoint` **MUST** be the same
    * the LINESTRING of the `ExternalRing`
       * must **NOT** overlap itself
@@ -25,21 +25,21 @@ Some of these conditions are:
 With these facts in mind, we will attempt to resolve this with existing commands
 * `overlapping`
    * this can be checked with
-      * using [['ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
+      * using ['ST_IsSimple'](ST_Equals,IsClosed,IsRing,IsSimple)
 * `not closed`
    * this can be checked with
-      * using [['ST_IsClosed'|ST_Equals,IsClosed,IsSimple]]
+      * using ['ST_IsClosed'](ST_Equals,IsClosed,IsSimple)
    * `ST_LineMerge(ST_Collect(soldner_segment))`
      * is here your friend
 
---- 
+---
 Problem 01:
 
 In this case the Geometry looks correct, no missing links to be seen
 * the MULTILINESTRING in `spatialite_gui` shows 12 LINESTRINGs
 
 ```sql
-SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring 
+SELECT name,ST_LineMerge(ST_Collect(soldner_segments)) AS merged_multilinestring
 FROM berlin_geometries WHERE id_geometry IN (213);
 ```
 
@@ -71,14 +71,14 @@ So with this (for this Database specific) Query, I looked at the collected lines
 
 ```sql
 SELECT *
-FROM berlin_ortsteil_segments AS segments INNER JOIN 
-berlin_geometries AS geometries 
-WHERE  
+FROM berlin_ortsteil_segments AS segments INNER JOIN
+berlin_geometries AS geometries
+WHERE
 (
- ('213'=geometries.id_geometry) AND 
+ ('213'=geometries.id_geometry) AND
  (
   ('1920-10-01' BETWEEN segments.valid_since AND segments.valid_until) AND
-  (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%') 
+  (segments.belongs_to_01||','||segments.belongs_to_02 LIKE '%'||geometries.id_admin||'%')
  )
 );
 ```
@@ -86,12 +86,12 @@ I quickly saw that I have forgotten to remove a LINESTRING, that had been spitte
 * I invalidated the record, before deciding to delete it
 
 ```sql
-UPDATE berlin_ortsteil_segments 
-SET 
+UPDATE berlin_ortsteil_segments
+SET
  -- save the previous value, in case needed later
  comment=valid_since||'-'||valid_until,
  -- set impossible value to valid_since and valid_until
- valid_since='3000-01-01',valid_until='3000-01-01' 
+ valid_since='3000-01-01',valid_until='3000-01-01'
 WHERE id_segment = 67;
 ```
 and rebuild the final table (where all possible combinations are build)

@@ -1,17 +1,17 @@
 Scenario:
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Themes'](Home#themes) 
+[--> 'List of Themes'](Home#themes)
 
 ---
 While working on some older borders, two new LINESTRINGs were created from existing ones, where the border had shifted west.
 * the placement of the of the **Start/EndPoint** did not seem important at the time, since I assumed (wrongly) that both LINESTRINGs would be merged later, since they were only valid until 1985.
    * unfortunately, only for the southern portion would this be true
       * the northern reamined valid until 2001
-   * the 2 LINESTRINGs are the vertical blue LINE that can be seen 
-* so we must merge these LINESTRINGs with [['ST_LineMerge'|What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))]] and ***split*** that
-   * at the Intersection of the yellow horizontal LINESTRING, doing this with [['ST_Intersection'|ST_Intersects,ST_Intersection]]
+   * the 2 LINESTRINGs are the vertical blue LINE that can be seen
+* so we must merge these LINESTRINGs with ['ST_LineMerge'](What-is-the-difference-between-ST_Collect(LINESTRING)-and-ST_LineMerge(ST_Collect(LINESTRING))) and ***split*** that
+   * at the Intersection of the yellow horizontal LINESTRING, doing this with ['ST_Intersection'](ST_Intersects,ST_Intersection)
       * the yellow LINESTRING also must be split at the same Intersection POINT
 
  ![before ST_LineMerge and ST_Intersection](images/20140408.ST_Intersection.01.png)
@@ -21,9 +21,9 @@ First it is important to test that:
 * the 2 given LINESTRINGs Intersect with each other
 * that the value returned by ST_Intersection is a `POINT`
    * if not
-      * [['ST_Line_Substring'|ST_Line_Substring]] will not work correctly
+      * ['ST_Line_Substring'](ST_Line_Substring) will not work correctly
 
-The sample Sql in [['ST_Intersection'|ST_Intersects,ST_Intersection]] shows us that:
+The sample Sql in ['ST_Intersection'](ST_Intersects,ST_Intersection) shows us that:
 * `is_intersects` is TRUE (1)
 * `geometry_intersection`  shows a valid POINT
 * `geometry_type` shows us that the geometry returned is indeed a `POINT`
@@ -37,12 +37,12 @@ Since it is very easy to goof up, we will use a temporary table to store the res
 
 ```sql
 CREATE TABLE line_merge_split AS
- SELECT 
+ SELECT
  0 AS id_line,
  -- the 2 LINESTRINGs that, after merging, will be split
  (
-  SELECT ST_LineMerge(ST_Collect(soldner_segment)) 
-  FROM berlin_ortsteil_segments 
+  SELECT ST_LineMerge(ST_Collect(soldner_segment))
+  FROM berlin_ortsteil_segments
   WHERE id_segment IN (132,133)
  ) AS line_merge,
  -- the POINT to use with ST_Line_Substring to split both LINESTRINGs
@@ -57,8 +57,8 @@ CREATE TABLE line_merge_split AS
 ```
 
 After that check that the results are correct
-* important here is that `line_merge` 
-   * is a `LINESTRING`  
+* important here is that `line_merge`
+   * is a `LINESTRING`
       * and not a **MULTILINESTRING** or otherwise invalid
 
 In this case:
@@ -84,11 +84,11 @@ If you look closely, you will see that `geometry_intersection` as a POINT does *
 
 ---
 Now we will `split` both LINESTRINGs with the `geometry_intersection` and store the results in the `line_merge_split` table:
-* first `line_merge` 
+* first `line_merge`
 
 ```sql
 INSERT INTO line_merge_split
- SELECT 
+ SELECT
   1 AS id_line,
   SanitizeGeometry
   (
@@ -129,9 +129,9 @@ INSERT INTO line_merge_split
    )
   ) AS line_split;
 ```
-Then, we should replace 
-* `1 AS id_line,` with '**2 AS id_line,**' 
-* `line_merge` with '**line_split**' 
+Then, we should replace
+* `1 AS id_line,` with '**2 AS id_line,**'
+* `line_merge` with '**line_split**'
    * all 4 cases
 
 and split `line_split`, INSERTing the results.
@@ -150,7 +150,7 @@ SELECT
  AsEWKT(StartPoint(line_split)) AS start_point_split,
  -- this POINT will always be different
  AsEWKT(EndPoint(line_split)) AS end_point_split
-FROM line_merge_split 
+FROM line_merge_split
  -- skip the original LINESTRINGs
 WHERE id_line > 0;
 ```
@@ -159,8 +159,8 @@ If `AsEWKT(EndPoint(line_merge))` and `AsEWKT(StartPoint(line_split))` are the s
 * then the results are correct
 
 If a `ST_LineMerge` is done of the split LINESTRINGs and **compared** with the original LINESTRING
-* with [['ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]]
-   * it will fail ([['sql used in ST_Equals'|ST_Equals,IsClosed,IsRing,IsSimple]])
+* with ['ST_Equals'](ST_Equals,IsClosed,IsRing,IsSimple)
+   * it will fail (['sql used in ST_Equals'](ST_Equals,IsClosed,IsRing,IsSimple))
       * reason:
          * the ***POINT*** `geometry_intersection` will have been added to the split LINESTRINGs
             * and are therefore different
@@ -170,8 +170,8 @@ Now we can `UPDATE` or `INSERT` the geometries with the results in `line_merge_s
 * replace the North/South LINESTRING with new common **Start/EndPoint**
 
 ```sql
-UPDATE berlin_ortsteil_segments 
-SET 
+UPDATE berlin_ortsteil_segments
+SET
 name='Malchow,Wartenberg (Nord) 1920',
 valid_until='2000-01-01',
 soldner_segment=
@@ -180,8 +180,8 @@ soldner_segment=
 )
 WHERE id_segment IN (132);
 
-UPDATE berlin_ortsteil_segments 
-SET 
+UPDATE berlin_ortsteil_segments
+SET
 name='Malchow,Wartenberg (Süd) 1920',
 valid_until='1985-08-31',
 soldner_segment=
@@ -194,7 +194,7 @@ WHERE id_segment IN (133);
 * create the West portion, with new common **Start/EndPoint**
 
 ```sql
-INSERT INTO berlin_ortsteil_segments 
+INSERT INTO berlin_ortsteil_segments
 (
  soldner_segment,
  name,
@@ -219,8 +219,8 @@ VALUES
 * replace the West/East LINESTRING, with the East portion, that has been split with new common **Start/EndPoint**
 
 ```sql
-UPDATE berlin_ortsteil_segments 
-SET 
+UPDATE berlin_ortsteil_segments
+SET
 name='Hohenschönhausen (Nord),Wartenberg 1985',
 belongs_to_01='1911001105',
 belongs_to_02='1911001107',
@@ -231,7 +231,7 @@ soldner_segment=
 WHERE id_segment IN (652);
 ```
 
-* after-which a 
+* after-which a
    * `DROP TABLE line_merge_split`
       * can be done
 

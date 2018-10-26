@@ -1,24 +1,24 @@
 create a LINESTRING from a portion of another LINESTRING
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
 ---
-Original Documentation [`Spatialite-Functions SQL functions that implement spatial operators [GEOS advanced features]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b) 
+Original Documentation [`Spatialite-Functions SQL functions that implement spatial operators [GEOS advanced features]`](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b)
    * ST_Line_Substring( line Curve , start_fraction Double precision , end_fraction Double precision ) : Curve
 
 * Task:
    * Create a new LINESTRING from a portion of another LINESTRING **64**
    * Replace the original LINESTRING **64** with what is left of the LINESTRING
-      * Scenario: 
+      * Scenario:
          * we have a LINESTRING that was a valid border until 1920-09-30
          * after 1920-10-01 this was split into 2 sub-districts
             * the border itself did NOT change
          * we what to use these LINESTRING for both periods
             * the yellow LINESTRING is the LINESTRING we want to split (LINESTRING **64**)
-            * the red lines are the 1938 borders 
+            * the red lines are the 1938 borders
                * among them a copy of the new 1920 border (the vertical red line, crossing the yellow line)
                   * that we will set further south later
-                  * this is explained in [['ST_SetPoint'|ST_SetPoint]], if that is what you are looking for
+                  * this is explained in ['ST_SetPoint'](ST_SetPoint), if that is what you are looking for
       * ![before ST_Line_Substring](images/20140401.ST_Line_Substring.01.png)
 
 It is always a good idea to view the result before an Update is done!
@@ -32,7 +32,7 @@ It is always a good idea to view the result before an Update is done!
    * `second_part`  the second part of the Geometry [from POINT **14** to the end of the LINESTRING **64**]
 
 ```sql
-SELECT 
+SELECT
 id_segment,
 name,
 AsEWKT(ST_PointN(soldner_segment,14)) AS ewkt_point,
@@ -84,7 +84,7 @@ FROM berlin_ortsteil_segments WHERE id_segment = 64;
 We will create the new LINESTRING (Gesundbrunnen) from a POINT in the middle of the LINESTRING to the end
 
 ```sql
-INSERT INTO berlin_ortsteil_segments 
+INSERT INTO berlin_ortsteil_segments
 (
  soldner_segment,
  name,
@@ -125,13 +125,13 @@ VALUES
 );
 ```
 
-After checking that the result is correct 
+After checking that the result is correct
  * (I often copy the database to a directory called `save`, just in case ...)
  * we will now **replace** the original LINESTRING **64** with the western portion (Wedding)
     * updating the database entries
 
 ```sql
-UPDATE berlin_ortsteil_segments SET soldner_segment = 
+UPDATE berlin_ortsteil_segments SET soldner_segment =
  SanitizeGeometry
  (
   ST_Line_Substring
@@ -164,7 +164,7 @@ WHERE id_segment = 64;
 The original LINESTRING **64** had ***102*** POINTs,
 * the new 2 LINESTRING's (**64** and **693**) together have **103** POINTs
    * which is correct since they share a common **Start/EndPoint**
-      * `22448.74576858792 25701.44142146081` 
+      * `22448.74576858792 25701.44142146081`
 
 ```
 SRID=3068;LINESTRING(19883.3007941815 25932.71571400824,
@@ -201,7 +201,7 @@ SELECT ST_LineMerge(ST_Collect(soldner_segment)) FROM berlin_ortsteil_segments W
 In this case it did, so we are happy.
 
 * now is the time to set the new 1920 border further south to meet, the just completed, LINESTRINGs
-   * this is explained in [['ST_SetPoint'|ST_SetPoint]]
+   * this is explained in ['ST_SetPoint'](ST_SetPoint)
 
 ---
 2014-04-02: Mark Johnson, Berlin Germany

@@ -26,7 +26,7 @@ with the same transparency preserved.'](Project-1811-gdal_question-03)
 <a name="gdal_question"/>
 
 `1. Can I create a transparent GeoTIFF like PNG with alpha channel ?`
-* yes, for this you can use [['gdal_translate' | http://www.gdal.org/gdal_translate.html]]
+* yes, for this you can use ['gdal_translate'](http://www.gdal.org/gdal_translate.html)
 
 ```
 gdal_translate -of PNG -a_nodata 192 ../sources/1811.Neuester_Grundriss_von_Berlin.5800.3068.tif 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
@@ -35,7 +35,7 @@ gdal_translate -of PNG -a_nodata 192 ../sources/1811.Neuester_Grundriss_von_Berl
 Parameters:
 * `-of`
    * `PNG`
-      * [['GDAL Raster Formats' | http://www.gdal.org/formats_list.html]]
+      * ['GDAL Raster Formats'](http://www.gdal.org/formats_list.html)
 
 * `-a_nodata`
    * `192`
@@ -73,7 +73,7 @@ When completed, you should find 2 files:
 ---
 <a name="gdalinfo_output"/>
 
-Checking the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
+Checking the result with ['gdalinfo'](http://www.gdal.org/gdalinfo.html)
 ```bash
 gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.png
 ```
@@ -133,7 +133,7 @@ Band 3 Block=11767x1 Type=Byte, ColorInterp=Blue
 ---
 <a name="gdalwarp_output"/>
 
-When creating the geo-referenced image with [['gdalwarp' | http://www.gdal.org/gdalwarp.html]]
+When creating the geo-referenced image with ['gdalwarp'](http://www.gdal.org/gdalwarp.html)
 * the outer portion of the map was cut out
    * the cut out portion, still remain in the image
       * will have the NoData value of `192`

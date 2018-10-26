@@ -31,8 +31,8 @@ transparency.'](Project-1811-gdal_question-02)
 `3. Can I read a part of the GeoTIFF using GDALRasterIO and write as PNG
 with the same transparency preserved.`
 * yes, you can use
-   * [['gdalwarp' | http://www.gdal.org/gdalwarp.html]] **or**
-   * [['gdal_translate' | http://www.gdal.org/gdal_translate.html]]
+   * ['gdalwarp'](http://www.gdal.org/gdalwarp.html) **or**
+   * ['gdal_translate'](http://www.gdal.org/gdal_translate.html)
       * since I have never done this with `gdal_translate`, I will use this
         * also since no **warping** is being done
            * this should be considered as the **correct** tool
@@ -44,7 +44,7 @@ gdal_translate -of PNG -a_nodata 192 -projwin 24800 21300 25800 20700  ../source
 Parameters:
 * `-of`
    * `PNG`
-      * [['GDAL Raster Formats' | http://www.gdal.org/formats_list.html]]
+      * ['GDAL Raster Formats'](http://www.gdal.org/formats_list.html)
 
 * `-a_nodata`
    * `192`
@@ -92,7 +92,7 @@ When completed, you should find 2 files:
 ---
 <a name="gdalinfo_output"/>
 
-Checking the result with [['gdalinfo' | http://www.gdal.org/gdalinfo.html]]
+Checking the result with ['gdalinfo'](http://www.gdal.org/gdalinfo.html)
 ```bash
 gdalinfo 1811.Neuester_Grundriss_von_Berlin.5800.3068.area_rote_rathausturm_panorama.png
 ```

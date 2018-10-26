@@ -15,14 +15,14 @@
       <gml:coord><gml:X>-4.240358485090837</gml:X><gml:Y>1208.430178766752</gml:Y></gml:coord>
       <gml:coord><gml:X>49230.15281017262</gml:X><gml:Y>38747.95890618693</gml:Y></gml:coord>
     </gml:Box>
-  </gml:boundedBy>                                                                                        
+  </gml:boundedBy>
   <gml:featureMember>
     <ogr:gml_sample fid="gml_sample.0">
       <ogr:geometryProperty>
 <!--
  Replace this comment with the result of the spatialite_gui GML output
  (Rename 'gml_sample' to something useful and load in QGIS)
--->  
+-->
       </ogr:geometryProperty>
     </ogr:gml_sample>
   </gml:featureMember>
@@ -30,7 +30,7 @@
 ```
 
 Using the command shown here:
-* [['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'|ST_Equals,IsClosed,IsRing,IsSimple]]
+* ['ST_Equals,ST_IsClosed,ST_IsRing,ST_IsSimple'](ST_Equals,IsClosed,IsRing,IsSimple)
    * I copied the GML output of the geometry into the `gml_sample` above
       * renaming `gml_sample` to `wilhelmsruh_1920`
          * and loaded the `gml` into QGIS
@@ -49,7 +49,7 @@ Using the command shown here:
       <gml:coord><gml:X>49230.15281017262</gml:X><gml:Y>38747.95890618693</gml:Y></gml:coord>
     </gml:Box>
   </gml:boundedBy>
-                                                                                               
+
   <gml:featureMember>
     <ogr:wilhelmsruh_1920 fid="wilhelmsruh_1920.0">
       <ogr:geometryProperty>

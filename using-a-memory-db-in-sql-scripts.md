@@ -153,7 +153,7 @@ SELECT DateTime('now'),'import.insert_berlin_geometries.sql [finished]';
       * this is mostly the cause of the problem
 
 **Editors** that can `read/write` all 3 formats
-* [['notepad++'|http://notepad-plus-plus.org/]](Windows only)
+* ['notepad++'](http://notepad-plus-plus.org/)(Windows only)
    * is a good, **free**, editor
       * that can
          * `read` and `save`

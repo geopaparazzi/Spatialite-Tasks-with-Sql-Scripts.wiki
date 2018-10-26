@@ -1,8 +1,8 @@
 What is the difference in the **usage** of `ST_Collect(LINESTRING)` and `ST_LineMerge(ST_Collect(LINESTRING))`
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Themes'](Home#themes) 
+[--> 'List of Themes'](Home#themes)
 
 ---
 Original Documentation [`Spatialite-Functions SQL functions that implement spatial operators [GEOS advanced features]](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b)
@@ -20,15 +20,15 @@ Original Documentation [`Spatialite-Functions SQL functions that implement spati
       * each of the LINESTRINGs in the MULTILINESTRING will reflect the original LINESTRING
 
 ```sql
-SELECT 
+SELECT
  ST_Collect(soldner_segment) AS collect_linestrings,
- ST_LineMerge(ST_Collect(soldner_segment)) AS merged_linestrings  
-FROM berlin_ortsteil_segments 
+ ST_LineMerge(ST_Collect(soldner_segment)) AS merged_linestrings
+FROM berlin_ortsteil_segments
 WHERE id_segment IN (692,66);
 ```
 
 * which both share a common **Start/EndPoint**
-   * `20117.33678279049 21089.9567013849` 
+   * `20117.33678279049 21089.9567013849`
       * in this case: a common **End/EndPoint**
 
 **collect_linestrings**:
@@ -48,10 +48,10 @@ SRID=3068;MULTILINESTRING((20227.37136504452 21116.58184714516,
    * LINESTRING **66** comes first
       * I assume because it was found first in the table
    * LINESTRING **692** comes second
-   * with the **EndPoint** of LINESTRING **66** 
+   * with the **EndPoint** of LINESTRING **66**
      * `ST_LineMerge` will look for a common **Start/EndPoint**
-        * in this case it found 
-           * the **EndPoint** of LINESTRING **692** 
+        * in this case it found
+           * the **EndPoint** of LINESTRING **692**
               * skipping the common POINT, it will add all the POINTs until it reaches the **StartPoint**
 
 **merged_linestrings**:
@@ -66,7 +66,7 @@ SRID=3068;LINESTRING(20227.37136504452 21116.58184714516,
 20335.90747766208 20833.85087203844)
 ```
 * had there been a third LINESTRING:
-   * in this case it found 
+   * in this case it found
       * the **StartPoint** of LINESTRING **692** would have been taken
          * if found (assuming that the next found POINT was the **StartPoint**
            * skipping the common POINT, it will add all the POINTs until it reaches the **EndPoint**
@@ -80,16 +80,16 @@ SRID=3068;LINESTRING(20227.37136504452 21116.58184714516,
    * `NULL` will be returned
 
 ---
-Sample based on [['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'|using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs]]
-* `LINESTRING 83` was a copy of '***LINESTRING 652***' 
+Sample based on ['using ST_LineMerge and ST_Intersection to rebuild 2 LINESTRINGs'](using-ST_LineMerge-and-ST_Intersection-to-rebuild-2--LINESTRINGs)
+* `LINESTRING 83` was a copy of '***LINESTRING 652***'
 * `LINESTRING 652` was split using ST_Intersection
    * the ST_Intersection `POINT` will be added to the merged LINESTRING
 
 ```sql
-UPDATE berlin_ortsteil_segments SET 
+UPDATE berlin_ortsteil_segments SET
 soldner_segment=
 (
- SELECT 
+ SELECT
  ST_LineMerge
  (
   ST_Collect
@@ -98,7 +98,7 @@ soldner_segment=
    (SELECT line_merge FROM line_132_652 WHERE id_line=2),
    -- second part if LINESTRING
    (SELECT line_split FROM line_132_652 WHERE id_line=2)
-  ) 
+  )
  )
 )
 WHERE id_segment IN (83);

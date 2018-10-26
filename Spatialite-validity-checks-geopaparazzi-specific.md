@@ -87,8 +87,8 @@ The intention of the Page to to explain the methods / reasons
    * the first task here is to collect the list of `invalid` geometries
       * this will be used later to try to resolve and resolvable problems
    * the second task is to collect the list of `valid` geometries
-      * for this the [['Spatialite specific Vector-Layer query is used'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40]]
-         * this will return [['description in the VECTOR_LAYERS_QUERYS Page'|VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent]]
+      * for this the ['Spatialite specific Vector-Layer query is used'](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#valid-spatialite_40)
+         * this will return ['description in the VECTOR_LAYERS_QUERYS Page'](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#vector_key_data_extent)
          * `vector_key` sample: `segments_berlin_1928;soldner_segment;SpatialView;ROWID;-1`
          * `vector_data` sample: `2;2;3068;1;`
          * `vector_extent` sample: `349;-4.24035848509084,1208.43017876675,49230.1528101726,38747.9589061869;2014-04-15T05:21:54.603Z`

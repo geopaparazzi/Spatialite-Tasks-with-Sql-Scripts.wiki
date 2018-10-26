@@ -168,7 +168,7 @@ ST_Equals
 ```
 </ul>
 
-* [['After deleting the duplicate records'|Database-Designing-Deleting-Duplicate-Records]] there were
+* ['After deleting the duplicate records'](Database-Designing-Deleting-Duplicate-Records) there were
    * `565` records left
       * this was less than half of the total, but never the less expected
          * since there where no records for the Ortsteile with a common border to the city limits
@@ -291,7 +291,7 @@ Of the 262 possible geometries
 Now the fun will start, to figure out the best way to retrieve the missing segments
 * After a first look at the possible commands
    * a combination of
-      * [['ST_SplitLeft and ST_SplitRight'|ST_SplitLeft--Right]]
+      * ['ST_SplitLeft and ST_SplitRight'](ST_SplitLeft--Right)
 
 * to receive a list of what can be corrected:
 

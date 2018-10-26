@@ -58,7 +58,7 @@ SRID=3068;POINT(31738.21701518122 27871.02492615875)
 
 It is important that a ***POINT*** is received.
 * if a `GEOMETRYCOLLECTION` is received, where a single POINT has been found
-   * then [['ST_CollectionExtract'|ST_CollectionExtract]] can be used
+   * then ['ST_CollectionExtract'](ST_CollectionExtract) can be used
 
 
 ---
