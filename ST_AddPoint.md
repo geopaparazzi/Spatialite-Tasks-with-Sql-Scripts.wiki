@@ -1,19 +1,19 @@
 adding a POINT somewhere in a LINESTRING
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
 ---
-Original Documentation [[`Spatialite-Functions LINESTRING`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7]] 
-   * ST_AddPoint( line LineString , point Point [ , position Integer ] ) : Linestring  
+Original Documentation ['Spatialite-Functions LINESTRING'](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7)
+   * ST_AddPoint( line LineString , point Point [ , position Integer ] ) : Linestring
 
 Notes:
-   * `position Integer` 
+   * `position Integer`
       * **0** : Add a POINT at the `beginning` of the LINESTRING (before the `first` POINT)
       * **1** : Add a POINT `between` the first and second POINT of the LINESTRING
       * ...
       * **-1** : Add a POINT at the `end` of the LINESTRING (after the `last` POINT)
 
-* Display the result 
+* Display the result
    * adding the POINT **43** of LINESTRING **441** to the `start` of LINESTRING **406**
       * it is always a good idea to view the result before an Update is done!
          * if something is incorrect, the UPDATED Geometry could be **destroyed** !
@@ -35,7 +35,7 @@ SELECT name,SanitizeGeometry
 FROM berlin_ortsteil_segments WHERE id_segment = 406;
 ```
 
-* Update the Record 
+* Update the Record
    * adding the `first` POINT of LINESTRING **441** to the `end` of LINESTRING **406**
 ```sql
 UPDATE berlin_ortsteil_segments

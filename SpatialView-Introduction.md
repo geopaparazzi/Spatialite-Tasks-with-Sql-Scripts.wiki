@@ -12,10 +12,10 @@ What is a `SpatialView` and what is **not**
 
 ---
 
-Original Documentation [[`spatialite - Spatial Views - recipe #20 - 2011 January 28`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/sp-view.html]]
+Original Documentation ['spatialite - Spatial Views - recipe #20 - 2011 January 28'](http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/sp-view.html)
    * using `spatialite_gui` to create and displaying samples of results in qgis
 
-Original Documentation [[`spatialite - switching-to-4.0`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=switching-to-4.0]]
+Original Documentation ['spatialite - switching-to-4.0'](https://www.gaia-gis.it/fossil/libspatialite/wiki?name=switching-to-4.0)
    * Changes affecting the "views_geometry_columns" Metadata table
       * `read_only` support for Updatable Views
          * possible values:
@@ -27,7 +27,7 @@ Original Documentation [[`spatialite - switching-to-4.0`|https://www.gaia-gis.it
                   * when using the `Query/View Composer`
             * `1` : view is read only
 
-Original Documentation [[`spatialite - writable-view`|https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view]]
+Original Documentation ['spatialite - writable-view'](https://www.gaia-gis.it/fossil/libspatialite/wiki?name=writable-view)
    * `Generating a sample dataset`
       * [`here an explanation how the same task can be done with a sql-script`](Updatable_Views)
 

@@ -6,7 +6,7 @@ Create a GeoPackage SpatialIndex
 
 ---
 
-Original Documentation [[`SQL functions implementing OGC GeoPackage compatibility`|http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg]]
+Original Documentation ['SQL functions implementing OGC GeoPackage compatibility'](http://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg)
 
    * gpkgAddSpatialIndex( table_name String , geometry_column_name String ) : void
       * This function will add Geopackage Spatial Index support for the named table

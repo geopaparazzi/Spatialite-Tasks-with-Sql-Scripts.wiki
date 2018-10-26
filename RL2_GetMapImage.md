@@ -6,7 +6,7 @@ Loading a RasterLite2 Image from a Geo-Referenced File
 
 ---
 
-Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]]
+Original Documentation ['RasterLite2 SQL functions - reference list)'](https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list)
    * RL2_GetMapImage ( coverageName String , boundingBox BLOB-Geometry , width Integer , height Integer ) : BLOB
 
 ...

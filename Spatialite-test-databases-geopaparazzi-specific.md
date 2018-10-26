@@ -1,15 +1,15 @@
 This Page will contain a list of test Spatialite Databases used to
 * test the validity
 * check and test the version control
-* contains certain errors that may possible (where practical) be corrected 
+* contains certain errors that may possible (where practical) be corrected
 
-[--> 'List of Sql-Commands'](Home#commands) 
+[--> 'List of Sql-Commands'](Home#commands)
 
-[--> 'List of Themes'](Home#themes) 
+[--> 'List of Themes'](Home#themes)
 
-[--> 'List of Database-Designing'](Database-Designing-Index#themes) 
+[--> 'List of Database-Designing'](Database-Designing-Index#themes)
 
-[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific) 
+[--> 'List of Geopaparazzi Specific Themes'](Home#geopaparazzi-specific)
 
 ---
 <a name="test-spatialite_databases"/>
@@ -21,22 +21,22 @@ This Page will contain a list of test Spatialite Databases used to
             * will be treated as a `2.2` version
       * `spatialite_2-1.test.sqlite` **and**
       * `spatialite_2-2.test.sqlite` **and**
-      * `spatialite_2-3.test.sqlite` 
+      * `spatialite_2-3.test.sqlite`
          * do **not** have a `views_geometry_columns` table
             * they are considered **invalid** and will be skipped without error
       * `ItalyRail.atlas.sqlite`
             * will be treated as a `2.4` version
          * this exceeds the maximum size (50 MB) permitted by git and is not included
          * can be downloaded from
-            * [[gaia-sins/libreatlas-resources/ItalyRail.zip|http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip]]
+            * [gaia-sins/libreatlas-resources/ItalyRail.zip|http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip]]
          * [the corrections that `geopaparazzi` will perform can be seen here](#result_ItalyRail.atlas.sqlite)
       * `spatialite_2-4.dogane.sqlite` [2009-10-29]
-         * this contains only `SpatialTable`'s 
+         * this contains only `SpatialTable`'s
       * `spatialite_2-4.spatialview.sqlite` [2009-10-29]
-         * this contains a `SpatialView` and `SpatialTable`'s 
+         * this contains a `SpatialView` and `SpatialTable`'s
             * possibly the first `SpatialView` ever
                * [the LAYERS_QUERY_EXTENT_VALID_V3 must be used](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
-            * there is no `VIRTUAL TABLE SpatialIndex` 
+            * there is no `VIRTUAL TABLE SpatialIndex`
                * which often occurs in pre-spatialite 3 Databases
          * [the corrections that `geopaparazzi` will perform can be seen here](#result_spatialite_2-4.spatialview.sqlite)
    * spatialite test databases with known errors that may need correction
@@ -63,14 +63,14 @@ This Page will contain a list of test Spatialite Databases used to
 
 ---
 ***SpatialiteDatabaseType***
-* `SPATIALITE2` 
+* `SPATIALITE2`
    * version `2.0` until `2.3`
       * these versions are **not** supported [no `views_geometry_columns`]
          * avoids a `IllegalArgumentException` in `DaoSpatialite.SpatialiteDatabaseType`
-* `SPATIALITE3` 
+* `SPATIALITE3`
    * version `2.4` until `3.*`
-* `SPATIALITE4` 
-   * version `4.*` 
+* `SPATIALITE4`
+   * version `4.*`
 
 ---
 **Results**:
@@ -94,7 +94,7 @@ towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05
    * although `geopaparazzi` does not support the `atlas` format directly
       * the file extension will **not** be recognized  (here I added `.sqlite`)
       * the included `rasters` **cannot** be read
-      * the geometries can 
+      * the geometries can
          * railroads, railroad stations, administration areas and towns
 
  ![tables admin_areas and railways venice](images/geopaparazzi_testdb/20140419.ItalyRail_atlas_venice.png)
@@ -107,11 +107,11 @@ towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05
    * before
       * [the LAYERS_QUERY_EXTENT_VALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_VALID_V3)
          * `capoluoghi;Geometry;SpatialTable;ROWID;-1	1;2;32632;1;	8101;321594.141241,3944616.10818,1306506.89062,5215372.27174;2014-04-20T03:26:20.593Z`
-            * as **valid** 
- 
-      * [the LAYERS_QUERY_EXTENT_INVALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)       
+            * as **valid**
+
+      * [the LAYERS_QUERY_EXTENT_INVALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#LAYERS_QUERY_EXTENT_INVALID_V3)
          * `reg2008_s;Geometry;SpatialTable;ROWID;-1;6;2;32632;0; 20;313360.9997,3933878.6099,1312106.7174,5220491.2037;2014-04-20T03:46:04.459Z`
-            * as **invalid** 
+            * as **invalid**
                * the `spatial_index_enabled` is `0`
                   * `DaoSpatialite.SpatialiteCreateSpatialIndex` will be called to correct this
          * there are 2 other tables, that don't show up at all
@@ -124,12 +124,12 @@ towns;geom;SpatialTable;ROWID;-1;1;2;4326;1;20021;6.68333,35.8629,18.48593,47.05
                * so after the creation of the `VIRTUAL TABLE SpatialIndex`
                   * geopaparazzi preforms a `UpdateLayerStatistics()` for the whole Database
                      * afterwhich the 2 tables show up in `layer_statistics`
- 
-      * [the VIEWS_QUERY_EXTENT_VALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)  
-         * `toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;	103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T04:53:08.190Z`     
-            * as **valid**    
 
-After `geopaparazzi runs 
+      * [the VIEWS_QUERY_EXTENT_VALID_V3 shows](VECTOR_LAYERS_QUERYS-geopaparazzi-specific#VIEWS_QUERY_EXTENT_VALID_V3)
+         * `toscana_meridionale;Geometry;SpatialView;ROWID;-1;6;2;32632;1;	103;639238.00143146,4678579.50131822,771703.251431461,4862031.00131822;2014-04-20T04:53:08.190Z`
+            * as **valid**
+
+After `geopaparazzi runs
 * **LAYERS_QUERY_EXTENT_VALID_V3** and **VIEWS_QUERY_EXTENT_VALID_V3** shows the following:
 
 ```
@@ -162,7 +162,7 @@ The **view** `toscana_meridionale` shows up in geopaparazzi as:
          * this will be done automaticly in `DaoSpatialite: getSpatialVectorMap_V3`
          * this will be permanent resolution of this problem
 
-After `geopaparazzi runs 
+After `geopaparazzi runs
 * **LAYERS_QUERY_EXTENT_VALID_V3** shows the following:
 ```
 topcloud;Geometry;SpatialTable;ROWID;-1;1;2;32632;1;3837;724768.03,5204934.98,725978.4,5206945.28;2014-04-20T05:52:17.399Z

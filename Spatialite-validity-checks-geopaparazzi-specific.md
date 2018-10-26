@@ -73,7 +73,7 @@ The intention of the Page to to explain the methods / reasons
       * was the `layers_statistics` table was found
          * if not: `SpatialiteUpdateLayerStatistics` will be called
             * and a `UpdateLayerStatistics` will be done for all tables in the Database
-               * [[this should resolve the probem described in the test Database page|Spatialite-test-databases-geopaparazzi-specific#20131217.aurina.sqlite]]
+               * [this should resolve the probem described in the test Database page](Spatialite-test-databases-geopaparazzi-specific#20131217.aurina.sqlite)
 
 * a apposed to spatialite 4 Databases, the collection of the geometries must be done in 2 steps
    * one for SpatialViews

@@ -6,7 +6,7 @@ Loading a RasterLite2 Image from a WMS-Server
 
 ---
 
-Original Documentation [[`RasterLite2 SQL functions - reference list)`|https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list]]
+Original Documentation ['RasterLite2 SQL functions - reference list'](https://www.gaia-gis.it/fossil/librasterlite2/wiki?name=sql_reference_list)
    * RL2_LoadRasterFromWMS ( coverageName String , sectionName String , getMapUrl String , boundingBox BLOB-Geometry , wmsVersion String , wmsLayerName String , wmsLayerStyle String , wmsImageFormat String , wmsPixelResolution Double ) : Integer
 
 ...

@@ -4,7 +4,7 @@ creating a routing/network database using `spatialite_gui`
 [<-- 'Network Tools Index'](Network-Tools-Index)
 
 ---
-Original Documentation [[`Fine dining experience: Chez Dijkstra]`|http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html]]
+Original Documentation ['Fine dining experience: Chez Dijkstra]'](http://www.gaia-gis.it/gaia-sins/spatialite-cookbook/html/dijkstra.html)
 * `toscana.osm.bz2` : 108.0 MB
 * `toscana.osm` : 1.5 GB
 * `tuscany.sqlite`

@@ -1,6 +1,6 @@
 Using spatialite_gui with `Shape` File
 * You can download the Shape file used in this sample here:
-   * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
+   * ['20140722.berlin_plz_segments.zip' - 24.4 kB ](https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip )
       * `wget https://raw.github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/master/Shapefiles_import/20140722.berlin_plz_segments.zip`
 
 [<-- 'Index Page for Importing Shapefiles'](Importing-Shapefiles-Index)
@@ -116,13 +116,13 @@ Later we will show a way how to import a shape-file
 
 ---
 You can download the Shape file used in this sample here:
-   * [[`20140722.berlin_plz_segments.zip` - 24.4 kB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/20140722.berlin_plz_segments.zip ]]
+   * ['20140722.berlin_plz_segments.zip' - 24.4 kB ](https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/20140722.berlin_plz_segments.zip )
 
 You can download the spatialite Database created in this sample here:
-   * [[`import_shapefile.db` - 5.0 MB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/import_shapefile.db ]]
+   * ['import_shapefile.db` - 5.0 MB](https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/import_shapefile.db )
 
 You can download the sql-script use to create the above Database here:
-   * [[`import_shapefile.sql` - 2.7 KB |https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/import_shapefile.sql ]]
+   * ['import_shapefile.sql` - 2.7 KB](https://github.com/geopaparazzi/Spatialite-Tasks-with-Sql-Scripts/Shapefiles_import/import_shapefile.sql )
       * you **must** of course adapt it to your needed
 
 ---
