@@ -28,7 +28,7 @@ This Page will contain a list of test Spatialite Databases used to
             * will be treated as a `2.4` version
          * this exceeds the maximum size (50 MB) permitted by git and is not included
          * can be downloaded from
-            * [gaia-sins/libreatlas-resources/ItalyRail.zip|http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip]]
+            * [gaia-sins/libreatlas-resources/ItalyRail.zip](http://www.gaia-gis.it/gaia-sins/libreatlas-resources/ItalyRail.zip)
          * [the corrections that `geopaparazzi` will perform can be seen here](#result_ItalyRail.atlas.sqlite)
       * `spatialite_2-4.dogane.sqlite` [2009-10-29]
          * this contains only `SpatialTable`'s
