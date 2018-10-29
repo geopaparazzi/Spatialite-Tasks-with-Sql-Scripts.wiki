@@ -1,0 +1,15 @@
+gdal_rasterize --version
+GDAL 2.3.0dev-905913c-dirty, released 2017/99/99
+---------------------------------------------------------------
+-- without ' -b 1 -b 2 -b 3'
+---------------------------------------------------------------
+-I-> gdal_rasterize  [on existing image] command[gdal_rasterize -b 1 -b 2 -b 3 -burn 178 -burn 34 -burn 34 -sql "SELECT eur_buffer FROM middle_earth_europe WHERE (id_admin=1)" 20180629.eurostat.countries.db 1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.firebrick.without_bands.3035.tif]
+-I-> gdal_rasterize  [on existing image] command[gdal_rasterize -b 1 -b 2 -b 3 -burn 255 -burn 215 -burn 0 -sql "SELECT eur_buffer FROM middle_earth_europe WHERE (id_admin=2)" 20180629.eurostat.countries.db 1418SR.Middle_Earth_Transcribed.Tolkien_Tree_Oxford.Europe.gold.without_bands.3035.tif]
+-I-> gdal_rasterize  [on existing image] command[gdal_rasterize -b 1 -b 2 -b 3 -burn 255 -burn 0 -burn 0 -sql "SELECT eur_buffer FROM middle_earth_europe WHERE (id_admin=4)" 20180629.eurostat.countries.db 587FA.Beleriand_and_the_North.Tolkien_Tree_Oxford.Europe.red.without_bands.3035.tif]
+---------------------------------------------------------------
+-- correct
+---------------------------------------------------------------
+-I-> gdal_rasterize  [on existing image] command[gdal_rasterize -b 1 -b 2 -b 3 -burn 178 -burn 34 -burn 34 -sql "SELECT eur_buffer FROM middle_earth_europe WHERE (id_admin=1)" 20180629.eurostat.countries.db 1418SR.Middle_Earth.Tolkien_Tree_Oxford.Europe.firebrick.overwrite.3035.tif]
+-I-> gdal_rasterize  [on existing image] command[gdal_rasterize -b 1 -b 2 -b 3 -burn 255 -burn 215 -burn 0 -sql "SELECT eur_buffer FROM middle_earth_europe WHERE (id_admin=2)" 20180629.eurostat.countries.db 1418SR.Middle_Earth_Transcribed.Tolkien_Tree_Oxford.Europe.gold.overwrite.3035.tif]
+-I-> gdal_rasterize  [on existing image] command[gdal_rasterize -b 1 -b 2 -b 3 -burn 255 -burn 215 -burn 0 -sql "SELECT eur_buffer FROM middle_earth_europe WHERE (id_admin=2)" 20180629.eurostat.countries.db 1418SR.Middle_Earth_Transcribed.Tolkien_Tree_Oxford.Europe.gold.overwrite.3035.tif]
+---------------------------------------------------------------
