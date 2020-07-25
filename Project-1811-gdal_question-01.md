@@ -150,7 +150,7 @@ gdalwarp -s_srs epsg:3068 -t_srs epsg:3068 \
 -to 'TIFFTAG_DOCUMENTNAME=1811 Grundriss von Berlin mit Stadtbezirke - 1:5800' \
 -to 'TIFFTAG_ARTIST=mj10777.de.eu' \
 -to 'TIFFTAG_SOFTWARE=srid=3068;bbox=bbox=22513,18601,28105,22930;scale=1:5800;area=5592x4194=23452848' \
--to 'TIFFTAG_COPYRIGHT=http://tools.wmflabs.org/zoomviewer/index.php
+-to 'TIFFTAG_COPYRIGHT=https://zoomviewer.toolforge.org/index.php
 ```
 
 ---
